@@ -12,7 +12,7 @@ How to do the common things, step by step. Background and measurements are in
 5. [One program on two GPUs: variants](#5-one-program-on-two-gpus-variants)
 6. [Back up or move your profiles](#6-back-up-or-move-your-profiles)
 7. [Run a batch of jobs on both GPUs](#7-run-a-batch-of-jobs-on-both-gpus)
-8. [What GPUFusion never does](#8-what-gpu-fusion-never-does)
+8. [What GPUFusion never does](#8-what-gpufusion-never-does)
 
 ---
 
