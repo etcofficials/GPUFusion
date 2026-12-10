@@ -30,6 +30,8 @@ claimed without a benchmark that measured it.
 Every version's changes are in [CHANGELOG.md](CHANGELOG.md). For step-by-step use, see the
 **[User guide](docs/USER_GUIDE.md)**.
 
+![GPUFusion dashboard with live readings of a GeForce GT 730](docs/screenshots/dashboard.png)
+
 ## What it does
 
 | Page | What you get |
