@@ -3,8 +3,8 @@
 # Stand-in game: GPUFusionFrameTest --load 256 (Direct3D 11, GPU-bound on the GT 730, presents frames).
 # Background: a temporary Microsoft Edge instance started here (its own profile folder under build\,
 # so it never touches the user's browsers) drawing a WebGL page, first on its default GPU (the GT 730),
-# then started on the Intel GPU with Chromium's --use-adapter-luid (the mechanism GPU Fusion verified).
-# GPU Fusion's game check watches the game in each case; with --frames it also measures the game's
+# then started on the Intel GPU with Chromium's --use-adapter-luid (the mechanism GPUFusion verified).
+# GPUFusion's game check watches the game in each case; with --frames it also measures the game's
 # frame times (needs administrator rights: run this script elevated). Only the Edge instance started
 # here is closed afterwards (matched by its profile folder).
 #

@@ -1,6 +1,6 @@
-# GPU Fusion for Godot (GDExtension). Built on its own, because it needs godot-cpp:
+# GPUFusion for Godot (GDExtension). Built on its own, because it needs godot-cpp:
 #   cmake -S sdk/godot -B build/godot -G Ninja -DCMAKE_BUILD_TYPE=Release \
-#         -DGODOT_CPP_DIR=<godot-cpp 4.5 checkout> -DGPUFUSION_GENERATED_DIR=<GPU Fusion build>/generated
+#         -DGODOT_CPP_DIR=<godot-cpp 4.5 checkout> -DGPUFUSION_GENERATED_DIR=<GPUFusion build>/generated
 # (scripts/build-godot.ps1 does this.) The result, gpufusion_godot.dll, goes to demo/bin/.
 cmake_minimum_required(VERSION 3.28)
 project(gpufusion_godot LANGUAGES CXX)
@@ -11,7 +11,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 set(GODOT_CPP_DIR "" CACHE PATH "godot-cpp checkout (branch 4.5)")
-set(GPUFUSION_GENERATED_DIR "" CACHE PATH "GPU Fusion's build/<preset>/generated (compiled SDK shaders)")
+set(GPUFUSION_GENERATED_DIR "" CACHE PATH "GPUFusion's build/<preset>/generated (compiled SDK shaders)")
 if(NOT EXISTS "${GODOT_CPP_DIR}/CMakeLists.txt" OR NOT EXISTS "${GPUFUSION_GENERATED_DIR}/shaders/blur_ps.h")
     message(FATAL_ERROR "Set GODOT_CPP_DIR and GPUFUSION_GENERATED_DIR (see the top of this file).")
 endif()

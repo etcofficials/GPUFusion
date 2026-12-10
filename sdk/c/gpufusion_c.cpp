@@ -81,7 +81,7 @@ gf_context* gf_create(int adapters, int policy)
             return a.DedicatedVideoMemory > b.DedicatedVideoMemory;
         });
     } else {
-        list = gpufusion::adapters(factory.Get()); // GPU Fusion's order: the discrete GPU first
+        list = gpufusion::adapters(factory.Get()); // GPUFusion's order: the discrete GPU first
     }
     std::wstring errors;
     for (auto& d : gpufusion::createDevices(list, &errors))

@@ -35,7 +35,7 @@ LF checksum file); it was rebuilt, re-tested with the full suite and re-verified
 
 | Requirement | Status | Evidence |
 |---|---|---|
-| Project, tools, build, downloads, temp, data on G: | ✔ | STORAGE_POLICY.md verification log (C: free 84.73 → 84.58 GB over all phases, no file attributable to GPU Fusion) |
+| Project, tools, build, downloads, temp, data on G: | ✔ | STORAGE_POLICY.md verification log (C: free 84.73 → 84.58 GB over all phases, no file attributable to GPUFusion) |
 | Process TEMP redirected (driver shader caches off C:) | ✔ | `main.cpp`; launched programs get the original TEMP back |
 
 ## Deliverables (section 21)
@@ -43,8 +43,8 @@ LF checksum file); it was rebuilt, re-tested with the full suite and re-verified
 | Deliverable | Status | Evidence |
 |---|---|---|
 | `release\GPUFusion.exe` with icon and version info, double-click launchable | ✔ | Launcher → `release\GPUFusion\GPUFusion.exe`; version 1.0.0; verified by `package.ps1` |
-| `Launch GPU Fusion.bat` | ✔ | Starts the release (or dev) build; smoke test passed through it |
-| Desktop shortcut "GPU Fusion.lnk" (existing one checked, never overwritten if foreign) | ✔ | `scripts\make-shortcut.ps1`; created (none existed) |
+| `Launch GPUFusion.bat` | ✔ | Starts the release (or dev) build; smoke test passed through it |
+| Desktop shortcut "GPUFusion.lnk" (existing one checked, never overwritten if foreign) | ✔ | `scripts\make-shortcut.ps1`; created (none existed) |
 | Portable folder via windeployqt + `GPUFusion-Windows-x64.zip` | ✔ | Extracted ZIP launches and keeps data next to the exe |
 | Installer `GPUFusion-Setup.exe` | ✔ | Test install + uninstall verified (no shortcuts/registry in test mode) |
 | GitHub repository with README, .gitignore, docs, CI workflow, changelog | ✔ | https://github.com/etcofficials/GPUFusion (private) |
@@ -108,7 +108,7 @@ LF checksum file); it was rebuilt, re-tested with the full suite and re-verified
 
 | Requirement | Status | Evidence |
 |---|---|---|
-| The profile's GPU choice applies when the program is started the everyday way | ✔ (via a GPU Fusion shortcut) | `tst_running_live::shortcutStartsTheProgramThroughItsProfile` (Shell-opened .lnk → probe with the Intel LUID) |
+| The profile's GPU choice applies when the program is started the everyday way | ✔ (via a GPUFusion shortcut) | `tst_running_live::shortcutStartsTheProgramThroughItsProfile` (Shell-opened .lnk → probe with the Intel LUID) |
 | Writes only where the user chooses; nothing system-wide | ✔ | save dialog / `--shortcut-dir`; default Desktop only on explicit request |
 | Running program handled with consent | ✔ | interactive dialog; dismissing it starts and closes nothing (checked) |
 | Correct exit codes for scripted use | ✔ | headless modes return `QApplication::exit`'s code |
@@ -201,7 +201,7 @@ LF checksum file); it was rebuilt, re-tested with the full suite and re-verified
 | Measured, estimated and unavailable kept apart | ✔ | report and summary say which is which (`tst_frames::reportSeparatesMeasuredFromEstimated`) |
 | Before/after with a readable report | ✔ | per-second means with the significance rule; HTML report; `--frames-compare` |
 | Permissions handled transparently, no silent system changes | ✔ | the administrator prompt for each capture; a decline measures nothing and says so; no group, registry, driver or GPU-preference change (`tst_frames_live::helperRefusesCleanlyWithoutRights`) |
-| Lightweight | ✔ | helper 0.05–0.1 % CPU and 6 MB; GPU Fusion 0.15 %; −4.3 % only for a 5,500 fps program (about 8 µs per present) |
+| Lightweight | ✔ | helper 0.05–0.1 % CPU and 6 MB; GPUFusion 0.15 %; −4.3 % only for a 5,500 fps program (about 8 µs per present) |
 | Measured with real games | ✘ (not yet) | no game was started without the user; the first game measurements belong to phase 2 |
 
 ## 1.12.1 — review fixes

@@ -77,7 +77,7 @@ ApplyResult applyProfile(AppProfile& profile, pref::PreferenceManager& manager, 
         r.ok = true;
         r.message = QStringLiteral("Variant saved; no Windows setting changed (the program's Windows GPU preference belongs to its main "
                                    "profile). %1").arg(usesGpuPlaceholders(profile.arguments)
-                                       ? QStringLiteral("The GPU is passed in the launch arguments when GPU Fusion starts it.")
+                                       ? QStringLiteral("The GPU is passed in the launch arguments when GPUFusion starts it.")
                                        : QStringLiteral("Without a GPU option in the arguments (or the SDK), the program uses its default GPU."));
         qCInfo(lcPrefs).noquote() << "Profile" << displayName(profile) << modeKey(profile.mode) << ":" << r.message;
         return r;
@@ -98,9 +98,9 @@ ApplyResult applyProfile(AppProfile& profile, pref::PreferenceManager& manager, 
         r.message = cap.write ? QStringLiteral("Windows decides: no per-app value is stored for %1.").arg(QFileInfo(r.exePath).fileName())
                   : usesGpuPlaceholders(profile.arguments)
                       ? QStringLiteral("No Windows value is stored (it would not select this GPU here); the GPU is passed to the program "
-                                       "in its launch arguments when GPU Fusion starts it.")
+                                       "in its launch arguments when GPUFusion starts it.")
                       : QStringLiteral("No Windows value is stored (it would not select this GPU here); the choice is passed to the "
-                                       "program when GPU Fusion launches it.");
+                                       "program when GPUFusion launches it.");
     } else {
         r.message = QStringLiteral("Stored and read back: %1").arg(r.storedValue);
     }
@@ -156,7 +156,7 @@ QString launchMessage(const AppProfile& profile, quint32 pid)
     QString what;
     switch (profile.mode) {
     case GpuMode::Both:
-        what = QStringLiteral("Both GPUs were offered to it; only programs that integrate the GPU Fusion SDK use them, others run on one GPU as in Automatic.");
+        what = QStringLiteral("Both GPUs were offered to it; only programs that integrate the GPUFusion SDK use them, others run on one GPU as in Automatic.");
         break;
     case GpuMode::Automatic:
         what = QStringLiteral("Windows and the program choose its GPU (Automatic).");
@@ -187,7 +187,7 @@ QStringList launchCaveats(const AppProfile& profile)
     QStringList out;
     if (isPackagedInstall(profile.exePath))
         out << QStringLiteral("This program is installed as a Microsoft Store / Xbox package: Windows may start it through its package, "
-                              "and a copy that is already running may take over, so its GPU option and GPU Fusion's variables may not reach it.");
+                              "and a copy that is already running may take over, so its GPU option and GPUFusion's variables may not reach it.");
     return out;
 }
 
@@ -230,8 +230,8 @@ mon::UsageVerdict evaluateProfileEvidence(mon::UsageEvidence e, GpuMode mode, co
             where << a.name;
         v.headline = QStringLiteral("One GPU only: the program's GPU work ran on %1. Both GPUs were offered, but the program did not use the second one.")
                          .arg(where.isEmpty() ? e.requestedName : where.join(QStringLiteral(", ")));
-        v.details << QStringLiteral("Both GPUs mode passes both GPUs to programs that integrate the GPU Fusion SDK. Other programs ignore them "
-                                    "and run on one GPU, as in Automatic; GPU Fusion does not split another program's work.");
+        v.details << QStringLiteral("Both GPUs mode passes both GPUs to programs that integrate the GPUFusion SDK. Other programs ignore them "
+                                    "and run on one GPU, as in Automatic; GPUFusion does not split another program's work.");
     }
     if (record) {
         record->time = QDateTime::currentDateTime();

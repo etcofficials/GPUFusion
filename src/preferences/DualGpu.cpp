@@ -55,13 +55,13 @@ DualGpuAssessment assessDualGpu(const QString& exe, const std::optional<QStringL
                             : QStringLiteral("; SLI/CrossFire and Vulkan device groups need GPUs of the same vendor, which these are not.");
     r.cases << caseA;
     r.cases << QStringLiteral("One program using each GPU for a different task (e.g. rendering on one, video or compute on the other): "
-                              "only where the program offers a device setting per task. GPU Fusion cannot add one.");
+                              "only where the program offers a device setting per task. GPUFusion cannot add one.");
     r.cases << (sys.preferenceMovesApps
         ? QStringLiteral("Two programs on different GPUs: possible — Windows' preference places programs on either GPU here.")
         : QStringLiteral("Two programs on different GPUs: possible only for programs that choose their GPU themselves; Windows' preference "
                          "does not move programs between these GPUs on this PC (verified)."));
     r.cases << QStringLiteral("A game on one GPU while another program computes on the other: possible when the second program selects "
-                              "the other GPU itself — GPU Fusion's Workload Lab does exactly this with its own workloads.");
+                              "the other GPU itself — GPUFusion's Workload Lab does exactly this with its own workloads.");
 
     if (!imports) {
         r.support = explicitPossible ? DualGpuSupport::Unknown : DualGpuSupport::NotPossible;
@@ -83,7 +83,7 @@ DualGpuAssessment assessDualGpu(const QString& exe, const std::optional<QStringL
     } else if (apis.d3d12) {
         r.support = DualGpuSupport::OnlyIfApplicationImplementsIt;
         r.verdict = QStringLiteral("%1 uses Direct3D 12, so it *could* use both GPUs if it implements explicit multi-adapter — only the "
-                                   "program can do that; GPU Fusion cannot switch it on.").arg(exe);
+                                   "program can do that; GPUFusion cannot switch it on.").arg(exe);
     } else {
         r.support = DualGpuSupport::NotPossible;
         r.verdict = QStringLiteral("%1 does not use Direct3D 12, so it has no Windows mechanism for spreading one workload over two GPUs.").arg(exe);

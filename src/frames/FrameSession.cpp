@@ -215,7 +215,7 @@ QStringList summaryLines(const FrameSession& s)
     }
     out << QStringLiteral("Measurement cost: the capture helper used %1 % of all CPU cores and %2 MB of memory%3; %4 events received, %5 lost.")
                .arg(s.capture.helperCpuPercent, 0, 'f', 2).arg(s.capture.helperPeakWorkingSetMB, 0, 'f', 1)
-               .arg(s.fusionCpuPercent >= 0 ? QStringLiteral(", GPU Fusion %1 %").arg(s.fusionCpuPercent, 0, 'f', 2) : QString())
+               .arg(s.fusionCpuPercent >= 0 ? QStringLiteral(", GPUFusion %1 %").arg(s.fusionCpuPercent, 0, 'f', 2) : QString())
                .arg(s.capture.events).arg(s.capture.eventsLost);
     if (s.capture.eventsLost > 0 || s.capture.buffersLost > 0)
         out << QStringLiteral("Some events were lost, so some frames may be missing and the frame times around them too long.");
@@ -285,7 +285,7 @@ QString reportHtml(const FrameSession& s, const FrameSession* before)
                         "(busiest engine per GPU).</li>"
                         "<li><b>Not measured</b>: when frames were actually shown on the display, dropped frames, input latency, GPU time per frame.</li>"
                         "<li>Nothing was loaded into the program and nothing about it was changed.</li></ul>");
-    h += QStringLiteral("<p class=\"m\">GPU Fusion frame-time measurement, format 1.</p></body></html>");
+    h += QStringLiteral("<p class=\"m\">GPUFusion frame-time measurement, format 1.</p></body></html>");
     return h;
 }
 

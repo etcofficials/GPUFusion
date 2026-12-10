@@ -139,7 +139,7 @@ QString displayName(const AppProfile& profile)
 namespace {
 
 const char* kSdkHint = "Programs that choose their GPU themselves (their own setting) use it regardless; programs integrating the "
-                       "GPU Fusion SDK receive the chosen GPU when GPU Fusion launches them.";
+                       "GPUFusion SDK receive the chosen GPU when GPUFusion launches them.";
 
 } // namespace
 
@@ -175,11 +175,11 @@ ModeCapability assessMode(const AppProfile& profile, GpuMode mode, const Capabil
             c.summary = QStringLiteral("Only one GPU is available.");
             return c;
         }
-        c.mechanism = QStringLiteral("Launch through GPU Fusion with both GPUs passed to the program (GPUFUSION_ADAPTERS)");
+        c.mechanism = QStringLiteral("Launch through GPUFusion with both GPUs passed to the program (GPUFUSION_ADAPTERS)");
         c.status = ModeStatus::NeedsAppSupport;
-        c.summary = QStringLiteral("Only programs that integrate the GPU Fusion SDK (or otherwise divide their own work between GPUs) can "
+        c.summary = QStringLiteral("Only programs that integrate the GPUFusion SDK (or otherwise divide their own work between GPUs) can "
                                    "use both; for any other program, games included, this mode behaves like Automatic: one GPU, chosen by "
-                                   "Windows. GPU Fusion does not split another program's work.");
+                                   "Windows. GPUFusion does not split another program's work.");
         c.reasons << QStringLiteral("Splitting one rendering workload across both GPUs (class E): %1").arg(in.dualGpu.cases.value(0))
                   << in.dualGpu.verdict;
         c.reasons.append(in.dualGpu.evidence);
@@ -207,11 +207,11 @@ ModeCapability assessMode(const AppProfile& profile, GpuMode mode, const Capabil
     auto argumentsMechanism = [&](const QString& lead) {
         c.status = ModeStatus::Expected;
         c.write.reset(); // a Windows value would not be shown to work: none is written
-        c.mechanism = QStringLiteral("The program's own GPU option in its launch arguments, filled in for %1 when GPU Fusion starts it")
+        c.mechanism = QStringLiteral("The program's own GPU option in its launch arguments, filled in for %1 when GPUFusion starts it")
                           .arg(target);
         c.summary = QStringLiteral("%1 this profile passes the GPU to the program through its own option. Use \"Verify on this PC\" to "
                                    "confirm that the program honours it.").arg(lead);
-        c.reasons << QStringLiteral("Applies only when the program is started through GPU Fusion (Launch, Verify, a shortcut made with "
+        c.reasons << QStringLiteral("Applies only when the program is started through GPUFusion (Launch, Verify, a shortcut made with "
                                     "\"Create shortcut…\", or --launch-profile); started any other way, it uses its default GPU.");
     };
     // Variants never use Windows' per-app value: there is one per executable, owned by the main profile.
@@ -223,7 +223,7 @@ ModeCapability assessMode(const AppProfile& profile, GpuMode mode, const Capabil
         c.status = ModeStatus::NeedsAppSupport;
         c.mechanism = QStringLiteral("The program's own GPU option (GPU placeholder in the launch arguments) or the SDK");
         c.summary = QStringLiteral("Windows stores only one GPU preference per program, and it belongs to the main profile. A variant "
-                                   "reaches %1 through the program's own GPU option or the GPU Fusion SDK.").arg(target);
+                                   "reaches %1 through the program's own GPU option or the GPUFusion SDK.").arg(target);
         c.reasons << QStringLiteral("Put the program's GPU option in this variant's launch arguments with a GPU placeholder (e.g. "
                                     "{luid_pair}, {dxgi_index}).");
     } else switch (plan.enforcement) {
@@ -243,10 +243,10 @@ ModeCapability assessMode(const AppProfile& profile, GpuMode mode, const Capabil
             break;
         }
         c.status = ModeStatus::NeedsAppSupport;
-        c.mechanism = QStringLiteral("Launch through GPU Fusion with the GPU passed to the program (GPUFUSION_ADAPTERS)");
+        c.mechanism = QStringLiteral("Launch through GPUFusion with the GPU passed to the program (GPUFUSION_ADAPTERS)");
         c.summary = QStringLiteral("Windows cannot place programs on %1 here. %2").arg(target, QLatin1StringView(kSdkHint));
         c.reasons << QStringLiteral("If the program has its own GPU option, put it in the launch arguments with a GPU placeholder "
-                                    "(e.g. {luid_pair}, {dxgi_index}); GPU Fusion fills it in for %1.").arg(target)
+                                    "(e.g. {luid_pair}, {dxgi_index}); GPUFusion fills it in for %1.").arg(target)
                   << QStringLiteral("Hypothesis (needs your decision, untested): driving the display from %1 and making it the primary "
                                     "display adapter would make it the default for programs that do not choose a GPU.").arg(target);
         break;

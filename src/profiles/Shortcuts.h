@@ -1,10 +1,10 @@
 #pragma once
 
-// Shortcuts that start a program through its GPU Fusion profile. A profile's GPU option (placeholders
-// in its arguments), the SDK variables and the running-instance check apply only when GPU Fusion
+// Shortcuts that start a program through its GPUFusion profile. A profile's GPU option (placeholders
+// in its arguments), the SDK variables and the running-instance check apply only when GPUFusion
 // starts the program; a shortcut makes that the everyday way to start it. The shortcut runs
 //   GPUFusion.exe --launch-profile <id> --interactive [--data-dir <dir>]
-// which starts the program without showing GPU Fusion's window, and asks (in a small dialog) what to
+// which starts the program without showing GPUFusion's window, and asks (in a small dialog) what to
 // do if the program is already running. Shortcuts are written only where the user chooses.
 
 #include "profiles/AppProfile.h"
@@ -28,7 +28,7 @@ struct ShortcutSpec {
 
 // "<program name> (<mode>)", safe as a file name.
 QString shortcutName(const AppProfile& profile);
-// `dataDir` non-empty: GPU Fusion was started with --data-dir, so the shortcut uses the same data.
+// `dataDir` non-empty: GPUFusion was started with --data-dir, so the shortcut uses the same data.
 QStringList shortcutArguments(const AppProfile& profile, const QString& dataDir = {});
 ShortcutSpec profileShortcut(const AppProfile& profile, const QString& gpuFusionExe, const QString& folder, const QString& dataDir = {});
 // Command-line form of the arguments (quoted where needed), as stored in the .lnk.

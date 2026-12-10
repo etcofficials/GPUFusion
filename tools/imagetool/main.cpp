@@ -1,4 +1,4 @@
-// GPUFusionImage — a real workload for both GPUs: filters photographs with the GPU Fusion SDK's row
+// GPUFusionImage — a real workload for both GPUs: filters photographs with the GPUFusion SDK's row
 // kernels (public headers only, no Qt) and measures it against the best single GPU.
 //
 // The filter is the SDK's sample kernel, a tent blur of radius R in exact integer arithmetic. Every
@@ -10,7 +10,7 @@
 //   batch  whole images as independent jobs; each GPU takes whole images from a shared queue, the
 //          slower GPU only when it would finish before the faster one finishes the rest
 //          (capability: independent jobs running concurrently on both GPUs)
-// Each is compared with the same work on the fastest GPU alone, using GPU Fusion's significance rule
+// Each is compared with the same work on the fastest GPU alone, using GPUFusion's significance rule
 // (difference > twice the combined standard error and > 1 %); otherwise "no significant difference".
 //
 //   GPUFusionImage.exe [--in <file|folder> ...] [--out <folder>] [--radius R] [--runs N]
@@ -222,7 +222,7 @@ std::string statsJson(const Stats& s)
     return "{\"n\":" + std::to_string(s.n) + ",\"mean\":" + num(s.mean) + ",\"sd\":" + num(s.sd) + ",\"median\":" + num(s.median) + ",\"min\":"
          + num(s.min) + ",\"max\":" + num(s.max) + "}";
 }
-// GPU Fusion's rule: faster/slower only beyond twice the combined standard error and 1 %.
+// GPUFusion's rule: faster/slower only beyond twice the combined standard error and 1 %.
 std::string verdict(const Stats& a, const Stats& base)
 {
     if (a.n < 2 || base.n < 2)
@@ -304,7 +304,7 @@ int wmain(int argc, wchar_t** argv)
         reference(img, radius);
     json += ",\"cpuReferenceMs\":" + num(nowMs() - refStart, 1);
 
-    // Every hardware adapter (or the ones GPU Fusion offered), one row executor each.
+    // Every hardware adapter (or the ones GPUFusion offered), one row executor each.
     ComPtr<IDXGIFactory1> factory;
     CreateDXGIFactory1(IID_PPV_ARGS(&factory));
     std::vector<ComPtr<IDXGIAdapter1>> offered = gpufusion::adapters(factory.Get());

@@ -1,56 +1,56 @@
-# GPU Fusion SDK (optional), version 2 (row kernels, C library and Godot extension since GPU Fusion 1.14)
+# GPUFusion SDK (optional), version 2 (row kernels, C library and Godot extension since GPUFusion 1.14)
 
-GPU Fusion is a generic GPU manager: it works with any executable, and no program needs to know about
+GPUFusion is a generic GPU manager: it works with any executable, and no program needs to know about
 it. The SDK is for programs whose developers choose to integrate it, so that they can:
 
-- **follow the GPU choice made in GPU Fusion**, even where Windows cannot enforce that choice;
+- **follow the GPU choice made in GPUFusion**, even where Windows cannot enforce that choice;
 - **divide their own work between GPUs** when the user picks "Both GPUs (SDK programs)", with
-  GPU Fusion's adaptive, NVIDIA-first scheduler.
+  GPUFusion's adaptive, NVIDIA-first scheduler.
 
 **Which programs use it:**
 
-- GPU Fusion's own `GPUFusionProbe.exe`, `GPUFusionSplitDemo.exe` and `GPUFusionImage.exe`;
-- Godot projects that include the GPU Fusion extension (`sdk/godot`);
+- GPUFusion's own `GPUFusionProbe.exe`, `GPUFusionSplitDemo.exe` and `GPUFusionImage.exe`;
+- Godot projects that include the GPUFusion extension (`sdk/godot`);
 - anything that loads `GPUFusionSDK.dll`.
 
 No other program, games and browsers included, uses it unless its developers add it. In particular,
-Roblox and Minecraft do not use it, and GPU Fusion cannot add it to them (see
+Roblox and Minecraft do not use it, and GPUFusion cannot add it to them (see
 [GPU_SELECTION.md](GPU_SELECTION.md#roblox-and-minecraft)).
 
 The SDK is header-only (C++17, Windows, MIT License), with nothing to build and no DLL to ship:
 
 | Header | Contents |
 |---|---|
-| [`gpufusion.h`](../sdk/include/gpufusion/gpufusion.h) | the mode and adapters GPU Fusion offered, the format version, a weighted split |
+| [`gpufusion.h`](../sdk/include/gpufusion/gpufusion.h) | the mode and adapters GPUFusion offered, the format version, a weighted split |
 | [`d3d11.h`](../sdk/include/gpufusion/d3d11.h) | the capabilities of each adapter, and one Direct3D 11 device per adapter |
 | [`scheduler.h`](../sdk/include/gpufusion/scheduler.h) | the adaptive scheduler (independent work units over several devices), measured per-device times, a fallback to the primary device, and the `Balancer` (with `save()`/`restore()` of what it learned) |
 | [`rows.h`](../sdk/include/gpufusion/rows.h) | **row kernels** (1.14): one SM 4.0 pixel shader run over an image's rows on every GPU, inputs uploaded with halo rows, results copied back. Each step is timed with GPU timestamps; waits sleep on a DXGI event. Includes a CPU reference of the sample kernel. |
 | [`gpufusion_c.h`](../sdk/include/gpufusion/gpufusion_c.h) + `GPUFusionSDK.dll` | the same engine behind a **plain C interface** (1.14), for other languages and engines' native plugins: C#, Java (FFM), Python (ctypes), Rust, Unity native plugins |
 | [`sdk/shaders/blur_ps.hlsl`](../sdk/shaders/blur_ps.hlsl) | the sample row kernel: a tent blur in exact integer arithmetic |
 
-A program that is not launched by GPU Fusion gets the default adapter only. Nothing breaks.
+A program that is not launched by GPUFusion gets the default adapter only. Nothing breaks.
 
 ## The contract (format version 1)
 
-When GPU Fusion starts a program from its profile (GPU Manager → *Launch* / *Verify on this PC*,
+When GPUFusion starts a program from its profile (GPU Manager → *Launch* / *Verify on this PC*,
 `--launch-profile`, `--verify-profile`), or runs it as a job of a batch, it sets these variables:
 
 | Variable | Value |
 |---|---|
-| `GPUFUSION_ENV_VERSION` | `1`: the format of these variables. GPU Fusion before 1.12 did not set it; the format was the same. |
+| `GPUFUSION_ENV_VERSION` | `1`: the format of these variables. GPUFusion before 1.12 did not set it; the format was the same. |
 | `GPUFUSION_MODE` | `automatic`, `integrated`, `discrete` or `both` |
 | `GPUFUSION_ADAPTERS` | comma-separated adapter LUIDs `HHHHHHHH_LLLLLLLL`, in order of use (Both: the discrete GPU first, the primary; then the integrated one). Empty for Automatic. |
 | `GPUFUSION_PROFILE` | the profile id (not set for batch jobs) |
 
-LUIDs are valid only until the next restart, so GPU Fusion passes them fresh at every launch. A
-profile can switch this off with "Tell the program which GPU to use…". If a newer GPU Fusion sets a
+LUIDs are valid only until the next restart, so GPUFusion passes them fresh at every launch. A
+profile can switch this off with "Tell the program which GPU to use…". If a newer GPUFusion sets a
 format version this SDK does not know, or the value is not a version number,
 `environmentSupported()` is false. `mode()` and
-`requestedLuids()` then act as if the program was not launched by GPU Fusion, so the program falls
+`requestedLuids()` then act as if the program was not launched by GPUFusion, so the program falls
 back to the default adapter.
 
-**Limitation:** the variables reach only the process GPU Fusion starts and its children. Two cases
-lose them, and GPU Fusion warns about both when it launches such a program:
+**Limitation:** the variables reach only the process GPUFusion starts and its children. Two cases
+lose them, and GPUFusion warns about both when it launches such a program:
 
 - A Microsoft Store / Xbox package may be started through its package.
 - A copy that is already running may take over a new start.
@@ -85,7 +85,7 @@ for (each job of the same kind) {
 
 How `run()` divides the work:
 
-- **Device 0 is the primary.** In Both mode this is the discrete GPU, because GPU Fusion lists it
+- **Device 0 is the primary.** In Both mode this is the discrete GPU, because GPUFusion lists it
   first. If you measure the devices yourself, put the fastest first. The primary takes batches from
   the front of the range and always does most of the work.
 - **Every other device is a helper.** It takes small batches from the back, but only up to its
@@ -131,7 +131,7 @@ in every time below. GT 730 and Intel are listed in that order. More detail is i
 |---|---|
 | `GPUFusionSplitDemo --all-adapters --size standard --runs 8` (1.12.1, 3 runs) | GT 730 alone: 62.2–62.8 ms median. Intel alone: 316–318 ms. Adaptive (conservative): 53.5–54.1 ms median, with Intel doing 13.6 % of the rows. Verdict "faster", 1.13–1.14×. Copy to system memory (GPU timestamps): about 3 ms per run on the GT 730 and 0.9 ms on the Intel GPU. Every image was bit-exact. |
 | `GPUFusionProbe` in a Both profile | both GPUs did work. The probe renders the same work on each GPU; it does not split it. |
-| `GPUFusionSplitDemo` in a Both profile (`tst_splitdemo_live`) | GPU Fusion's verification: "Both GPUs used". |
+| `GPUFusionSplitDemo` in a Both profile (`tst_splitdemo_live`) | GPUFusion's verification: "Both GPUs used". |
 
 ## Row kernels: real work on both GPUs at once (1.14)
 
@@ -225,7 +225,7 @@ All outputs were compared bit for bit with the CPU reference; every one matched.
 - **What it does not do:** it does not change how Godot renders.
 - **Godot 4.7.2 quirks seen here:**
   - **The first headless `--import`** of a project with *any* GDExtension crashes Godot on exit (an empty
-    extension with no GPU Fusion code does the same); a second import and normal runs work.
+    extension with no GPUFusion code does the same); a second import and normal runs work.
     `build-godot.ps1` retries the import once.
   - **The extension is built against godot-cpp `template_debug`.** A `template_release` build crashed
     the editor's import.
@@ -242,7 +242,7 @@ All outputs were compared bit for bit with the CPU reference; every one matched.
 - **Java 22+:** the Foreign Function & Memory API calls the same functions.
 
 **Java and Minecraft:** a Java program or mod could call `GPUFusionSDK.dll` through FFM. No such mod
-exists, and Minecraft itself cannot be changed by GPU Fusion (see
+exists, and Minecraft itself cannot be changed by GPUFusion (see
 [GAME_MULTI_GPU_FEASIBILITY.md](GAME_MULTI_GPU_FEASIBILITY.md)).
 
 ## What the SDK cannot do

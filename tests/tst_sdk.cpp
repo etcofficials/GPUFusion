@@ -1,4 +1,4 @@
-// Tests for the header-only GPU Fusion SDK: mode and adapter requests from the environment GPU Fusion
+// Tests for the header-only GPUFusion SDK: mode and adapter requests from the environment GPUFusion
 // sets (and its format version), adapter resolution and per-adapter devices against the real DXGI
 // factory, the weighted split, and the scheduler + Balancer with simulated devices (no GPU needed):
 // every unit exactly once, helper failures re-run on the primary, the "would delay the end" rule,
@@ -52,7 +52,7 @@ private Q_SLOTS:
         SetEnvironmentVariableW(L"GPUFUSION_ENV_VERSION", nullptr);
     }
 
-    // GPUFUSION_ENV_VERSION: missing -> 0 (not launched) or 1 (older GPU Fusion); a newer format is
+    // GPUFUSION_ENV_VERSION: missing -> 0 (not launched) or 1 (older GPUFusion); a newer format is
     // ignored, so such a program falls back to the default adapter instead of misreading it.
     void environmentVersion()
     {

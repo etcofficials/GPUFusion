@@ -25,7 +25,7 @@ class AppContext;
 // The generic GPU manager: one saved profile per program (any executable — picked from the installed
 // and running programs or browsed to), a GPU mode per profile (Automatic / Integrated / Discrete /
 // Both) with what that mode can achieve for this program on this PC, and apply / launch / verify.
-// GPU Fusion applies the strongest justified generic mechanism and verifies real GPU use; it never
+// GPUFusion applies the strongest justified generic mechanism and verifies real GPU use; it never
 // injects into or patches the program.
 class GpuManagerPage : public QWidget {
     Q_OBJECT

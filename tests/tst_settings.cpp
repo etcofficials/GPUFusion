@@ -45,7 +45,7 @@ private Q_SLOTS:
         s.benchmarkWarmupRuns = 2;
         s.benchmarkMeasuredRuns = 10;
         s.benchmarkRetentionDays = 0;
-        s.profileBackupFolder = QStringLiteral("D:\\Backups\\GPU Fusion");
+        s.profileBackupFolder = QStringLiteral("D:\\Backups\\GPUFusion");
         s.profileBackupsKept = 25;
         s.windowGeometry = QByteArray("\x01\x02geometry", 10);
 

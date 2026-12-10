@@ -138,7 +138,7 @@ FrameSession measureFrames(const QList<mon::MonitorTarget>& targets, const Measu
     qCInfo(lcApp).noquote() << QStringLiteral("Frame capture: measuring %1 (process %2) for %3 s%4").arg(s.processName).arg(o.pid).arg(o.seconds)
                                    .arg(elevate ? QStringLiteral(", helper started through the administrator prompt") : QString());
 
-    // While the helper captures: GPU Fusion's estimate of the process's GPU use, once a second.
+    // While the helper captures: GPUFusion's estimate of the process's GPU use, once a second.
     QList<quint64> pdhLuids;
     QList<win::KmtProcessProvider::Adapter> legacy;
     QHash<quint64, Accumulator> acc;

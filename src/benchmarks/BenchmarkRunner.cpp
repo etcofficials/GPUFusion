@@ -432,7 +432,7 @@ Session runBenchmarks(const QList<BenchmarkSpec>& specs, const RunOptions& optio
         const double wall = nowMs() - wall0;
         if (!failed && r.samples.size() == options.measuredRuns && wall > 0) {
             r.cpuPercent = mon::MetricValue::ok(100.0 * double(processCpu100ns() - cpu0) / 1e4 / wall / std::max(1, QThread::idealThreadCount()),
-                                                QStringLiteral("GPU Fusion's CPU time during the measured runs, share of all cores"));
+                                                QStringLiteral("GPUFusion's CPU time during the measured runs, share of all cores"));
             if (!gpuSample.isEmpty()) {
                 QList<mon::AdapterSample> s = gpuSample;
                 kmt.sample(s);
@@ -441,7 +441,7 @@ Session runBenchmarks(const QList<BenchmarkSpec>& specs, const RunOptions& optio
                                                                   : s.first().dedicatedUsed;
             }
         }
-        r.peakWorkingSetMB = mon::MetricValue::ok(peakWorkingSetMB(), QStringLiteral("GPU Fusion's peak working set so far"));
+        r.peakWorkingSetMB = mon::MetricValue::ok(peakWorkingSetMB(), QStringLiteral("GPUFusion's peak working set so far"));
         if (!failed && r.samples.size() < options.measuredRuns)
             r.status = Status::Cancelled;
         summarize(r);

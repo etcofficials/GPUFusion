@@ -20,7 +20,7 @@ every mode the page shows what it can do **for this program on this PC**:
 | Mode | Class | Mechanism (strongest generic one that is justified) | Reference PC |
 |---|---|---|---|
 | Automatic | A | remove the program's Windows preference | Verified |
-| Integrated GPU | A | Windows preference *only if verified to work*; otherwise no value, and the GPU is passed to the program when GPU Fusion launches it: through its own option (GPU placeholder in the arguments, 1.3) or the SDK | **Only with the program's support**: Windows cannot place programs on the Intel GPU here. Verified on Intel: Microsoft Edge and Brave (their own option), FFmpeg, and an SDK program. |
+| Integrated GPU | A | Windows preference *only if verified to work*; otherwise no value, and the GPU is passed to the program when GPUFusion launches it: through its own option (GPU placeholder in the arguments, 1.3) or the SDK | **Only with the program's support**: Windows cannot place programs on the Intel GPU here. Verified on Intel: Microsoft Edge and Brave (their own option), FFmpeg, and an SDK program. |
 | Discrete GPU | A | Windows preference `GpuPreference=2;` | Verified |
 | Both GPUs | D | no Windows value; both GPUs passed to the program (SDK) | Only with the program's support. The SDK probe was verified using both. |
 
@@ -40,7 +40,7 @@ reported as "Both GPUs used" with the explicit note that it does not show a spee
 ## The program's own GPU option (1.3)
 
 Many programs have their own command-line option for choosing a GPU. A profile's launch arguments can
-contain **GPU placeholders**. GPU Fusion fills them in at every launch for the GPU of the profile's
+contain **GPU placeholders**. GPUFusion fills them in at every launch for the GPU of the profile's
 mode: Integrated means the integrated GPU, Discrete and Both mean the discrete GPU.
 
 | Placeholder | Example (Intel HD 2000 here) |
@@ -56,9 +56,9 @@ In Automatic mode, arguments containing a placeholder are left out, so the progr
 itself. The profile stores the placeholder, not the value, so it stays valid when Windows assigns
 new LUIDs at the next boot. A mode that Windows cannot enforce becomes **Expected** when the
 arguments carry such an option. It becomes **Verified for this program** once *Verify on this PC*
-confirms it. This only applies when the program is started from GPU Fusion.
+confirms it. This only applies when the program is started from GPUFusion.
 
-**Known options** are optional suggestions that fill in the option for a program GPU Fusion
+**Known options** are optional suggestions that fill in the option for a program GPUFusion
 recognises by executable name. Each one states its evidence. You can add your own in
 `data\config\gpu-options.json`:
 
@@ -68,7 +68,7 @@ recognises by executable name. Each one states its evidence. You can add your ow
 
 | Program | Option | Evidence on the reference PC (2026-10-26) |
 |---|---|---|
-| Microsoft Edge, Brave | `--use-adapter-luid={luid_pair}` | **Verified:** with the Intel LUID, WebGL rendered by ANGLE on Intel HD Graphics (renderer string `ANGLE (Intel, Intel(R) HD Graphics … D3D11)`), and GPU Fusion's verification confirmed work only on Intel. Without the switch, with the GT 730's LUID, or with an invalid LUID: GT 730. |
+| Microsoft Edge, Brave | `--use-adapter-luid={luid_pair}` | **Verified:** with the Intel LUID, WebGL rendered by ANGLE on Intel HD Graphics (renderer string `ANGLE (Intel, Intel(R) HD Graphics … D3D11)`), and GPUFusion's verification confirmed work only on Intel. Without the switch, with the GT 730's LUID, or with an invalid LUID: GT 730. |
 | Chrome, Vivaldi, Opera, Chromium | same switch | not verified here (same Chromium code) |
 | FFmpeg | `-init_hw_device d3d11va=gf:{dxgi_index} -hwaccel d3d11va -hwaccel_device gf` | **Verified:** index 1 → decoding work on Intel; index 0 → GT 730 video engine; identical frame hashes |
 
@@ -93,21 +93,21 @@ Many programs (browsers, chat apps) also hand a new launch over to the instance 
 running. So *Launch* and *Verify on this PC* now check whether the program is running. If it is,
 they explain why that matters and offer:
 
-- **Close it and continue:** GPU Fusion sends a close request to the program's top-level windows,
+- **Close it and continue:** GPUFusion sends a close request to the program's top-level windows,
   as if you clicked their close buttons, and waits up to 15 s. It never ends a program by force.
   If the program asks to save something, keeps running in the background, or has no window (tray
-  only), GPU Fusion says so and stops.
+  only), GPUFusion says so and stops.
 - **Continue anyway**, or **Cancel**.
 
 On the command line, `--close-running` does the same for `--launch-profile` / `--verify-profile`
 (exit code 10 if the program stays open). Without it, a warning is logged. Tested only with GPU
 Fusion's own probe (`tst_running_live`: closes on request; one that refuses or has no window is
-reported and left running). GPU Fusion never closed any of your programs during development.
+reported and left running). GPUFusion never closed any of your programs during development.
 
 ### GPU shortcuts (1.5)
 
 A profile's GPU option, launch arguments, SDK variables and running-program check apply only when
-GPU Fusion starts the program. **Create shortcut…** (GPU Manager), or `--create-shortcut <exe|id>
+GPUFusion starts the program. **Create shortcut…** (GPU Manager), or `--create-shortcut <exe|id>
 [--shortcut-dir <folder>]`, writes a shortcut such as `msedge (Integrated GPU).lnk` with the program's
 own icon. By default it goes on the Desktop; in the GUI you choose where. It runs:
 
@@ -115,12 +115,12 @@ own icon. By default it goes on the Desktop; in the GUI you choose where. It run
 GPUFusion.exe --launch-profile <profile id> --interactive [--data-dir <dir>]
 ```
 
-This starts the program through its profile **without opening GPU Fusion's window**, filling in the
+This starts the program through its profile **without opening GPUFusion's window**, filling in the
 GPU placeholders for the mode's GPU at that moment, so new LUIDs after a restart do not matter. If
 the program is already running, a small dialog offers *Close it and start* / *Start anyway* /
 *Cancel*. Problems such as a removed profile, or a program that does not close, are shown in a
 dialog. The shortcut follows later changes to the profile. It stops working if the profile is removed
-or GPU Fusion is moved; GPU Fusion's uninstaller does not delete shortcuts you made.
+or GPUFusion is moved; GPUFusion's uninstaller does not delete shortcuts you made.
 
 Verified: a shortcut opened through the Windows shell, as Explorer does on a double-click, started
 the probe with `--adapter 00000000_0000870F`, the Intel GPU's LUID at that boot
@@ -141,7 +141,7 @@ profile it now compares that with the profile, **without launching anything**:
 | *mode* · idle | no GPU work right now, so nothing to compare |
 | Automatic | its profile does not ask for a GPU |
 
-A ✗ usually means the program was started another way than through GPU Fusion, which is how the
+A ✗ usually means the program was started another way than through GPUFusion, which is how the
 program's own GPU option and the SDK apply, or that it was already running when a Windows preference
 was applied. *GPU profile…* opens the program in the GPU Manager. Tested with live monitoring
 (`tst_applications_ui`): the probe with an Integrated profile, started normally, was flagged ✗ on
@@ -181,7 +181,7 @@ installed are imported, listed, and shown as missing until they are. Command lin
 
 Programs built on Chromium (browsers, Electron and CEF apps) ship `icudtl.dat` and a V8 snapshot
 (`v8_context_snapshot.bin` or `snapshot_blob.bin`). These files sit next to the executable (Electron,
-e.g. Discord) or in a version folder beside it (Chrome, Edge, Brave). For such programs GPU Fusion
+e.g. Discord) or in a version folder beside it (Chrome, Edge, Brave). For such programs GPUFusion
 suggests the Chromium switch `--use-adapter-luid={luid_pair}`. The suggestion is marked *detected,
 not verified with this program*, because some apps do not pass command-line switches on to Chromium.
 Programs known by name keep their own entry and evidence.
@@ -197,15 +197,15 @@ Programs known by name keep their own entry and evidence.
 
 Edge's sandboxed GPU process cannot be opened with `PROCESS_QUERY_INFORMATION`, so the D3DKMT
 per-process statistics for the Intel (WDDM 1.2) GPU missed its work, and the verdict said "no GPU
-activity". GPU Fusion now retries with `PROCESS_QUERY_LIMITED_INFORMATION`, which works, and then
+activity". GPUFusion now retries with `PROCESS_QUERY_LIMITED_INFORMATION`, which works, and then
 sees the work. Processes that still cannot be opened are named in the result, and "no activity" is
 qualified instead of claimed.
 
 ## Diagnosis: why "use the Intel GPU" did nothing
 
-GPU Fusion's buttons were already writing the real Windows setting correctly — the value is in
+GPUFusion's buttons were already writing the real Windows setting correctly — the value is in
 `HKCU\Software\Microsoft\DirectX\UserGpuPreferences` and reads back as written. The setting simply
-has no effect on this PC, for reasons GPU Fusion now reads from Windows itself:
+has no effect on this PC, for reasons GPUFusion now reads from Windows itself:
 
 | | NVIDIA GeForce GT 730 | Intel HD Graphics 2000 |
 |---|---|---|
@@ -224,9 +224,9 @@ preference): GT 730 every time. Measured with real rendering (below): a program 
 `GpuPreference=1;` (power saving) still renders on the GT 730.
 
 **This is a property of the hardware/driver/display configuration, not something a registry value
-can change.** GPU Fusion does not modify drivers, firmware or global settings.
+can change.** GPUFusion does not modify drivers, firmware or global settings.
 
-## What GPU Fusion does now
+## What GPUFusion does now
 
 ### Choices, and what gets written
 
@@ -246,7 +246,7 @@ LUIDs at every boot. Every write is journalled first, read back afterwards, and 
 ### Verifying a program ("Verify on this PC…" / `--verify-app`)
 
 1. **Preference saved** — read back from Windows (or "not applicable" for Automatic).
-2. **Application launched** — GPU Fusion starts it with the user's normal environment; if an instance
+2. **Application launched** — GPUFusion starts it with the user's normal environment; if an instance
    was already running it says so (Windows applies a preference only at process start).
 3. **GPU activity observed** — once per second, per process of the *launched tree* (the program and
    every process it starts, matched by parent PID and creation time so reused PIDs are not counted),
@@ -255,9 +255,9 @@ LUIDs at every boot. Every write is journalled first, read back afterwards, and 
    engines, other processes (e.g. the desktop compositor) and total GPU load are never counted.
 4. **Requested GPU confirmed** — rendering only on the requested adapter → *Confirmed*; on another →
    *Not applied*; on both → *Partly*. The Intel WDDM 1.2 driver does not name its engines, so work
-   there is reported as "of unknown type": GPU Fusion can say *where* it ran, not that it was 3D.
+   there is reported as "of unknown type": GPUFusion can say *where* it ran, not that it was 3D.
 
-If the rendering comes from a different executable than the one selected (a launcher), GPU Fusion
+If the rendering comes from a different executable than the one selected (a launcher), GPUFusion
 names it and offers to configure that executable instead.
 
 ### Measured on the reference PC (2026-10-20)
@@ -272,7 +272,7 @@ names it and offers to configure that executable instead.
 
 So: **NVIDIA selection works** (it is also the default). **Intel selection cannot be enforced by
 Windows here** — verified with actual rendering, not inferred. Programs that choose their adapter
-themselves (in their own settings) can use the Intel GPU, and GPU Fusion verifies that too.
+themselves (in their own settings) can use the Intel GPU, and GPUFusion verifies that too.
 
 ## Ways a program *can* end up on the Intel GPU here
 
@@ -280,13 +280,13 @@ themselves (in their own settings) can use the Intel GPU, and GPU Fusion verifie
   then use *Verify on this PC*.
 - The program has a command-line GPU option and is launched from its profile with a GPU placeholder
   (verified with Microsoft Edge, Brave and FFmpeg; see above).
-- The program integrates the GPU Fusion SDK and is launched from its profile (verified with the probe).
+- The program integrates the GPUFusion SDK and is launched from its profile (verified with the probe).
 - For batch work: the program accepts an adapter option on its command line. The dispatcher's command
   template fills in `{dxgi_index}` / `{luid}` per job (verified with FFmpeg `-init_hw_device d3d11va=g:{dxgi_index}`).
 - **Untested hypothesis, needs your decision:** connecting the monitor to the motherboard's video
   output and making the integrated GPU the boot/primary display in the BIOS/UEFI would likely make
   default programs use the Intel GPU — at the cost of the GT 730 for them, and with the HD 2000's
-  much lower performance. GPU Fusion does not change firmware or cabling and does not claim this works.
+  much lower performance. GPUFusion does not change firmware or cabling and does not claim this works.
 
 ## Dual-GPU use (the "Both GPUs" choice)
 
@@ -294,7 +294,7 @@ Since 1.12 the mode is called **Both GPUs (SDK programs)**, and every place that
 what was actually measured:
 
 - **Launch message:** "Started X (process N). Both GPUs were offered to it; only programs that
-  integrate the GPU Fusion SDK use them…". Launches are now logged with their arguments and variables.
+  integrate the GPUFusion SDK use them…". Launches are now logged with their arguments and variables.
 - **Verification of a program that used one GPU:** "One GPU only: …", recorded as `one-gpu`, never
   "Confirmed".
 - **Live check:** see the table above.
@@ -316,7 +316,7 @@ The modes, as the GPU Manager explains them:
 | Two programs on different GPUs | Only programs that pick their GPU themselves (the preference cannot place them). |
 | A game on one GPU, a compute job on the other | Yes, when the second program selects the other GPU itself — the Workload Lab does exactly this. |
 
-For a selected program GPU Fusion reads which graphics APIs it links (PE import table: D3D9/11/12,
+For a selected program GPUFusion reads which graphics APIs it links (PE import table: D3D9/11/12,
 OpenGL, Vulkan, CUDA, OpenCL) and states the verdict. **No setting can make an existing single-GPU
 program use two GPUs**; the Workload Lab shows what is measurably possible with programs written for it.
 
@@ -338,12 +338,12 @@ Investigated after a user saw Roblox at about 57 % 3D on the GT 730 in Both mode
 |---|---|
 | Does Both mode make Roblox or Minecraft use two GPUs? | **No.** Both passes adapter IDs in environment variables. Neither game reads them, so they render on one GPU as in Automatic: the GT 730, which drives the display here. *Confirmed from the source code and by the user's observation.* |
 | Is there a supported way to make either game split its rendering across these GPUs? | **No.** Splitting one game's rendering needs the game's own explicit multi-adapter support and Direct3D 12 on both GPUs; the HD 2000 has none. *Unsupported on this hardware.* |
-| Can GPU Fusion add it? | **No.** That would need code injection or patching the game, which GPU Fusion never does. |
-| Can Roblox be put on the Intel GPU? | No supported adapter option is known for the Roblox player. Windows' preference cannot select the Intel GPU here: even the minimum-power DXGI query returns the GT 730. *Inferred; GPU Fusion has never verified Roblox in Integrated mode on this PC.* |
+| Can GPUFusion add it? | **No.** That would need code injection or patching the game, which GPUFusion never does. |
+| Can Roblox be put on the Intel GPU? | No supported adapter option is known for the Roblox player. Windows' preference cannot select the Intel GPU here: even the minimum-power DXGI query returns the GT 730. *Inferred; GPUFusion has never verified Roblox in Integrated mode on this PC.* |
 | Can Minecraft (Java) be put on the Intel GPU? | Minecraft Java renders with OpenGL (LWJGL in `javaw.exe`). A windowed OpenGL program uses the driver of the GPU that drives its display, the GT 730 here. *Inferred.* |
-| Do GPU Fusion's variables even reach them? | Possibly not. Roblox here is an Xbox/Store package (`G:\XboxGames\…`), and Minecraft's `javaw.exe` lives in a package folder (`…\WpSystem\…`) and is normally started by the launcher with many arguments. Launching such a program warns about this since 1.12. |
+| Do GPUFusion's variables even reach them? | Possibly not. Roblox here is an Xbox/Store package (`G:\XboxGames\…`), and Minecraft's `javaw.exe` lives in a package folder (`…\WpSystem\…`) and is normally started by the launcher with many arguments. Launching such a program warns about this since 1.12. |
 
-What *can* use both GPUs here: GPU Fusion's own workloads (Workload Lab), independent job batches,
+What *can* use both GPUs here: GPUFusion's own workloads (Workload Lab), independent job batches,
 and programs that integrate the SDK, such as `GPUFusionSplitDemo.exe`.
 
 Every legitimate way games could benefit from both GPUs on this PC is assessed in

@@ -1,4 +1,4 @@
-// GPU Fusion SDK sample kernel: tent (triangle) blur of radius R over an RGBA8 image, in exact integer
+// GPUFusion SDK sample kernel: tent (triangle) blur of radius R over an RGBA8 image, in exact integer
 // arithmetic, so the GPU's result equals the CPU reference (gpufusion::blurReference) bit for bit.
 // Shader model 4.0 (feature level 10_0+): runs on the HD Graphics 2000 as well as the GT 730.
 //

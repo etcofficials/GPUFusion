@@ -290,7 +290,7 @@ ChangeResult PreferenceManager::rollback(const QString& recordId, bool force)
     }
     const std::optional<QString> now = m_store.read(record->valueName);
     if (now != record->after && !force) {
-        result.error = QStringLiteral("The setting was changed outside GPU Fusion since (it is now \"%1\"). Undoing would overwrite that newer choice.")
+        result.error = QStringLiteral("The setting was changed outside GPUFusion since (it is now \"%1\"). Undoing would overwrite that newer choice.")
                            .arg(now.value_or(QStringLiteral("not set")));
         return result;
     }
@@ -432,7 +432,7 @@ VerificationResult verifyPreferences(IPreferenceStore& store, ChangeJournal& jou
     const QString name = findValueName(store, probePath).value_or(result.probePath);
     const std::optional<QString> original = store.read(name);
 
-    // Marker first: if GPU Fusion stops mid-run, recoverPending() puts the original back.
+    // Marker first: if GPUFusion stops mid-run, recoverPending() puts the original back.
     journal.setPending(PendingVerification{ name, original });
     QString error;
     if (!journal.save(&error)) {

@@ -31,10 +31,10 @@ struct ApplyResult {
 //  - a verified/expected Windows per-app preference for that GPU, written through the journalled
 //    PreferenceManager and read back;
 //  - otherwise no Windows value at all (any stored one is removed, so it cannot push the program the
-//    other way); the GPU choice then reaches only programs launched by GPU Fusion that read it (SDK).
+//    other way); the GPU choice then reaches only programs launched by GPUFusion that read it (SDK).
 ApplyResult applyProfile(AppProfile& profile, pref::PreferenceManager& manager, const CapabilityInputs& inputs);
 
-// Variables GPU Fusion sets when it launches a program from its profile (read by the SDK):
+// Variables GPUFusion sets when it launches a program from its profile (read by the SDK):
 //   GPUFUSION_MODE=automatic|integrated|discrete|both, GPUFUSION_ADAPTERS=<luid>[,<luid>],
 //   GPUFUSION_PROFILE=<profile id>, GPUFUSION_ENV_VERSION=1 (the format of these variables)
 QHash<QString, QString> launchEnvironment(const AppProfile& profile, const QList<pref::SelectableGpu>& gpus);

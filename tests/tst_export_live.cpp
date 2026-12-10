@@ -37,7 +37,7 @@ private Q_SLOTS:
         const QString text = QString::fromUtf8(md.readAll());
         const QByteArray json = js.readAll();
 
-        QVERIFY(text.contains(QStringLiteral("# GPU Fusion diagnostic report")));
+        QVERIFY(text.contains(QStringLiteral("# GPUFusion diagnostic report")));
         QVERIFY(text.contains(QStringLiteral("## Graphics adapters")));
         QVERIFY(text.contains(QStringLiteral("## Monitoring")));
         const QJsonDocument doc = QJsonDocument::fromJson(json);

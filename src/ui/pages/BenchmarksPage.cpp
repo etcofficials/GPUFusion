@@ -77,11 +77,11 @@ QString detailsHtml(const BenchmarkResult& r)
     for (auto it = r.metrics.begin(); it != r.metrics.end(); ++it)
         lines << QStringLiteral("%1: %2 (± %3)").arg(metricName(it.key())).arg(it.value().mean, 0, 'g', 4).arg(it.value().stddev, 0, 'g', 2);
     lines << QObject::tr("GPU busy during the runs: %1").arg(mon::formatMetric(r.gpuBusyPercent, mon::Unit::Percent));
-    lines << QObject::tr("GPU Fusion CPU use during the runs: %1").arg(mon::formatMetric(r.cpuPercent, mon::Unit::Percent));
+    lines << QObject::tr("GPUFusion CPU use during the runs: %1").arg(mon::formatMetric(r.cpuPercent, mon::Unit::Percent));
     if (r.gpuDedicatedMB.isOk())
         lines << QObject::tr("Dedicated GPU memory in use afterwards: %1 MB").arg(r.gpuDedicatedMB.value, 0, 'f', 0);
     if (r.peakWorkingSetMB.isOk())
-        lines << QObject::tr("GPU Fusion peak memory so far: %1 MB").arg(r.peakWorkingSetMB.value, 0, 'f', 0);
+        lines << QObject::tr("GPUFusion peak memory so far: %1 MB").arg(r.peakWorkingSetMB.value, 0, 'f', 0);
     lines << QObject::tr("Correctness check: %1").arg(r.correctness.toHtmlEscaped());
     for (const QString& w : r.warnings)
         lines << QStringLiteral("⚠ %1").arg(w.toHtmlEscaped());
@@ -153,7 +153,7 @@ BenchmarksPage::BenchmarksPage(AppContext& context, QWidget* parent) : QWidget(p
     runCard->body()->addWidget(m_progress);
     m_status = muted(QString());
     runCard->body()->addWidget(m_status);
-    runCard->body()->addWidget(muted(tr("GPU Fusion pauses its own monitoring while benchmarks run. For repeatable numbers, close games, "
+    runCard->body()->addWidget(muted(tr("GPUFusion pauses its own monitoring while benchmarks run. For repeatable numbers, close games, "
                                         "video and other GPU-heavy programs first. Each benchmark checks its own output where it can; "
                                         "a result whose output is wrong is marked and never used as a baseline.")));
     layout->addWidget(runCard);
@@ -402,7 +402,7 @@ void BenchmarksPage::showSession(int index)
         return;
     }
     const bench::Session& s = service->history().at(index);
-    m_sessionInfo->setText(tr("Started %1 · GPU Fusion %2 · %3 · %4 GB RAM · %5")
+    m_sessionInfo->setText(tr("Started %1 · GPUFusion %2 · %3 · %4 GB RAM · %5")
                                .arg(QLocale().toString(s.started, QLocale::LongFormat), s.appVersion, s.cpu)
                                .arg(s.ramGB, 0, 'f', 1).arg(s.adapters.join(QStringLiteral(", "))));
     const QStringList summary = bench::sessionSummary(s);

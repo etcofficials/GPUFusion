@@ -72,7 +72,7 @@ public:
         LoadedWithFixes, // file read, some fields replaced by defaults (see warnings)
         Missing,         // no file yet; defaults in use
         Corrupt,         // not valid JSON / not an object; file moved aside, defaults in use
-        NewerVersion,    // written by a newer GPU Fusion; read leniently, saving disabled
+        NewerVersion,    // written by a newer GPUFusion; read leniently, saving disabled
         Unreadable       // I/O error; defaults in use
     };
 

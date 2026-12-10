@@ -100,10 +100,10 @@ SettingsPage::SettingsPage(AppContext& context, QWidget* parent) : QWidget(paren
     // Startup
     auto* startup = new Card(tr("Startup"));
     m_startMinimized = new QCheckBox(tr("Start minimized"));
-    m_startMonitoring = new QCheckBox(tr("Start monitoring when GPU Fusion opens"));
+    m_startMonitoring = new QCheckBox(tr("Start monitoring when GPUFusion opens"));
     startup->body()->addWidget(m_startMinimized);
     startup->body()->addWidget(m_startMonitoring);
-    startup->body()->addWidget(note(tr("GPU Fusion never registers itself to start with Windows or installs a background service.")));
+    startup->body()->addWidget(note(tr("GPUFusion never registers itself to start with Windows or installs a background service.")));
     layout->addWidget(startup);
 
     // Appearance
@@ -224,12 +224,12 @@ void SettingsPage::updateBackupNote()
     const QString folder = m_backupFolder->text().trimmed();
     QString text;
     if (folder.isEmpty())
-        text = tr("Off. When a folder is set, GPU Fusion saves all GPU profiles there after every change (an export file, the same "
+        text = tr("Off. When a folder is set, GPUFusion saves all GPU profiles there after every change (an export file, the same "
                   "format as GPU Manager → Export…), keeps the newest ones and deletes nothing else in that folder.");
     else if (QDir::isRelativePath(folder))
-        text = tr("Enter a full path, e.g. D:\\Backups\\GPU Fusion.");
+        text = tr("Enter a full path, e.g. D:\\Backups\\GPUFusion.");
     else if (profiles::onSameVolume(folder, m_context.data().root))
-        text = tr("Warning: this folder is on the same drive as GPU Fusion's data (%1). A backup there does not survive that drive "
+        text = tr("Warning: this folder is on the same drive as GPUFusion's data (%1). A backup there does not survive that drive "
                   "failing; choose a folder on another drive.").arg(QDir::toNativeSeparators(m_context.data().root));
     else
         text = tr("Profiles are saved there after every change. Restore with GPU Manager → Import….");

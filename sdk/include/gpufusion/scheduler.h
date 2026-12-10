@@ -1,4 +1,4 @@
-// GPU Fusion SDK — multi-GPU work scheduler. Header-only, C++17, standard library only; MIT License.
+// GPUFusion SDK — multi-GPU work scheduler. Header-only, C++17, standard library only; MIT License.
 //
 // Divides `total` independent work units (rows, tiles, items) between devices the program created
 // itself, normally one per adapter from gpufusion::adapters() (see d3d11.h). Device 0 is the primary
@@ -8,7 +8,7 @@
 //   - when it would finish its next batch before the primary could finish everything that is left
 //     (the batch is shrunk to fit, or the helper stops),
 // so a slow helper cannot hold up the end of the job by more than the error of one estimate. This is
-// the same rule as GPU Fusion's job dispatcher uses for whole jobs. Units of a batch that a helper
+// the same rule as GPUFusion's job dispatcher uses for whole jobs. Units of a batch that a helper
 // fails are re-run on the primary. Every unit is computed exactly once; run() checks the accounting.
 //
 // Balancer: across repeated runs of one workload, it measures the primary alone first (that run does

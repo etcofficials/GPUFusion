@@ -127,7 +127,7 @@ GpuManagerPage::GpuManagerPage(AppContext& context, QWidget* parent) : QWidget(p
     pick->setToolTip(tr("Choose from installed and running programs"));
     auto* browseButton = new QPushButton(tr("Browse…"));
     m_remove = new QPushButton(tr("Remove profile"));
-    m_remove->setToolTip(tr("Deletes GPU Fusion's profile. A Windows preference it stored stays until you set the mode to Automatic first."));
+    m_remove->setToolTip(tr("Deletes GPUFusion's profile. A Windows preference it stored stays until you set the mode to Automatic first."));
     auto* exportButton = new QPushButton(tr("Export…"));
     exportButton->setToolTip(tr("Save every profile to one file — a backup, or to use them on another PC"));
     auto* importButton = new QPushButton(tr("Import…"));
@@ -156,12 +156,12 @@ GpuManagerPage::GpuManagerPage(AppContext& context, QWidget* parent) : QWidget(p
     buttons->addWidget(importButton);
     connect(exportButton, &QPushButton::clicked, this, [this] {
         const QString path = QFileDialog::getSaveFileName(this, tr("Export GPU profiles"), QStringLiteral("gpufusion-profiles.json"),
-                                                          tr("GPU Fusion profiles (*.json)"));
+                                                          tr("GPUFusion profiles (*.json)"));
         if (!path.isEmpty())
             exportTo(path);
     });
     connect(importButton, &QPushButton::clicked, this, [this] {
-        const QString path = QFileDialog::getOpenFileName(this, tr("Import GPU profiles"), QString(), tr("GPU Fusion profiles (*.json)"));
+        const QString path = QFileDialog::getOpenFileName(this, tr("Import GPU profiles"), QString(), tr("GPUFusion profiles (*.json)"));
         if (path.isEmpty())
             return;
         const auto choice = QMessageBox::question(this, tr("Import GPU profiles"),
@@ -196,9 +196,9 @@ GpuManagerPage::GpuManagerPage(AppContext& context, QWidget* parent) : QWidget(p
     m_arguments = new QLineEdit;
     argsLabel->setBuddy(m_arguments); // Alt+L focuses the field
     m_arguments->setAccessibleName(tr("Launch arguments"));
-    m_arguments->setPlaceholderText(tr("optional, used when GPU Fusion starts the program"));
-    m_arguments->setToolTip(tr("Used when GPU Fusion starts the program. If the program has its own option for choosing a GPU, put it "
-                               "here with a placeholder that GPU Fusion fills in for the GPU of the chosen mode:\n"
+    m_arguments->setPlaceholderText(tr("optional, used when GPUFusion starts the program"));
+    m_arguments->setToolTip(tr("Used when GPUFusion starts the program. If the program has its own option for choosing a GPU, put it "
+                               "here with a placeholder that GPUFusion fills in for the GPU of the chosen mode:\n"
                                "{luid}  {luid_pair} (high,low, as Chromium expects)  {luid_high}  {luid_low}\n"
                                "{dxgi_index}  {vendor_id}  {vendor_hex}  {gpu_name}\n"
                                "In Automatic mode, arguments with a placeholder are left out."));
@@ -210,7 +210,7 @@ GpuManagerPage::GpuManagerPage(AppContext& context, QWidget* parent) : QWidget(p
     knownRow->addWidget(m_knownOption, 1);
     knownRow->addWidget(m_useKnownOption, 0, Qt::AlignTop);
     editor->addLayout(knownRow);
-    m_shareChoice = new QCheckBox(tr("Tell the program which GPU to use when GPU Fusion starts it (GPU Fusion SDK)"));
+    m_shareChoice = new QCheckBox(tr("Tell the program which GPU to use when GPUFusion starts it (GPUFusion SDK)"));
     m_shareChoice->setToolTip(tr("Sets GPUFUSION_MODE, GPUFUSION_ADAPTERS and GPUFUSION_PROFILE for the program. Programs that do not "
                                  "integrate the SDK ignore them."));
     editor->addWidget(m_shareChoice);
@@ -222,7 +222,7 @@ GpuManagerPage::GpuManagerPage(AppContext& context, QWidget* parent) : QWidget(p
     m_verify->setToolTip(tr("Start the program from its profile and observe which GPU(s) its processes really use"));
     m_shortcut = new QPushButton(tr("Create shortcut…"));
     m_shortcut->setToolTip(tr("A shortcut that always starts the program through this profile (its GPU option and arguments, and a "
-                              "question if it is already running) — without opening GPU Fusion's window"));
+                              "question if it is already running) — without opening GPUFusion's window"));
     actions->addWidget(m_apply);
     actions->addWidget(m_launch);
     actions->addWidget(m_verify);
@@ -235,21 +235,21 @@ GpuManagerPage::GpuManagerPage(AppContext& context, QWidget* parent) : QWidget(p
     layout->addWidget(editorCard);
 
     // --- what the modes mean ---------------------------------------------------------------------
-    auto* aboutCard = new Card(tr("What GPU Fusion can and cannot do"));
+    auto* aboutCard = new Card(tr("What GPUFusion can and cannot do"));
     aboutCard->body()->addWidget(note(
-        tr("<b>Automatic:</b> Windows and the program choose the GPU, as without GPU Fusion.<br>"
+        tr("<b>Automatic:</b> Windows and the program choose the GPU, as without GPUFusion.<br>"
            "<b>Integrated GPU / Discrete GPU:</b> one GPU for the whole program — through Windows' per-app preference where it works "
-           "on this PC (verified with the probe), otherwise through the program's own GPU option or the SDK when GPU Fusion starts it. "
+           "on this PC (verified with the probe), otherwise through the program's own GPU option or the SDK when GPUFusion starts it. "
            "If the program still runs on the other GPU, the GPU profile column and Verify say so.<br>"
-           "<b>Both GPUs (SDK programs):</b> both GPUs are offered to a program that integrates the GPU Fusion SDK, which then divides "
+           "<b>Both GPUs (SDK programs):</b> both GPUs are offered to a program that integrates the GPUFusion SDK, which then divides "
            "its own work. Other programs — games such as Roblox or Minecraft included — ignore the offer and run on one GPU, as in Automatic.<br>"
            "<b>Independent job batches</b> (Workload Lab → Job batches, <code>--dispatch</code>): many separate jobs, each one on one GPU.<br>"
-           "<b>Split workload</b> (Workload Lab → Adaptive split, the SDK scheduler): GPU Fusion's own test workload, or an SDK program's, "
+           "<b>Split workload</b> (Workload Lab → Adaptive split, the SDK scheduler): GPUFusion's own test workload, or an SDK program's, "
            "divided into independent units across both GPUs — the GT 730 does most of it, the Intel GPU only as much as measurably helps.<br>"
            "<b>Not possible:</b> splitting one program's rendering across GPUs needs Direct3D 12 on every GPU and the program's own support; "
-           "GPU Fusion cannot add it to a program.<br>"
+           "GPUFusion cannot add it to a program.<br>"
            "Both GPUs showing activity does not by itself mean that work was split or got faster; only a measured comparison with one GPU "
-           "alone shows that. GPU Fusion never injects code into or patches programs.")));
+           "alone shows that. GPUFusion never injects code into or patches programs.")));
     auto* guide = new QPushButton(tr("Open user guide"));
     guide->setToolTip(tr("Step by step: choosing a program's GPU, its own GPU option, shortcuts, checking, variants, backup"));
     auto* guideRow = new QHBoxLayout;
@@ -424,7 +424,7 @@ void GpuManagerPage::removeSelected()
     const auto p = selected();
     if (!p)
         return;
-    QString message = tr("Remove GPU Fusion's profile for %1?").arg(profiles::displayName(*p));
+    QString message = tr("Remove GPUFusion's profile for %1?").arg(profiles::displayName(*p));
     const std::optional<QString> stored = m_context.preferences().manager().rawValue(profiles::resolveCurrentExecutable(p->exePath));
     if (stored && pref::parseGpuPreference(*stored) != pref::GpuPreference::NotSet)
         message += tr("\n\nThe Windows preference it stored (%1) is kept. Set the mode to Automatic and apply first to remove it.").arg(*stored);
@@ -567,7 +567,7 @@ bool GpuManagerPage::createShortcut(const QString& path)
     }
     qCInfo(lcPrefs).noquote() << "Shortcut written:" << s.path << "->" << s.target << profiles::joinArguments(s.arguments);
     m_result->setText(tr("Shortcut created: %1<br><span style='color:%2'>It starts %3 through this profile. It keeps working while this "
-                         "profile exists and GPU Fusion stays in %4; changes to the profile apply to it automatically.</span>")
+                         "profile exists and GPUFusion stays in %4; changes to the profile apply to it automatically.</span>")
                           .arg(s.path.toHtmlEscaped(), colors().textMuted.name(), p->name.toHtmlEscaped(),
                                QDir::toNativeSeparators(QCoreApplication::applicationDirPath()).toHtmlEscaped()));
     return true;
@@ -681,7 +681,7 @@ void GpuManagerPage::applySelected(bool confirm)
     const QString afterText = pref::withGpuPreference(before.value_or(QString()), cap.write.value_or(pref::GpuPreference::NotSet));
     const std::optional<QString> after = afterText.isEmpty() ? std::nullopt : std::optional<QString>(afterText);
     if (confirm && before != after && p->variant.isEmpty()) { // variants never change the Windows value
-        const QString message = tr("Mode: %1\n\nGPU Fusion will change one per-user Windows setting:\n\n"
+        const QString message = tr("Mode: %1\n\nGPUFusion will change one per-user Windows setting:\n\n"
                                    "Key: HKEY_CURRENT_USER\\Software\\Microsoft\\DirectX\\UserGpuPreferences\nValue: %2\nFrom: %3\nTo: %4\n\n"
                                    "The previous value is recorded first, so you can undo this on the GPU Preferences page.")
                                     .arg(profiles::modeText(p->mode), exe, shortValue(before), after ? *after : tr("(value removed)"));
@@ -715,7 +715,7 @@ bool GpuManagerPage::handleRunning(const QString& exe, const QString& action)
                         tr("%1 is already running (%2 process(es)). A running program keeps the GPU it started on: Windows applies a "
                            "GPU preference, and programs read their own GPU option, only when they start — and many programs (browsers, "
                            "chat apps) hand a new launch to the instance that is already running.\n\n"
-                           "GPU Fusion can ask it to close, as if you clicked its close button (it is never ended by force; unsaved "
+                           "GPUFusion can ask it to close, as if you clicked its close button (it is never ended by force; unsaved "
                            "work prompts appear as usual), and then %3.").arg(name).arg(running.size()).arg(action),
                         QMessageBox::Cancel, this);
         QPushButton* closeButton = box.addButton(tr("Close it and continue"), QMessageBox::AcceptRole);
@@ -772,7 +772,7 @@ void GpuManagerPage::verifySelected(int seconds, bool confirm)
         return;
     }
     if (confirm) {
-        const QString message = tr("GPU Fusion will start:\n\n%1 %2\n\nin mode %3 and watch for %4 seconds which GPU(s) its processes (and "
+        const QString message = tr("GPUFusion will start:\n\n%1 %2\n\nin mode %3 and watch for %4 seconds which GPU(s) its processes (and "
                                    "the processes it starts) use. Use the program normally meanwhile so that it does GPU work. Close any "
                                    "running instance first for a meaningful result.")
                                     .arg(profiles::resolveCurrentExecutable(p->exePath), p->arguments, profiles::modeText(p->mode)).arg(seconds);

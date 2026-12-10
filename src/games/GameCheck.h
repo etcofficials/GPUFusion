@@ -82,7 +82,7 @@ struct GameCheck {
     QList<std::pair<Indication, QString>> indications;
     std::optional<frames::FrameSession> frames; // if frame times were measured
     QStringList notes;              // what could not be read, etc.
-    double checkCpuPercent = -1;    // GPU Fusion's own CPU use during the check
+    double checkCpuPercent = -1;    // GPUFusion's own CPU use during the check
     QString error;
 
     QJsonObject toJson() const;

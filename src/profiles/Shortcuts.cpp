@@ -60,7 +60,7 @@ ShortcutSpec profileShortcut(const AppProfile& profile, const QString& gpuFusion
     s.arguments = shortcutArguments(profile, dataDir);
     s.workingDirectory = QDir::toNativeSeparators(QFileInfo(resolveCurrentExecutable(profile.exePath)).absolutePath());
     s.iconPath = QDir::toNativeSeparators(profile.exePath);
-    s.description = QStringLiteral("Starts %1 with GPU mode \"%2\" through GPU Fusion").arg(displayName(profile), modeText(profile.mode));
+    s.description = QStringLiteral("Starts %1 with GPU mode \"%2\" through GPUFusion").arg(displayName(profile), modeText(profile.mode));
     return s;
 }
 

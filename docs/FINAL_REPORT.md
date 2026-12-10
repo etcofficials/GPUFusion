@@ -1,4 +1,4 @@
-# GPU Fusion — final report
+# GPUFusion — final report
 
 State at version 1.11 (2026-10-26), with a 1.14 summary in section 0, on the reference PC: Windows 10 Pro 22H2, Intel Core i5-2400S,
 NVIDIA GeForce GT 730 (Fermi GF108, driver 391.35, WDDM 2.3), Intel HD Graphics 2000 (driver
@@ -8,7 +8,7 @@ linked documents.
 
 ## 0. Status at 1.14 (2026-10-28): the six capabilities
 
-Sections 1–5 below describe 1.11. Since then (1.12–1.14) GPU Fusion added:
+Sections 1–5 below describe 1.11. Since then (1.12–1.14) GPUFusion added:
 
 - the adaptive scheduler;
 - frame-time measurement;
@@ -31,7 +31,7 @@ The six capabilities stand as follows. Every number was measured on the referenc
 
 **Not done:**
 
-- A real game measured: GPU Fusion does not start your games, and none was running.
+- A real game measured: GPUFusion does not start your games, and none was running.
 - A Minecraft mod, Unity and Unreal samples, Electron verification.
 - The 6 tests that write a Windows GPU preference were not run: no authorization.
 
@@ -41,7 +41,7 @@ The six capabilities stand as follows. Every number was measured on the referenc
 - Both GPUs are detected with drivers, WDDM versions and tested Direct3D feature levels. The software
   renderer (WARP) is never counted as a GPU. ([COMPATIBILITY.md](COMPATIBILITY.md))
 - Live load and memory for both GPUs. The Intel GPU (WDDM 1.2) is invisible to Task Manager and
-  Windows performance counters; GPU Fusion reads it through D3DKMT. Values a driver does not expose
+  Windows performance counters; GPUFusion reads it through D3DKMT. Values a driver does not expose
   are shown as Unsupported/Unavailable, never as 0.
 - Per-process GPU use on both GPUs. Since 1.3, this includes sandboxed processes (e.g. a browser's
   GPU process) on the WDDM 1.2 GPU. Processes Windows does not let a standard user open are named,
@@ -54,25 +54,25 @@ The six capabilities stand as follows. Every number was measured on the referenc
   program set to "Power saving" still renders on the GT 730. ([GPU_SELECTION.md](GPU_SELECTION.md))
 - **Windows' preference does select the GT 730** (`GpuPreference=2;`, written, read back, confirmed
   by observed rendering).
-- **Programs with their own GPU option can be put on the Intel GPU through a GPU Fusion profile**,
+- **Programs with their own GPU option can be put on the Intel GPU through a GPUFusion profile**,
   with no Windows setting written:
   - **Microsoft Edge and Brave** with `--use-adapter-luid=<high>,<low>`: WebGL rendered by ANGLE on
-    Intel HD Graphics (renderer string), confirmed by GPU Fusion's verification. Without the
+    Intel HD Graphics (renderer string), confirmed by GPUFusion's verification. Without the
     switch, or with the GT 730's LUID, they rendered on the GT 730.
   - **FFmpeg** with its d3d11va device index: decoding confirmed on each GPU, with identical frame
     hashes.
-  - **GPU Fusion's SDK test program**, in every mode, including "Both GPUs": both GPUs did work.
+  - **GPUFusion's SDK test program**, in every mode, including "Both GPUs": both GPUs did work.
 - Profiles work for any executable, and so do variants (several profiles per program), shortcuts
   that start a program through its profile, export/import, and the live ✓/✗ check of running
   programs. Each was tested on this PC (`tst_profiles_live`, `tst_gpumanager_ui`, `tst_running_live`,
   `tst_applications_ui`).
-- **GPU Fusion never closed, relaunched or changed a program of the user's** during development. Only
+- **GPUFusion never closed, relaunched or changed a program of the user's** during development. Only
   its own test program was closed; Edge and Brave tests used separate, throwaway profile folders.
 
 ### Using both GPUs
 - **One rendering workload cannot be split across these GPUs.** The Intel GPU has no Direct3D 12,
   and there is no resource sharing between these two vendors' drivers. No setting changes that.
-- **GPU Fusion's own compute workload**, split by measured speed, was **1.14–1.19× faster** than the
+- **GPUFusion's own compute workload**, split by measured speed, was **1.14–1.19× faster** than the
   GT 730 alone (several sessions). Splitting it evenly was 2.5× slower.
   ([MULTI_GPU_RESEARCH.md](MULTI_GPU_RESEARCH.md))
 - **Video decoding:** the Intel GPU decodes H.264 about 4× faster than the GT 730. One stream per GPU
@@ -92,7 +92,7 @@ The six capabilities stand as follows. Every number was measured on the referenc
 ## 2. Inferred, not verified
 
 - **Other Chromium-based browsers** (Chrome, Vivaldi, Opera) and **Electron/CEF apps** use the same
-  Chromium switch, so it is *expected* to work. It was verified only with Edge and Brave. GPU Fusion
+  Chromium switch, so it is *expected* to work. It was verified only with Edge and Brave. GPUFusion
   marks these suggestions "not verified with this program".
 - **Windows 11** is expected to behave like Windows 10 22H2. It was not tested.
 - **Hybrid laptops** (with an integrated GPU that drives the display): Windows' preference is expected
@@ -105,7 +105,7 @@ The six capabilities stand as follows. Every number was measured on the referenc
 
 - **Driving the display from the integrated GPU** (monitor on the motherboard output, integrated GPU
   as primary/boot display in the BIOS) would probably make Windows give programs the Intel GPU by
-  default. GPU Fusion never changes firmware, cabling or global settings, and does not claim this
+  default. GPUFusion never changes firmware, cabling or global settings, and does not claim this
   works. The cost would be that the GT 730 no longer drives the display.
 
 ## 4. Not done, and why
@@ -122,6 +122,6 @@ The six capabilities stand as follows. Every number was measured on the referenc
 - **The development disk (G:) is failing:** SMART reports hundreds of uncorrectable reads, pending
   and offline-uncorrectable sectors, and over a thousand SATA CRC errors; NTFS has logged corruption. It silently replaced source files once and truncated build outputs several times.
   Safeguards are in place (`scripts/build.ps1`, git as the source of truth, everything on GitHub).
-  The drive should still be replaced. Since 1.11, GPU Fusion can back its profiles up automatically
+  The drive should still be replaced. Since 1.11, GPUFusion can back its profiles up automatically
   to a folder on another drive (Settings → GPU profiles).
   ([TROUBLESHOOTING.md](TROUBLESHOOTING.md))

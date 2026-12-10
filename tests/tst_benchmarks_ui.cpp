@@ -1,4 +1,4 @@
-// Drives the real Benchmarks page: choose two quick benchmarks, Run, and check that GPU Fusion's own
+// Drives the real Benchmarks page: choose two quick benchmarks, Run, and check that GPUFusion's own
 // monitoring is paused during the run and resumed afterwards, that the session is saved in the data
 // folder and shown in the results table, and that a second run is compared with the first.
 #include "benchmarks/BenchmarkService.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 // Optional suggestions for programs that have their own command-line option for choosing a GPU.
-// GPU Fusion works without them (profiles are generic); a suggestion only fills the launch-arguments
+// GPUFusion works without them (profiles are generic); a suggestion only fills the launch-arguments
 // field with that program's option and a GPU placeholder (see AppProfile.h). Built-in entries say what
 // evidence they rest on; users can add their own in <data>\config\gpu-options.json:
 //   [ { "executables": ["tool.exe"], "arguments": "--gpu {dxgi_index}", "note": "..." } ]

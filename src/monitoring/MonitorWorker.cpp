@@ -209,7 +209,7 @@ void MonitorWorker::updateCpuWindow()
     const double cpuMs = double(cpu - m_cpuWindowStartCpu100ns) / 1e4;
     // Share of the whole machine (all logical CPUs), the same scale as Task Manager's CPU column.
     const double percentOfMachine = 100.0 * cpuMs / double(now - m_cpuWindowStartMs) / double(QThread::idealThreadCount());
-    m_processCpu = MetricValue::ok(percentOfMachine, QStringLiteral("GetProcessTimes over the last 10 s, all GPU Fusion threads, share of all CPU cores"));
+    m_processCpu = MetricValue::ok(percentOfMachine, QStringLiteral("GetProcessTimes over the last 10 s, all GPUFusion threads, share of all CPU cores"));
     m_cpuWindowStartCpu100ns = cpu;
     m_cpuWindowStartMs = now;
 }

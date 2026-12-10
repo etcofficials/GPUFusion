@@ -1,15 +1,15 @@
 # Compatibility registry (1.14)
 
-What GPU Fusion can do with a program, answered **separately** for six capabilities. They are easy to
+What GPUFusion can do with a program, answered **separately** for six capabilities. They are easy to
 confuse, so they are never merged into one "supports both GPUs":
 
 | Key | Capability | Example |
 |---|---|---|
 | `split-frames` | Render one program's frames on both GPUs | D3D12 explicit multi-adapter. Impossible on the reference PC: the HD 2000 has no D3D12, neither GPU has Vulkan. |
-| `split-workloads` | One program runs its own separate workloads on both GPUs | `GPUFusionImage`, the split demo, a Godot project using the GPU Fusion extension |
+| `split-workloads` | One program runs its own separate workloads on both GPUs | `GPUFusionImage`, the split demo, a Godot project using the GPUFusion extension |
 | `move-off-game-gpu` | Move this program's GPU work off the GPU a game uses | Edge started on the Intel GPU while a game runs on the GT 730 |
 | `select-gpu` | Choose which GPU the program uses | Chromium's `--use-adapter-luid`, FFmpeg's `-init_hw_device` |
-| `concurrent-jobs` | Independent jobs of the program on both GPUs at once | FFmpeg jobs through GPU Fusion's job dispatcher; `GPUFusionImage --mode batch` |
+| `concurrent-jobs` | Independent jobs of the program on both GPUs at once | FFmpeg jobs through GPUFusion's job dispatcher; `GPUFusionImage --mode batch` |
 | `scheduling` | Faster through workload scheduling and resource management | the SDK's adaptive scheduler; for other programs: contention checks and frame-time measurement only |
 
 **Statuses:**
@@ -24,7 +24,7 @@ confuse, so they are never merged into one "supports both GPUs":
 
 The answers are combined in this order, each later step overriding the earlier ones:
 
-1. **The program's files.** GPU Fusion examines the executable without starting it:
+1. **The program's files.** GPUFusion examines the executable without starting it:
    - **imported graphics APIs**: Direct3D 9/11/12, DXGI, OpenGL, Vulkan, CUDA, OpenCL;
    - **runtime and engine**:
      - Chromium (`icudtl.dat` plus a V8 snapshot);
@@ -33,12 +33,12 @@ The answers are combined in this order, each later step overriding the earlier o
      - Unity (`UnityPlayer.dll`);
      - Unreal Engine (`*-Win64-Shipping.exe`);
      - Godot (`godot*` or a `.pck`);
-     - SDL, .NET, and the GPU Fusion SDK;
+     - SDL, .NET, and the GPUFusion SDK;
    - whether it is a Store/Xbox package.
 
    Programs that load their graphics API at run time (Chromium, Java, engines) count as graphics
    programs.
-2. **This PC.** From GPU Fusion's adapter detection and preference verification:
+2. **This PC.** From GPUFusion's adapter detection and preference verification:
    - which GPUs have Direct3D 12 or Vulkan;
    - which GPU is integrated;
    - whether Windows' per-app preference can select the integrated GPU (here it cannot).
@@ -46,13 +46,13 @@ The answers are combined in this order, each later step overriding the earlier o
    - a D3D12-only or Vulkan-only program cannot move to the HD 2000;
    - an OpenGL program follows the display GPU;
    - a Chromium program can use the switch;
-   - an SDK program follows GPU Fusion's adapter list;
+   - an SDK program follows GPUFusion's adapter list;
    - splitting frames needs D3D12 or Vulkan multi-adapter on every GPU;
    - and so on.
 4. **Registry entries** (built in, plus yours). An entry matches executables or runtimes and sets
    statuses with reasons, a mechanism and its evidence. Your entries come first and override built-in
    ones.
-5. **What GPU Fusion verified** for this very program: a confirmed verification of its profile in
+5. **What GPUFusion verified** for this very program: a confirmed verification of its profile in
    Integrated mode makes `select-gpu` and `move-off-game-gpu` Supported ("verified on this PC").
 
 ## Built-in entries
@@ -69,7 +69,7 @@ The answers are combined in this order, each later step overriding the earlier o
 | `windows-compositor` | dwm.exe, csrss.exe | all Unsupported | Windows composes on the display GPU |
 | `obs` | obs64.exe | select-gpu, move-off-game-gpu: Experimental; split-workloads: Unsupported | OBS's own adapter setting; no usable hardware encoder here |
 | `unreal` | runtime Unreal Engine | select-gpu: Experimental (`-graphicsadapter`) | documented option, not verified |
-| `godot` | runtime Godot | select-gpu: Not tested (`--gpu-index` needs Vulkan/D3D12); split-workloads: Partial (image work through the GPU Fusion extension) | validated with Godot 4.7.2: 1.09–1.12× faster, bit-exact |
+| `godot` | runtime Godot | select-gpu: Not tested (`--gpu-index` needs Vulkan/D3D12); split-workloads: Partial (image work through the GPUFusion extension) | validated with Godot 4.7.2: 1.09–1.12× faster, bit-exact |
 
 ## Adding programs, engines and mechanisms
 
@@ -84,7 +84,7 @@ fatal. An example:
     "executables": ["renderer.exe"],
     "status": { "select-gpu": "experimental", "move-off-game-gpu": "experimental" },
     "reasons": { "select-gpu": "Has --device <index> (documented in its manual)." },
-    "mechanism": "--device {dxgi_index} in a GPU Fusion profile",
+    "mechanism": "--device {dxgi_index} in a GPUFusion profile",
     "evidence": "Vendor documentation; not verified here."
   }
 ]
@@ -94,7 +94,7 @@ fatal. An example:
   `partial`, `unsupported`, `not-tested`.
 - **Engine-wide entries** use `"runtimes": ["Unity"]` instead of executables.
 - **A new mechanism:** a program's own GPU option goes in the profile's launch arguments with GPU
-  placeholders (`{dxgi_index}`, `{luid_pair}`, ...). Adding it to `gpu-options.json` makes GPU Fusion
+  placeholders (`{dxgi_index}`, `{luid_pair}`, ...). Adding it to `gpu-options.json` makes GPUFusion
   suggest it.
 
 ## Using it

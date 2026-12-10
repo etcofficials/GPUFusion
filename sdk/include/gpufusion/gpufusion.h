@@ -1,9 +1,9 @@
-// GPU Fusion SDK — optional integration for programs that want to honour the GPU choice made in
-// GPU Fusion, including "Both GPUs". Header-only, C++17, Windows, DXGI; MIT License. Version 2.
+// GPUFusion SDK — optional integration for programs that want to honour the GPU choice made in
+// GPUFusion, including "Both GPUs". Header-only, C++17, Windows, DXGI; MIT License. Version 2.
 //
-// How it works: when GPU Fusion launches a program from its profile (or runs it as a job of a batch)
+// How it works: when GPUFusion launches a program from its profile (or runs it as a job of a batch)
 // it sets
-//     GPUFUSION_ENV_VERSION  1 — the format of these variables (missing: GPU Fusion before 1.12, same format)
+//     GPUFUSION_ENV_VERSION  1 — the format of these variables (missing: GPUFusion before 1.12, same format)
 //     GPUFUSION_MODE         automatic | integrated | discrete | both
 //     GPUFUSION_ADAPTERS     comma-separated adapter LUIDs "HHHHHHHH_LLLLLLLL", in order of use
 //                            (in "both": the discrete GPU first — the primary — then the integrated one)
@@ -22,12 +22,12 @@
 //     #include <gpufusion/scheduler.h>
 //     Microsoft::WRL::ComPtr<IDXGIFactory1> factory;
 //     CreateDXGIFactory1(IID_PPV_ARGS(&factory));
-//     if (!gpufusion::environmentSupported()) { /* newer GPU Fusion: use the default adapter */ }
+//     if (!gpufusion::environmentSupported()) { /* newer GPUFusion: use the default adapter */ }
 //     auto devices = gpufusion::createDevices(gpufusion::adapters(factory.Get())); // at least one entry
 //     gpufusion::Balancer balancer(devices.size(), gpufusion::Policy::Conservative);
 //     // ... per job: balancer.plan(units) -> gpufusion::run(units, plan, work) -> balancer.record(...)
 //
-// Programs that integrate the SDK: GPU Fusion's own GPUFusionProbe and GPUFusionSplitDemo. No other
+// Programs that integrate the SDK: GPUFusion's own GPUFusionProbe and GPUFusionSplitDemo. No other
 // program — games and browsers included — uses it unless its developers add it.
 //
 // What the SDK does NOT do: it cannot make one rendering workload run on two GPUs by itself, it does
@@ -71,7 +71,7 @@ inline std::wstring luidText(const LUID& l)
 }
 } // namespace detail
 
-// The format version of GPU Fusion's variables: 0 when not launched by GPU Fusion, 1 for GPU Fusion
+// The format version of GPUFusion's variables: 0 when not launched by GPUFusion, 1 for GPUFusion
 // versions before the variable existed (same format), -1 when the value is not a version number.
 inline int environmentVersion()
 {
@@ -83,7 +83,7 @@ inline int environmentVersion()
     }
     return detail::env(L"GPUFUSION_MODE").empty() ? 0 : 1;
 }
-// False when the variables are in a format this SDK does not know (a newer GPU Fusion, or an
+// False when the variables are in a format this SDK does not know (a newer GPUFusion, or an
 // unreadable version): then ignore them.
 inline bool environmentSupported()
 {
@@ -91,7 +91,7 @@ inline bool environmentSupported()
     return v >= 0 && v <= kMaxEnvironmentVersion;
 }
 
-// The mode GPU Fusion launched this program with.
+// The mode GPUFusion launched this program with.
 inline Mode mode()
 {
     if (!environmentSupported())
@@ -124,7 +124,7 @@ inline std::vector<std::wstring> requestedLuids()
     return out;
 }
 
-// The adapters to use, in order: those GPU Fusion requested that exist on this PC, otherwise the
+// The adapters to use, in order: those GPUFusion requested that exist on this PC, otherwise the
 // default adapter (the first one Windows enumerates). Each adapter is listed once, even if its LUID
 // was requested twice (two devices on one GPU would only compete). Never empty if the system has an
 // adapter.

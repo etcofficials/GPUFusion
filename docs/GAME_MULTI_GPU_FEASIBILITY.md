@@ -1,16 +1,16 @@
 # Games and both GPUs: feasibility report (2026-10-28)
 
 **Question.** Can games on the reference PC benefit from both the NVIDIA GeForce GT 730 and the Intel
-HD Graphics 2000, through legitimate means? GPU Fusion uses no injection, no patching of executables,
+HD Graphics 2000, through legitimate means? GPUFusion uses no injection, no patching of executables,
 no hooks and no process-memory access.
 
 This report covers phases 1 to 3 of the request, plus a plan for what to build next. Nothing in it has
-been implemented in GPU Fusion yet. Every statement carries one of these labels:
+been implemented in GPUFusion yet. Every statement carries one of these labels:
 
 - **[Test]**: measured or read on this PC (2026-10-28).
 - **[Log]**: read from the game's own log file on this PC.
 - **[Source]**: from the cited documentation or reporting.
-- **[Earlier]**: established in an earlier GPU Fusion phase (see [MULTI_GPU_RESEARCH.md](MULTI_GPU_RESEARCH.md)).
+- **[Earlier]**: established in an earlier GPUFusion phase (see [MULTI_GPU_RESEARCH.md](MULTI_GPU_RESEARCH.md)).
 - **[Hypothesis]**: not yet tested; the experiment that would decide it is named.
 
 ## 1. The hardware facts that decide everything
@@ -23,7 +23,7 @@ been implemented in GPU Fusion yet. Every statement carries one of these labels:
 | OpenGL | 3.3 core context given to Minecraft [Log] | 3.1 on Windows ([Wikipedia table](https://wikipedia.com/wiki/Intel_Extreme_Graphics), [Intel community](https://communities.intel.com/thread/37335)) [Source]. The OpenGL driver `ig7icd64.dll` is installed [Test] |
 | OpenCL / CUDA | CUDA only with obsolete toolkits [Earlier] | no GPU OpenCL [Earlier] |
 | Video | H.264 decode about 190 fps on the test clip, no NVENC [Earlier] | H.264 decode about 850 fps [Earlier]. **No Quick Sync encode runtime** in the installed driver (no `libmfxhw64`, no encoder MFT) [Test] |
-| Speed on GPU Fusion's shader workload | 1× | about 1/5 [Earlier] |
+| Speed on GPUFusion's shader workload | 1× | about 1/5 [Earlier] |
 | Sharing memory with the other GPU | none: different vendors, WDDM 1.2 on Intel. Data goes through system memory [Earlier] | same |
 
 Two consequences follow:
@@ -35,15 +35,15 @@ Two consequences follow:
 
 ## 2. The approaches, one by one
 
-| # | Approach | API on both GPUs? | Game must change? | GPU Fusion alone, without touching the game? | Realistic here? | Possible gain | Overhead |
+| # | Approach | API on both GPUs? | Game must change? | GPUFusion alone, without touching the game? | Realistic here? | Possible gain | Overhead |
 |---|---|---|---|---|---|---|---|
 | 1 | **Split one game's rendering** (AFR/SFR, explicit multi-adapter) | **No.** It needs D3D12 cross-adapter heaps or Vulkan device groups on both GPUs ([Microsoft: shared heaps](https://learn.microsoft.com/en-us/windows/win32/direct3d12/shared-heaps), [multi-engine](https://learn.microsoft.com/windows/win32/direct3d12/multi-engine)) [Source]. The HD 2000 has neither. | yes, deeply ([Ashes of the Singularity was the showcase](https://www.anandtech.com/show/9740/directx-12-geforce-plus-radeon-mgpu-preview/2)) | no | **no** | none | not applicable |
 | 1b | The same with D3D11 and copies through system memory | partly: D3D11 FL 10_1 only, and most games need FL 11_0 shaders | yes | no | **no** | Upper bound 1 / (1 + 1/5) ≈ 1.2× if perfect. In practice the frame round-trip (≥ 2 copies of 1–8 MB, plus a CPU sync per frame) costs more than the Intel GPU's sixth of the frame. | High CPU and transfer cost, added latency |
-| 2 | **Game on the GT 730, other GPU work on Intel** | yes: each program uses its own GPU | **no** | **yes**, where the other program has an adapter option. GPU Fusion verified Chromium's `--use-adapter-luid` for Brave and Edge [Earlier]. | **yes** | Measured in E1: a 3D program on the GT 730 costs a GPU-bound game up to 77 % more time; on Intel, 0 %. Decode costs nothing on either GPU. | GPU Fusion's monitoring only. If the moved program is visible, Windows copies its window to the GT 730 for display [Hypothesis, E3]. |
-| 3 | **Independent game tasks on the Intel GPU** (compute, simulation, procedural generation) | D3D11 pixel shaders only, through system memory | **yes**: a mod, plugin or engine change | through the SDK: the scheduler, D3D11 devices, verification and fallback exist (1.12) | **only for latency-tolerant work.** Per-frame work does not fit the copy latency. | Up to about 1.14–1.2× on GPU-parallel independent work (measured on GPU Fusion's workload). A game gains only if that work was on its critical path. | Copies are measured; the scheduler costs ≤ 0.02 ms per run [Earlier] |
-| 4 | **Engine plugins** (Unity native plugin, Godot GDExtension, Java mods through FFM/JNI) | as in 3 | yes, but through the engine's documented extension point | GPU Fusion would ship the plugin and SDK | **yes, for games whose developers or modders adopt it** | as in 3 | as in 3 |
+| 2 | **Game on the GT 730, other GPU work on Intel** | yes: each program uses its own GPU | **no** | **yes**, where the other program has an adapter option. GPUFusion verified Chromium's `--use-adapter-luid` for Brave and Edge [Earlier]. | **yes** | Measured in E1: a 3D program on the GT 730 costs a GPU-bound game up to 77 % more time; on Intel, 0 %. Decode costs nothing on either GPU. | GPUFusion's monitoring only. If the moved program is visible, Windows copies its window to the GT 730 for display [Hypothesis, E3]. |
+| 3 | **Independent game tasks on the Intel GPU** (compute, simulation, procedural generation) | D3D11 pixel shaders only, through system memory | **yes**: a mod, plugin or engine change | through the SDK: the scheduler, D3D11 devices, verification and fallback exist (1.12) | **only for latency-tolerant work.** Per-frame work does not fit the copy latency. | Up to about 1.14–1.2× on GPU-parallel independent work (measured on GPUFusion's workload). A game gains only if that work was on its critical path. | Copies are measured; the scheduler costs ≤ 0.02 ms per run [Earlier] |
+| 4 | **Engine plugins** (Unity native plugin, Godot GDExtension, Java mods through FFM/JNI) | as in 3 | yes, but through the engine's documented extension point | GPUFusion would ship the plugin and SDK | **yes, for games whose developers or modders adopt it** | as in 3 | as in 3 |
 | 5 | **Per-game integration** (Minecraft mod, Roblox) | see section 3 | Minecraft: a mod; Roblox: impossible | no | Minecraft: experimental; Roblox: no | see section 3 | |
-| 6 | **Existing GPU selection** | | no | yes; GPU Fusion has done this since 1.1 | yes, but it puts a *whole program* on one GPU. Here that matters only for approach 2. | none for the game itself (the GT 730 is already the faster GPU) | none |
+| 6 | **Existing GPU selection** | | no | yes; GPUFusion has done this since 1.1 | yes, but it puts a *whole program* on one GPU. Here that matters only for approach 2. | none for the game itself (the GT 730 is already the faster GPU) | none |
 | 7 | **API-level tricks** (OpenGL, D3D11, Vulkan) | OpenGL: Windows has no GPU choice for a window (`WGL_NV_gpu_affinity` is Quadro-only, [Khronos forum](https://community.khronos.org/t/multiple-gpu-and-the-wgl-nv-gpu-affinity-extension/59415)) [Source]. Vulkan: absent on both. D3D11: approach 1b. | | | **no** | | |
 
 **Interception-based "both GPUs for games" did exist once:** Lucid Virtu MVP on Sandy Bridge, with
@@ -51,7 +51,7 @@ HyperFormance and Virtual V-Sync. It worked by driver-level interception between
 GPUs, and it mainly cut redundant frames rather than sharing rendering
 ([AnandTech](https://at-web1.www.anandtech.com/show/5728/intel-z77-panther-point-chipset-and-motherboard-preview-asrock-asus-gigabyte-msi-ecs-and-biostar/3),
 [PCPer review](https://pcper.com/2012/08/lucid-logix-virtumvp-first-look-integrated-and-discrete-join-forces/2/))
-[Source]. Interception is exactly what GPU Fusion rules out, and the product is discontinued.
+[Source]. Interception is exactly what GPUFusion rules out, and the product is discontinued.
 
 ## 3. Specific games on this PC
 
@@ -76,7 +76,7 @@ GPUs, and it mainly cut redundant frames rather than sharing rendering
 - **A legitimate integration path exists:** Fabric and NeoForge mods are documented, user-installed
   extensions. Since Java 22, a mod can call a native DLL through the Foreign Function & Memory API
   without JNI glue ([JEP 454](https://openjdk.org/jeps/454)) [Source]. A mod could therefore use the
-  GPU Fusion SDK to run work on the HD 2000.
+  GPUFusion SDK to run work on the HD 2000.
 - **What such a mod could offload is the open question [Hypothesis, E4].**
   - **Rendering:** not possible (approach 1).
   - **Chunk meshing and lighting:** CPU work today, branchy, built from Java objects. A poor fit for
@@ -85,7 +85,7 @@ GPUs, and it mainly cut redundant frames rather than sharing rendering
     results would not be bit-identical and worlds would differ: unacceptable.
   - **A mod's own independent work** (for example generated maps, previews, image processing) is the
     realistic case. It helps only when that work is on the critical path.
-  - The i5-2400 is often the bottleneck. The HD 2000 shares its memory bandwidth, and on GPU Fusion's
+  - The i5-2400 is often the bottleneck. The HD 2000 shares its memory bandwidth, and on GPUFusion's
     integer workload it is 2.7× faster than all four CPU cores [Earlier].
 - **Verdict:** **Experimental at best**, and not the first target. Minecraft *is* a good first target
   for approach 2 and for measuring frame times. Both need no mod and work with OpenGL.
@@ -98,7 +98,7 @@ GPUs, and it mainly cut redundant frames rather than sharing rendering
   - Roblox staff say Vulkan "is currently not officially supported … on Windows"
     ([DevForum](https://devforum.roblox.com/t/roblox-crashing-when-minimizing-with-vulkan/3548052))
     [Source].
-  - GPU Fusion saw it at about 57 % 3D on the GT 730 and 0 % on Intel [Earlier].
+  - GPUFusion saw it at about 57 % 3D on the GT 730 and 0 % on Intel [Earlier].
   - The installed package writes only crash-handler logs, so its API is not confirmed here [Test].
 - **Extension mechanisms:**
   - Scripts and Studio plugins are Luau and run inside Roblox
@@ -130,7 +130,7 @@ GPUs, and it mainly cut redundant frames rather than sharing rendering
   correct.
 - **Background:**
   - a continuously rendering 3D program (GPUFusionProbe);
-  - or continuous H.264 decoding (GPU Fusion's dispatcher).
+  - or continuous H.264 decoding (GPUFusion's dispatcher).
 
 | Background load | Stand-in game, median ms per image | Change |
 |---|---|---|
@@ -148,7 +148,7 @@ What it shows:
   GPU does it. *Moving video playback to Intel therefore gains nothing for the game in this test.*
 - The background program here rendered as fast as it could, which is a worst case. Real background
   programs (a browser, Discord, a launcher) use much less, so **the realistic gain equals the
-  GT 730 3D time those programs take while the game runs.** GPU Fusion already measures that per
+  GT 730 3D time those programs take while the game runs.** GPUFusion already measures that per
   process.
 
 An earlier variant used the probe as the "game". It showed no effect at all, because the probe alone
@@ -158,7 +158,7 @@ is limited by draw latency, not by the GPU. That variant is not used as evidence
 
 | Category | Definition | Today |
 |---|---|---|
-| **Supported** | A reproducible integration does useful work on both GPUs, with output and gain measured | No game. Only GPU Fusion's own Workload Lab and `GPUFusionSplitDemo` (SDK). |
+| **Supported** | A reproducible integration does useful work on both GPUs, with output and gain measured | No game. Only GPUFusion's own Workload Lab and `GPUFusionSplitDemo` (SDK). |
 | **Experimental** | A legitimate integration exists; its benefit or stability is not yet established | **Game on the GT 730 with Chromium browsers (Brave, Edge) moved to Intel**: the mechanism is verified, the game benefit is not yet measured with a real game (E2). |
 | **Unsupported** | No interface on this hardware lets the game use both GPUs | Splitting any game's rendering. Roblox (inside the game). Minecraft Java and Bedrock (inside the game, without a mod). |
 
@@ -187,7 +187,7 @@ is limited by draw latency, not by the GPU. That variant is not used as evidence
      Mojang's move to Vulkan will eventually drop this PC.
    - For approach 2 and for frame-time measurement, yes: no mod is needed, and its log confirms it
      renders on the GT 730.
-3. **Is Roblox supportable without Roblox integrating with GPU Fusion?** No, for anything inside the
+3. **Is Roblox supportable without Roblox integrating with GPUFusion?** No, for anything inside the
    game. There is no native extension point and there is anti-tamper protection. Only approach 2
    helps Roblox.
 4. **What is the best achievable game-related improvement for this hardware?**
@@ -207,7 +207,7 @@ is limited by draw latency, not by the GPU. That variant is not used as evidence
   ([Tom's Hardware](https://www.tomshardware.com/reviews/presentmon-performance-directx-opengl-vulkan,4740.html)).
 - A real-time ETW session needs administrator rights or membership of "Performance Log Users"
   ([PresentMon README](https://raw.githubusercontent.com/GameTechDev/PresentMon/main/README.md)).
-  GPU Fusion will ask each time (an elevated helper started only on request) and never change group
+  GPUFusion will ask each time (an elevated helper started only on request) and never change group
   membership by itself.
 - Output: frame-time median, percentiles and stutter, saved as a Game Lab session with the existing
   significance rule.

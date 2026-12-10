@@ -1,4 +1,4 @@
-// GPU Fusion SDK — Direct3D 11 helpers: what each adapter offered by GPU Fusion can do, and one
+// GPUFusion SDK — Direct3D 11 helpers: what each adapter offered by GPUFusion can do, and one
 // device per adapter for programs that divide their own work (with scheduler.h). Header-only, C++17,
 // Windows; MIT License. Links d3d11.lib and dxgi.lib.
 //

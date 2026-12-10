@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Initialise the GPU Fusion development environment in the CURRENT PowerShell session.
+  Initialise the GPUFusion development environment in the CURRENT PowerShell session.
 
       . G:\GPUFusion\scripts\env.ps1
 
@@ -23,7 +23,7 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 
 if ($env:GPUFUSION_ENV -eq '1') {
-    if (-not $Quiet) { Write-Host 'GPU Fusion environment already active.' }
+    if (-not $Quiet) { Write-Host 'GPUFusion environment already active.' }
     return
 }
 

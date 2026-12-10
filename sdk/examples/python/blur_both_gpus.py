@@ -1,4 +1,4 @@
-# GPU Fusion SDK from Python (ctypes, standard library only): blurs an image on every GPU with the
+# GPUFusion SDK from Python (ctypes, standard library only): blurs an image on every GPU with the
 # SDK's adaptive scheduler, checks the result against the CPU reference, and prints how the rows were
 # divided. The same calls work from C#, Java (FFM), Rust, ... through GPUFusionSDK.dll.
 #

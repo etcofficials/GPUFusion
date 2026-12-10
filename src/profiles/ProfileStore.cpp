@@ -40,7 +40,7 @@ QList<AppProfile> ProfileStore::list(QStringList* unreadable) const
         const QJsonDocument doc = QJsonDocument::fromJson(f.readAll(), &err);
         if (auto p = AppProfile::fromJson(doc.object()))
             out << *p;
-        else { // damaged (e.g. by a failing disk) or from a newer GPU Fusion: left in place, not overwritten
+        else { // damaged (e.g. by a failing disk) or from a newer GPUFusion: left in place, not overwritten
             qCWarning(lcPrefs).noquote() << "GPU profile ignored (invalid or newer format):" << QDir::toNativeSeparators(fi.absoluteFilePath())
                                          << (err.error != QJsonParseError::NoError ? err.errorString() : QString());
             if (unreadable)
@@ -252,12 +252,12 @@ ImportResult importProfiles(ProfileStore& store, const QByteArray& document, boo
     const QJsonDocument doc = QJsonDocument::fromJson(document, &err);
     const QJsonObject root = doc.object();
     if (err.error != QJsonParseError::NoError || !root.contains(QLatin1StringView("gpuFusionProfiles"))) {
-        r.error = QStringLiteral("This is not a GPU Fusion profile export%1.")
+        r.error = QStringLiteral("This is not a GPUFusion profile export%1.")
                       .arg(err.error != QJsonParseError::NoError ? QStringLiteral(" (%1)").arg(err.errorString()) : QString());
         return r;
     }
     if (root.value(QLatin1StringView("gpuFusionProfiles")).toInt() > 1) {
-        r.error = QStringLiteral("The export was made by a newer GPU Fusion; update GPU Fusion to import it.");
+        r.error = QStringLiteral("The export was made by a newer GPUFusion; update GPUFusion to import it.");
         return r;
     }
     r.ok = true;

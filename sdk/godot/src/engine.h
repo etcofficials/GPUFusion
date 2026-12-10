@@ -1,4 +1,4 @@
-// The GPU Fusion SDK engine behind the Godot extension, with plain C++ types only, so that Windows'
+// The GPUFusion SDK engine behind the Godot extension, with plain C++ types only, so that Windows'
 // headers (used by the SDK) and Godot's headers never meet in one source file.
 #pragma once
 

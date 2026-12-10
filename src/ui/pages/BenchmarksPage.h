@@ -16,7 +16,7 @@ namespace gf::ui {
 
 class AppContext;
 
-// Choose benchmarks, run them (warm-up + measured runs, on a worker thread, with GPU Fusion's own
+// Choose benchmarks, run them (warm-up + measured runs, on a worker thread, with GPUFusion's own
 // monitoring paused), and read the results: mean, variation, range, output correctness and the
 // comparison with the previous equivalent run. Past sessions are listed from the data folder.
 class BenchmarksPage : public QWidget {

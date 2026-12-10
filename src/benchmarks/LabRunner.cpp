@@ -157,12 +157,12 @@ public:
             kmt.sample(samples);
             if (wall > 0)
                 r.cpuPercent = mon::MetricValue::ok(100.0 * double(processCpu100ns() - cpu0) / 1e4 / wall / std::max(1u, std::thread::hardware_concurrency()),
-                                                    QStringLiteral("GPU Fusion's CPU time during the measured runs, share of all cores"));
+                                                    QStringLiteral("GPUFusion's CPU time during the measured runs, share of all cores"));
             PROCESS_MEMORY_COUNTERS_EX pmc{};
             if (GetProcessMemoryInfo(GetCurrentProcess(), reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&pmc), sizeof pmc)) {
                 r.peakWorkingSetMB = mon::MetricValue::ok(double(pmc.PeakWorkingSetSize) / (1024.0 * 1024.0),
-                                                          QStringLiteral("GPU Fusion's peak working set so far (whole process, window included)"));
-                r.notes << QStringLiteral("GPU Fusion's memory after the measured runs: working set %1 MB, private %2 MB (peak working set so far %3 MB).")
+                                                          QStringLiteral("GPUFusion's peak working set so far (whole process, window included)"));
+                r.notes << QStringLiteral("GPUFusion's memory after the measured runs: working set %1 MB, private %2 MB (peak working set so far %3 MB).")
                                .arg(double(pmc.WorkingSetSize) / 1048576.0, 0, 'f', 0).arg(double(pmc.PrivateUsage) / 1048576.0, 0, 'f', 0)
                                .arg(double(pmc.PeakWorkingSetSize) / 1048576.0, 0, 'f', 0);
             }
@@ -430,7 +430,7 @@ Session runAdaptiveExperiment(const hw::DetectionResult& detection, const LabOpt
             targets << gpus[i].target;
         }
         r.target = order.size() == 1 ? targets.first() : combined(targets);
-        r.api = QStringLiteral("Direct3D 11 pixel shader per GPU, own thread each; GPU Fusion SDK scheduler v%1: the primary takes batches from "
+        r.api = QStringLiteral("Direct3D 11 pixel shader per GPU, own thread each; GPUFusion SDK scheduler v%1: the primary takes batches from "
                                "the start of the image, a helper small batches from the end; rows copied to one image in CPU memory")
                     .arg(gpufusion::kSchedulerVersion);
         r.params = hashParamsJson(o.hash);

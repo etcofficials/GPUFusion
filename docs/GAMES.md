@@ -1,6 +1,6 @@
 # Games: checks, contention and moving work off the game's GPU (1.14)
 
-GPU Fusion cannot split a game's frames across the GT 730 and the HD Graphics 2000 (see
+GPUFusion cannot split a game's frames across the GT 730 and the HD Graphics 2000 (see
 [GAME_MULTI_GPU_FEASIBILITY.md](GAME_MULTI_GPU_FEASIBILITY.md)). What it can do for **any** game,
 without touching the game, is:
 
@@ -20,7 +20,7 @@ This works the same for every game and program; nothing in it is specific to one
 1. Start the game, then on **Games** click *Refresh list*. It lists every program using a GPU right
    now, the busiest first.
 2. Pick the game and click *Check*.
-3. For the chosen time (default 20 s), GPU Fusion samples once a second:
+3. For the chosen time (default 20 s), GPUFusion samples once a second:
    - every process's GPU engine use on every GPU [Est.]: Windows GPU performance counters, and
      D3DKMT statistics for the WDDM 1.2 HD 2000;
    - each CPU core's load and the game's own CPU time [Est.];
@@ -45,24 +45,24 @@ This works the same for every game and program; nothing in it is specific to one
 
 **Before/after:** give the first check a label such as "before", change something, check again and
 choose the first check under *Compare with*. When both checks measured frame times, the verdict is
-GPU Fusion's significance rule on per-second frame times.
+GPUFusion's significance rule on per-second frame times.
 
 **Command line:**
 `GPUFusion.exe --game-check <pid|exe> [--game-seconds N] [--game-frames] [--game-label before] [--game-compare last|<id>]`.
 
 **What a check never does:** start, close or restart a program, or change a setting.
 
-### Moving a competitor (the only change GPU Fusion makes here)
+### Moving a competitor (the only change GPUFusion makes here)
 
 The program must have a known way to run on the Intel GPU (registry status Supported or
 Experimental), for example Chromium's `--use-adapter-luid` for Edge, Brave and other Chromium browsers.
 
-- **What GPU Fusion does:** it creates a **profile variant** ("Intel GPU (game check)") that starts the
+- **What GPUFusion does:** it creates a **profile variant** ("Intel GPU (game check)") that starts the
   program on the Intel GPU. You confirm before it is created.
 - **What it leaves alone:**
   - your own profiles, since a variant is separate;
   - Windows' GPU preference, which variants never write;
-  - the running program, which GPU Fusion does not close or restart. You start it from the GPU
+  - the running program, which GPUFusion does not close or restart. You start it from the GPU
     Manager when you are ready.
 - **Undo:** "Undo variants created here" removes exactly the variants listed in
   `<data>\config\game-check-variants.json`, and only if they still carry that variant name.
@@ -74,7 +74,7 @@ Experimental), for example Chromium's `--use-adapter-luid` for Edge, Brave and o
 - **Background program:** a real application, a temporary Microsoft Edge instance started by the
   script with its own profile folder (never the user's browser), drawing a WebGL page:
   - first on its default GPU (the GT 730);
-  - then started with `--use-adapter-luid` for the Intel GPU, the mechanism GPU Fusion verified earlier.
+  - then started with `--use-adapter-luid` for the Intel GPU, the mechanism GPUFusion verified earlier.
 - **Method:** frame times measured by one 272 s capture, with two rounds of 30 s phases.
   Script: `scripts/experiments/frames_with_edge.py`; data:
   [data/frames-edge-2026-10-28.json](data/frames-edge-2026-10-28.json).
@@ -94,7 +94,7 @@ Experimental), for example Chromium's `--use-adapter-luid` for Edge, Brave and o
 - The game check of the same situation [Est.] saw:
   - Edge alone at 22 % of the GT 730 (busiest engine), and the game's share falling from 99 % to 75 %;
   - with Edge on the Intel GPU, Edge gone from the GT 730's list.
-- **Real games:** none was started for these measurements (GPU Fusion does not start your games). Any
+- **Real games:** none was started for these measurements (GPUFusion does not start your games). Any
   game can be checked the same way while you play it.
 
 Earlier, with a synthetic background program (`scripts/experiments/game_contention.py`):
@@ -119,7 +119,7 @@ Earlier, with a synthetic background program (`scripts/experiments/game_contenti
   - protected processes are not readable through D3DKMT, and the report says how many.
 - **Only programs with a known way to run on the Intel GPU can be moved.** Today that means Chromium
   browsers (verified for Edge and Brave), Electron apps (Experimental), FFmpeg, and programs that
-  integrate the GPU Fusion SDK. Windows' own preference cannot select the Intel GPU on this PC.
+  integrate the GPUFusion SDK. Windows' own preference cannot select the Intel GPU on this PC.
   OpenGL programs follow the display GPU.
 - **Windows' compositor (`dwm.exe`) cannot be moved:** it always works on the display GPU, and its load
   grows with what changes on screen.

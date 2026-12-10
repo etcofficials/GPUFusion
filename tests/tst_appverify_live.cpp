@@ -1,7 +1,7 @@
 // Live checks of real per-application GPU verification on this PC's hardware. GPUFusionProbe
 // --render stands in for an application: it creates its Direct3D 11 device the way ordinary
 // programs do (default adapter) — or on a chosen adapter, like programs with their own GPU setting —
-// and renders, while GPU Fusion observes its process tree. Only the probe's own preference is ever
+// and renders, while GPUFusion observes its process tree. Only the probe's own preference is ever
 // changed, and it is restored (snapshot + CTest cleanup fixture, as in tst_preferences_live).
 #include "hardware/AdapterDetector.h"
 #include "monitoring/UsageObserver.h"

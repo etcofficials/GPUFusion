@@ -189,7 +189,7 @@ private Q_SLOTS:
             const AdapterSample* s = find(b, t.luid);
             if (instances == 0) {
                 qInfo().noquote() << t.name << ": no Windows GPU performance counter instances (driver below WDDM 2.0);"
-                                  << "GPU Fusion reads" << formatMetric(s->utilization, Unit::Percent) << "via D3DKMT";
+                                  << "GPUFusion reads" << formatMetric(s->utilization, Unit::Percent) << "via D3DKMT";
                 continue;
             }
             double pdhBusiest = 0;
@@ -208,7 +208,7 @@ private Q_SLOTS:
     {
         if (qEnvironmentVariableIntValue("GPUFUSION_EXPECT_REFERENCE_MACHINE") != 1)
             QSKIP("Set GPUFUSION_EXPECT_REFERENCE_MACHINE=1 to check the development PC");
-        // The Intel HD 2000 (WDDM 1.2) must have no PDH GPU Engine instances; that is why GPU Fusion uses D3DKMT.
+        // The Intel HD 2000 (WDDM 1.2) must have no PDH GPU Engine instances; that is why GPUFusion uses D3DKMT.
         PDH_HQUERY query = nullptr;
         QVERIFY(PdhOpenQueryW(nullptr, 0, &query) == ERROR_SUCCESS);
         PDH_HCOUNTER engines = nullptr;

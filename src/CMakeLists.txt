@@ -108,7 +108,7 @@ add_library(gpufusion_benchmarks STATIC
 )
 target_link_libraries(gpufusion_benchmarks PUBLIC gpufusion_monitoring gpufusion_preferences gpufusion_workloads PRIVATE gpufusion::options psapi)
 # The adaptive split uses the SDK's scheduler (sdk/include/gpufusion/scheduler.h): one implementation
-# for GPU Fusion's own workloads and for programs that integrate the SDK.
+# for GPUFusion's own workloads and for programs that integrate the SDK.
 target_include_directories(gpufusion_benchmarks PUBLIC "${PROJECT_SOURCE_DIR}/sdk/include")
 
 # ---- profiles: generic per-application GPU profiles, discovery, apply/launch/verify -------
@@ -177,6 +177,7 @@ add_library(gpufusion_ui STATIC
     ui/pages/PreferencesPage.cpp ui/pages/PreferencesPage.h
     ui/pages/SettingsPage.cpp ui/pages/SettingsPage.h
     ui/pages/WorkloadLabPage.cpp ui/pages/WorkloadLabPage.h
+    ui/widgets/AboutDialog.cpp ui/widgets/AboutDialog.h
     ui/widgets/AdapterCard.cpp ui/widgets/AdapterCard.h
     ui/widgets/BarChart.cpp ui/widgets/BarChart.h
     ui/widgets/Card.cpp ui/widgets/Card.h
@@ -192,6 +193,7 @@ target_link_libraries(gpufusion_ui PUBLIC gpufusion_core gpufusion_hardware gpuf
 # ---- application -----------------------------------------------------------------
 add_executable(GPUFusion WIN32
     main.cpp
+    "${PROJECT_SOURCE_DIR}/resources/brand/brand.qrc"
     "${CMAKE_BINARY_DIR}/generated/app.rc"
 )
 target_link_libraries(GPUFusion PRIVATE gpufusion_ui gpufusion::options)

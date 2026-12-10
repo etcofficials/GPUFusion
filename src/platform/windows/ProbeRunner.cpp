@@ -10,7 +10,7 @@ namespace gf::pref::win {
 
 namespace {
 
-// GPU Fusion points its own TEMP at its data folder (to keep driver caches off C:). Programs it
+// GPUFusion points its own TEMP at its data folder (to keep driver caches off C:). Programs it
 // starts must get the user's normal environment back.
 QProcessEnvironment childEnvironment()
 {
@@ -33,7 +33,7 @@ std::optional<QByteArray> runProbe(const QString& probePath, QString* error, int
         return std::nullopt;
     }
     QProcess p;
-    // The probe is GPU Fusion's own helper: it keeps GPU Fusion's TEMP (in the data folder), so the
+    // The probe is GPUFusion's own helper: it keeps GPUFusion's TEMP (in the data folder), so the
     // shader cache the graphics driver writes when it creates a device stays off the system drive.
     p.setCreateProcessArgumentsModifier([](QProcess::CreateProcessArguments* args) { args->flags |= CREATE_NO_WINDOW; });
     p.start(probePath, {});

@@ -12,7 +12,7 @@
 // and when a frame reached the display is not recorded.
 //
 // Starting an event trace session needs administrator rights (or membership of the "Performance Log
-// Users" group). GPU Fusion starts this program through the Windows administrator prompt only when
+// Users" group). GPUFusion starts this program through the Windows administrator prompt only when
 // the user asks for a measurement; without the rights it reports "access denied" and measures nothing.
 //
 //   GPUFusionFrameCapture.exe --out <file.json> [--seconds S] [--pid N ...] [--stop-file <path>]

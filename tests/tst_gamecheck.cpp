@@ -47,7 +47,7 @@ compat::Assessment fakeAssess(const QString& exe)
         x.status = exe.endsWith(QLatin1StringView("msedge.exe")) ? compat::Status::Supported : compat::Status::Unsupported;
         x.summary = QStringLiteral("test");
         if (exe.endsWith(QLatin1StringView("msedge.exe")))
-            x.reasons << QStringLiteral("How: --use-adapter-luid={luid_pair} in a GPU Fusion profile.");
+            x.reasons << QStringLiteral("How: --use-adapter-luid={luid_pair} in a GPUFusion profile.");
         a.answers << x;
     }
     return a;
@@ -68,7 +68,7 @@ private Q_SLOTS:
         QCOMPARE(c.competitors.size(), 2);                 // the trace (System, 0.1 %) is not competition; Intel's user is not either
         QCOMPARE(c.competitors[0].use.name, QStringLiteral("msedge.exe"));
         QVERIFY(c.competitors[0].movable());
-        QCOMPARE(c.competitors[0].mechanism, QStringLiteral("--use-adapter-luid={luid_pair} in a GPU Fusion profile"));
+        QCOMPARE(c.competitors[0].mechanism, QStringLiteral("--use-adapter-luid={luid_pair} in a GPUFusion profile"));
         QVERIFY(!c.competitors[1].movable());
         QCOMPARE(c.othersOnGameGpuMean, 32.0);
         QCOMPARE(c.indications.size(), 2);

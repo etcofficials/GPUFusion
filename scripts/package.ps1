@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Build the GPU Fusion release artifacts and verify them.
+  Build the GPUFusion release artifacts and verify them.
 
       G:\GPUFusion\scripts\package.ps1             # build (with tests) + package + verify
       G:\GPUFusion\scripts\package.ps1 -SkipBuild  # package the existing release build
@@ -67,7 +67,7 @@ $portable = Join-Path $release 'GPUFusion'
 $zip = Join-Path $release 'GPUFusion-Windows-x64.zip'
 $setup = Join-Path $release 'GPUFusion-Setup.exe'
 $sums = Join-Path $release 'SHA256SUMS.txt'
-Write-Host "Packaging GPU Fusion $version"
+Write-Host "Packaging GPUFusion $version"
 
 # ---- portable folder (regenerated from scratch; only ever inside <repo>\release) ------------------
 New-Item -ItemType Directory -Force -Path $release | Out-Null
@@ -114,7 +114,7 @@ Invoke-Native 'windeployqt' {
 # App-local VC++ runtime, exactly the files the build deployed (ucrtbase is part of Windows 10/11).
 Get-ChildItem $bin -Filter '*.dll' | Where-Object { $_.Name -match '^(msvcp140|vcruntime140)' } | Copy-Item -Destination $portable
 Copy-Item (Join-Path $repo 'CHANGELOG.md') $portable
-Copy-Item (Join-Path $repo 'LICENSE') (Join-Path $portable 'LICENSE.txt')  # GPU Fusion: MIT
+Copy-Item (Join-Path $repo 'LICENSE') (Join-Path $portable 'LICENSE.txt')  # GPUFusion: MIT
 # Qt is used under the LGPLv3: ship the notices and the license texts with the DLLs.
 Copy-Item (Join-Path $repo 'third_party\THIRD-PARTY-NOTICES.txt') $portable
 Copy-Item (Join-Path $repo 'third_party\licenses') (Join-Path $portable 'licenses') -Recurse
@@ -125,16 +125,16 @@ foreach ($doc in 'USER_GUIDE.md', 'FINAL_REPORT.md', 'GPU_SELECTION.md', 'MULTI_
     Copy-Item (Join-Path $repo "docs\$doc") (Join-Path $portable "docs\$doc")
 }
 Copy-Item (Join-Path $repo 'README.md') $portable
-# Optional SDK for programs that want to follow GPU Fusion's GPU choice (header-only, MIT).
+# Optional SDK for programs that want to follow GPUFusion's GPU choice (header-only, MIT).
 New-Item -ItemType Directory -Force (Join-Path $portable 'sdk') | Out-Null
 Copy-Item (Join-Path $repo 'sdk\include') (Join-Path $portable 'sdk\include') -Recurse
 Copy-Item (Join-Path $repo 'docs\SDK.md') (Join-Path $portable 'sdk\SDK.md')
 @"
-GPU Fusion $version
+GPUFusion $version
 
 Start GPUFusion.exe. No installation is needed: settings, logs and benchmark results are kept in the
 "data" folder created next to GPUFusion.exe (or in %LOCALAPPDATA%\GPUFusion if this folder is not
-writable). GPU Fusion installs no services or drivers and changes no system settings on its own.
+writable). GPUFusion installs no services or drivers and changes no system settings on its own.
 
 Requirements: Windows 10 or 11, 64-bit, a DirectX 11 capable graphics adapter.
 Documentation and source: https://github.com/etcofficials/GPUFusion

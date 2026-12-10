@@ -273,7 +273,7 @@ void ApplicationsPage::onProcesses()
     }
     if (!snap->legacyAdapterNames.isEmpty()) {
         coverage << tr("%1 (driver older than WDDM 2.0): D3DKMT, %2 of %3 processes inspectable. Protected and other accounts' processes "
-                       "(such as dwm.exe and csrss.exe) need administrator rights and are not shown for this adapter; GPU Fusion does not "
+                       "(such as dwm.exe and csrss.exe) need administrator rights and are not shown for this adapter; GPUFusion does not "
                        "request elevation.")
                         .arg(snap->legacyAdapterNames.join(QStringLiteral(", ")))
                         .arg(snap->legacyInspectable).arg(snap->legacyInspectable + snap->legacyNotInspectable);
@@ -332,7 +332,7 @@ void ApplicationsPage::updateDetails()
             html += tr("GPU profile: <span style='color:%1'>%2</span><br>").arg(tone.name(), check.detail.toHtmlEscaped());
         }
         if (p->adapters.isEmpty())
-            html += tr("No GPU footprint on any adapter GPU Fusion can inspect for this process.");
+            html += tr("No GPU footprint on any adapter GPUFusion can inspect for this process.");
         for (const ProcessAdapterUsage& u : p->adapters) {
             QStringList engines;
             for (const EngineSample& e : u.engines)

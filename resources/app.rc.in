@@ -17,13 +17,13 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "CompanyName",      "GPU Fusion"
-            VALUE "FileDescription",  "GPU Fusion"
+            VALUE "CompanyName",      "ETC LAB"
+            VALUE "FileDescription",  "GPUFusion by ETC LAB"
             VALUE "FileVersion",      "@PROJECT_VERSION@"
             VALUE "InternalName",     "GPUFusion"
-            VALUE "LegalCopyright",   "Copyright (C) 2026 GPU Fusion contributors"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 ETC LAB"
             VALUE "OriginalFilename", "GPUFusion.exe"
-            VALUE "ProductName",      "GPU Fusion"
+            VALUE "ProductName",      "GPUFusion"
             VALUE "ProductVersion",   "@PROJECT_VERSION@"
         END
     END

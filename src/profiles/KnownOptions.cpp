@@ -18,7 +18,7 @@ QList<KnownGpuOption> builtInKnownOptions()
         { { QStringLiteral("msedge.exe"), QStringLiteral("brave.exe") }, QStringLiteral("Microsoft Edge, Brave (Chromium)"),
           QStringLiteral("--use-adapter-luid={luid_pair}"),
           QStringLiteral("Verified on the reference PC (2026-10-26): with the Intel GPU's LUID, Edge and Brave rendered WebGL with ANGLE on "
-                         "Intel HD Graphics (renderer string and GPU Fusion's verification); without it, on the GT 730."),
+                         "Intel HD Graphics (renderer string and GPUFusion's verification); without it, on the GT 730."),
           chromiumCaveat, false },
         { { QStringLiteral("chrome.exe"), QStringLiteral("vivaldi.exe"), QStringLiteral("opera.exe"), QStringLiteral("chromium.exe") },
           QStringLiteral("Other Chromium-based browsers"), QStringLiteral("--use-adapter-luid={luid_pair}"),
@@ -26,7 +26,7 @@ QList<KnownGpuOption> builtInKnownOptions()
           chromiumCaveat, false },
         { { QStringLiteral("ffmpeg.exe") }, QStringLiteral("FFmpeg"),
           QStringLiteral("-init_hw_device d3d11va=gf:{dxgi_index} -hwaccel d3d11va -hwaccel_device gf"),
-          QStringLiteral("Verified on the reference PC (2026-10-26): Direct3D 11 hardware decoding ran on the chosen adapter (GPU Fusion's "
+          QStringLiteral("Verified on the reference PC (2026-10-26): Direct3D 11 hardware decoding ran on the chosen adapter (GPUFusion's "
                          "verification), with identical frame hashes on both GPUs."),
           QStringLiteral("Hardware decoding only; add your own input and output arguments after it."), false },
     };
@@ -55,7 +55,7 @@ QList<KnownGpuOption> loadKnownOptions(const QString& userFile, QStringList* pro
                             k.executables << e.toString().trimmed();
                     k.arguments = o.value(QLatin1StringView("arguments")).toString().trimmed();
                     k.program = o.value(QLatin1StringView("program")).toString(k.executables.value(0));
-                    k.evidence = o.value(QLatin1StringView("note")).toString(QStringLiteral("Added by you; not checked by GPU Fusion."));
+                    k.evidence = o.value(QLatin1StringView("note")).toString(QStringLiteral("Added by you; not checked by GPUFusion."));
                     k.userDefined = true;
                     if (k.executables.isEmpty() || k.arguments.isEmpty()) {
                         if (problems) *problems << QStringLiteral("%1: entry %2 needs \"executables\" and \"arguments\"").arg(userFile).arg(i);
@@ -117,7 +117,7 @@ std::optional<KnownGpuOption> suggestedOptionFor(const QString& exePath, const Q
                                 "reference PC; not verified with this program — some programs (e.g. Electron apps) may not pass it on.")
                      .arg(QFileInfo(files.value(1)).fileName());
     k.caveat = QStringLiteral("If the program is already running, the option has no effect until it is closed and started again from "
-                              "GPU Fusion.");
+                              "GPUFusion.");
     return k;
 }
 

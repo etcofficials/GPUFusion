@@ -59,12 +59,12 @@ int main(int argc, char* argv[])
 {
     QApplication app(argc, argv);
     QApplication::setApplicationName(QStringLiteral("GPUFusion"));
-    QApplication::setApplicationDisplayName(QStringLiteral("GPU Fusion"));
+    QApplication::setApplicationDisplayName(QStringLiteral("GPUFusion"));
     QApplication::setApplicationVersion(QString::fromLatin1(gf::version::kString));
     QApplication::setOrganizationName(QStringLiteral("GPUFusion"));
 
     QCommandLineParser cli;
-    cli.setApplicationDescription(QStringLiteral("GPU Fusion — Windows GPU monitor and workload lab"));
+    cli.setApplicationDescription(QStringLiteral("GPUFusion — Windows GPU monitor and workload lab"));
     cli.addHelpOption();
     cli.addVersionOption();
     const QCommandLineOption dataDirOpt(QStringLiteral("data-dir"), QStringLiteral("Use <path> for settings, logs and benchmarks."), QStringLiteral("path"));
@@ -101,7 +101,7 @@ int main(int argc, char* argv[])
     const QCommandLineOption profileArgsOpt(QStringLiteral("profile-args"), QStringLiteral("With --apply-profile: launch arguments stored in the profile."),
                                             QStringLiteral("arguments"));
     const QCommandLineOption knownOptionOpt(QStringLiteral("profile-known-option"),
-        QStringLiteral("With --apply-profile: put the program's known GPU option (if GPU Fusion knows one) first in its launch arguments."));
+        QStringLiteral("With --apply-profile: put the program's known GPU option (if GPUFusion knows one) first in its launch arguments."));
     const QCommandLineOption closeRunningOpt(QStringLiteral("close-running"),
         QStringLiteral("With --launch-profile / --verify-profile: if the program is running, ask it to close first (like its close button; "
                        "never forced). Exit code 10 if it does not close."));
@@ -115,9 +115,9 @@ int main(int argc, char* argv[])
                        "--replace-existing; verification results are not imported and no Windows setting is changed."), QStringLiteral("file"));
     const QCommandLineOption replaceExistingOpt(QStringLiteral("replace-existing"), QStringLiteral("With --import-profiles: replace profiles that already exist."));
     const QCommandLineOption interactiveOpt(QStringLiteral("interactive"),
-        QStringLiteral("With --launch-profile: report problems in dialogs and ask what to do if the program is running (used by GPU Fusion shortcuts)."));
+        QStringLiteral("With --launch-profile: report problems in dialogs and ask what to do if the program is running (used by GPUFusion shortcuts)."));
     const QCommandLineOption createShortcutOpt(QStringLiteral("create-shortcut"),
-        QStringLiteral("Write a shortcut that starts the program of GPU profile <exe|id> through GPU Fusion (to the Desktop, or --shortcut-dir), and exit."),
+        QStringLiteral("Write a shortcut that starts the program of GPU profile <exe|id> through GPUFusion (to the Desktop, or --shortcut-dir), and exit."),
         QStringLiteral("profile"));
     const QCommandLineOption shortcutDirOpt(QStringLiteral("shortcut-dir"), QStringLiteral("With --create-shortcut: the folder to write it to."),
                                             QStringLiteral("folder"));
@@ -155,7 +155,7 @@ int main(int argc, char* argv[])
         QStringLiteral("id"));
     cli.addOptions({ measureFramesOpt, framesSecondsOpt, framesLabelOpt, framesCompareOpt });
     const QCommandLineOption compatibilityOpt(QStringLiteral("compatibility"),
-        QStringLiteral("Assess what GPU Fusion can do with programs (the executables given after the options; otherwise those with a GPU profile "
+        QStringLiteral("Assess what GPUFusion can do with programs (the executables given after the options; otherwise those with a GPU profile "
                        "and the running programs that use a graphics API), for six separate capabilities. Reads files only; starts nothing. "
                        "Writes an HTML table to the reports folder and exits."));
     cli.addOption(compatibilityOpt);
@@ -185,7 +185,7 @@ int main(int argc, char* argv[])
     const bool logging = layoutError.isEmpty() &&
         gf::log::initialize({ data.logsDir() }, gf::log::Level::Info, &logError);
 
-    qCInfo(lcApp).noquote() << QStringLiteral("GPU Fusion %1 starting; Qt %2; %3 (kernel %4)")
+    qCInfo(lcApp).noquote() << QStringLiteral("GPUFusion %1 starting; Qt %2; %3 (kernel %4)")
                                    .arg(QLatin1StringView(gf::version::kString), QLatin1StringView(qVersion()),
                                         QSysInfo::prettyProductName(), QSysInfo::kernelVersion());
     qCInfo(lcApp).noquote() << QStringLiteral("Data folder: %1 (%2)").arg(QDir::toNativeSeparators(data.root), gf::describe(data.source));
@@ -206,8 +206,8 @@ int main(int argc, char* argv[])
     }
 
     if (!layoutError.isEmpty() || !logging) {
-        QMessageBox::warning(nullptr, QStringLiteral("GPU Fusion"),
-                             QStringLiteral("GPU Fusion could not prepare its data folder, so settings and logs may not be saved.\n\n%1")
+        QMessageBox::warning(nullptr, QStringLiteral("GPUFusion"),
+                             QStringLiteral("GPUFusion could not prepare its data folder, so settings and logs may not be saved.\n\n%1")
                                  .arg(layoutError.isEmpty() ? logError : layoutError));
     }
 
@@ -381,10 +381,10 @@ int main(int argc, char* argv[])
                     exitCode = 9;
                 }
             } else {
-                const bool interactive = cli.isSet(interactiveOpt); // started from a GPU Fusion shortcut: tell the user in dialogs
+                const bool interactive = cli.isSet(interactiveOpt); // started from a GPUFusion shortcut: tell the user in dialogs
                 auto tell = [&](QMessageBox::Icon icon, const QString& text) {
                     if (interactive)
-                        QMessageBox(icon, QStringLiteral("GPU Fusion"), text, QMessageBox::Ok).exec();
+                        QMessageBox(icon, QStringLiteral("GPUFusion"), text, QMessageBox::Ok).exec();
                 };
                 const QString key = cli.isSet(createShortcutOpt) ? cli.value(createShortcutOpt)
                                   : cli.isSet(launchProfileOpt)  ? cli.value(launchProfileOpt) : cli.value(verifyProfileOpt);
@@ -393,7 +393,7 @@ int main(int argc, char* argv[])
                                                ? gf::profiles::profileIdFor(QFileInfo(key).absoluteFilePath(), cli.value(variantOpt)) : key);
                 if (!p) {
                     qCCritical(lcApp).noquote() << "No GPU profile for" << key;
-                    tell(QMessageBox::Warning, QStringLiteral("There is no GPU profile for %1 (any more). Open GPU Fusion's GPU Manager to "
+                    tell(QMessageBox::Warning, QStringLiteral("There is no GPU profile for %1 (any more). Open GPUFusion's GPU Manager to "
                                                               "create one.").arg(key));
                     QApplication::exit(2);
                     return;
@@ -413,7 +413,7 @@ int main(int argc, char* argv[])
                 if (const auto running = gf::profiles::runningInstances(exe); !running.isEmpty()) {
                     bool close = cli.isSet(closeRunningOpt);
                     if (interactive && !close && cli.isSet(launchProfileOpt)) {
-                        QMessageBox box(QMessageBox::Question, QStringLiteral("GPU Fusion"),
+                        QMessageBox box(QMessageBox::Question, QStringLiteral("GPUFusion"),
                                         QStringLiteral("%1 is already running. It keeps the GPU it started on, and it may simply take over this "
                                                        "launch.\n\nAsk it to close (like clicking its close button) and start it with GPU mode "
                                                        "\"%2\"?").arg(p->name, gf::profiles::modeText(p->mode)), QMessageBox::Cancel);
@@ -655,7 +655,7 @@ int main(int argc, char* argv[])
                 seen.insert(key);
                 const gf::compat::ProgramFacts facts = gf::compat::examine(exe);
                 const gf::compat::Assessment a = gf::compat::assess(facts, system, entries, gf::profiles::evidenceFor(exe, profileList));
-                // Without an explicit list: only programs with a graphics API, a runtime GPU Fusion knows, or a registry entry.
+                // Without an explicit list: only programs with a graphics API, a runtime GPUFusion knows, or a registry entry.
                 if (!explicitList && facts.apis().isEmpty() && facts.runtimes.isEmpty() && a.matchedEntries.isEmpty())
                     continue;
                 results << a;

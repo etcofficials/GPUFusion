@@ -1,5 +1,5 @@
-// GPU Fusion for Godot: a GDExtension that lets a Godot project run image work on every GPU of the PC
-// at once, through the GPU Fusion SDK's adaptive scheduler (the discrete GPU does most of it, the
+// GPUFusion for Godot: a GDExtension that lets a Godot project run image work on every GPU of the PC
+// at once, through the GPUFusion SDK's adaptive scheduler (the discrete GPU does most of it, the
 // integrated GPU helps only as far as it measurably pays off). It does not change how Godot renders.
 //
 //     var fx := GPUFusionCompute.new()

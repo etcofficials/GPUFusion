@@ -296,7 +296,7 @@ LabAnalysis analyzeAdaptive(const Session& session)
                            .arg(r.name, ms(r.duration.mean), vs, ref.target.name, helperName)
                            .arg(metricMean(r, QStringLiteral("w1.rowsPercent")), 0, 'f', 1).arg(metricMean(r, QStringLiteral("scheduleMs")), 0, 'f', 3);
         if (r.cpuPercent.isOk())
-            line += QStringLiteral(", GPU Fusion's CPU use %1 % of all cores").arg(r.cpuPercent.value, 0, 'f', 1);
+            line += QStringLiteral(", GPUFusion's CPU use %1 % of all cores").arg(r.cpuPercent.value, 0, 'f', 1);
         a.findings << line + u'.';
         for (const QString& note : r.notes) {
             if (note.contains(QLatin1StringView("after the last run")) || note.contains(QLatin1StringView("failed a batch (")))

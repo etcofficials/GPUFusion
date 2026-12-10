@@ -102,7 +102,7 @@ struct Snapshot {
     qint64 steadyMs = 0;          // monotonic clock, for graphs and staleness
     QList<AdapterSample> adapters;
     double collectionMs = 0.0;    // time spent collecting this snapshot
-    MetricValue processCpuPercent; // GPU Fusion's own CPU use (all threads), recent window
+    MetricValue processCpuPercent; // GPUFusion's own CPU use (all threads), recent window
 };
 
 struct ProviderStatus {

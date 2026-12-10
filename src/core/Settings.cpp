@@ -150,7 +150,7 @@ QStringList validate(const Settings& s)
     check(s.benchmarkRetentionDays, ranges::benchmarkRetentionDays, "Benchmark retention (days)");
     check(s.profileBackupsKept, ranges::profileBackupsKept, "Profile backups kept");
     if (!s.profileBackupFolder.trimmed().isEmpty() && QDir::isRelativePath(s.profileBackupFolder.trimmed()))
-        problems << QStringLiteral("Profile backup folder must be a full path (e.g. D:\\Backups\\GPU Fusion)");
+        problems << QStringLiteral("Profile backup folder must be a full path (e.g. D:\\Backups\\GPUFusion)");
     if (!kThemes.contains(s.theme))
         problems << QStringLiteral("Theme must be one of %1").arg(kThemes.join(u'/'));
     if (!kLogLevels.contains(s.logLevel))
@@ -207,7 +207,7 @@ SettingsStore::LoadResult SettingsStore::load()
 
     if (version > Settings::kSchemaVersion) {
         result.status = LoadStatus::NewerVersion;
-        result.warnings.prepend(QStringLiteral("Settings were written by a newer GPU Fusion (schema %1, this build understands %2). "
+        result.warnings.prepend(QStringLiteral("Settings were written by a newer GPUFusion (schema %1, this build understands %2). "
                                                "Known values were loaded; changes will not be saved to avoid losing newer data.")
                                     .arg(version).arg(Settings::kSchemaVersion));
         m_readOnly = true;

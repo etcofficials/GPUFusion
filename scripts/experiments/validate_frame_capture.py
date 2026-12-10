@@ -104,7 +104,7 @@ try:
     results['overhead'] = ov
     save()
 
-    # GPU Fusion end to end: --measure-frames on a running frame test (no prompt: already elevated).
+    # GPUFusion end to end: --measure-frames on a running frame test (no prompt: already elevated).
     test = subprocess.Popen([BIN + 'GPUFusionFrameTest.exe', '--api', 'd3d11', '--interval-ms', '16.667', '--seconds', '14'], stdout=subprocess.PIPE, text=True)
     time.sleep(1)
     r = subprocess.run([BIN + 'GPUFusion.exe', '--data-dir', DATA, '--measure-frames', str(test.pid), '--frames-seconds', '8',

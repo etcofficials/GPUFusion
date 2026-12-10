@@ -1,4 +1,4 @@
-# GPUFusionProbe: harmless helper launched by GPU Fusion to verify GPU preferences (no Qt).
+# GPUFusionProbe: harmless helper launched by GPUFusion to verify GPU preferences (no Qt).
 add_executable(GPUFusionProbe probe/main.cpp)
 target_link_libraries(GPUFusionProbe PRIVATE gpufusion::options dxgi d3d11)
 # --render uses the workload shaders, compiled into headers when gpufusion_workloads is built.
@@ -13,7 +13,7 @@ add_executable(GPUFusionLauncher WIN32 launcher/main.cpp "${CMAKE_BINARY_DIR}/ge
 target_link_libraries(GPUFusionLauncher PRIVATE gpufusion::options)
 set_property(TARGET GPUFusionLauncher PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-# GPUFusionSplitDemo: a program that integrates the GPU Fusion SDK (public headers only, no Qt) and
+# GPUFusionSplitDemo: a program that integrates the GPUFusion SDK (public headers only, no Qt) and
 # divides a measurable workload between the GPUs it is offered with the SDK's adaptive scheduler.
 add_executable(GPUFusionSplitDemo splitdemo/main.cpp)
 target_link_libraries(GPUFusionSplitDemo PRIVATE gpufusion::options dxgi d3d11 psapi)

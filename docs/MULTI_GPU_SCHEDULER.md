@@ -1,9 +1,9 @@
 # Adaptive multi-GPU scheduler (1.12)
 
-GPU Fusion 1.12 adds a scheduler that divides **one workload made of independent units** between
+GPUFusion 1.12 adds a scheduler that divides **one workload made of independent units** between
 the GPUs. The fastest GPU does most of the work, and the slower GPU helps only as much as
 measurably pays off. It is the SDK's [`scheduler.h`](../sdk/include/gpufusion/scheduler.h), and
-GPU Fusion uses the same code in the Workload Lab. It works for GPU Fusion's own workloads and for
+GPUFusion uses the same code in the Workload Lab. It works for GPUFusion's own workloads and for
 programs that integrate the SDK. **It does not change how any other program, game or browser uses
 the GPUs.**
 
@@ -31,7 +31,7 @@ Every conclusion below is labelled:
   shader (shader model 4.0), because the HD 2000 (feature level 10_1) has no compute shaders; a GPU
   that cannot run it is skipped, with the reason. Render targets are reused for any batch size.
   Waiting for a GPU sleeps on a DXGI event (`IDXGIDevice2::EnqueueSetEvent`) instead of spinning.
-- **Units.** The units are rows of the hash image (GPU Fusion's verifiable test workload: integer
+- **Units.** The units are rows of the hash image (GPUFusion's verifiable test workload: integer
   hashing, bit-exact on CPU and GPU). Each batch is copied to system memory into one image. That
   copy is measured, and nothing is copied between the GPUs.
 - **Scheduling.** The primary (the fastest GPU alone, the GT 730 here) takes batches from the top.
@@ -69,7 +69,7 @@ Fixed during development, measured:
 
 Workload Lab, `--run-lab adaptive`, 10 measured runs per mode after at least 1 s of warm-up. Times
 run from start to the whole image in CPU memory, with transfers, synchronisation and baseline runs
-included. Images were correct in every run. "Speed-up" is GPU Fusion's own verdict: means compared,
+included. Images were correct in every run. "Speed-up" is GPUFusion's own verdict: means compared,
 "faster" only when the difference is beyond twice the combined standard error and at least 1 %.
 
 | Size | GT 730 alone, median | Intel alone, median | Adaptive, median (conservative / balanced / performance) | Intel's rows | Verdict (best policy vs GT 730 alone) |
@@ -82,7 +82,7 @@ included. Images were correct in every run. "Speed-up" is GPU Fusion's own verdi
   not GPU work (thread start, waiting) was 0.07–0.14 ms per run, under 0.3 % at standard size.
 - **Transfers.** Copying the GT 730's rows to system memory took about 4 ms at standard size and
   11 ms at heavy. For the Intel GPU's share it took 3–7 ms, overlapped with the GT 730's work.
-- **CPU and memory.** During the adaptive modes GPU Fusion used 2–8 % of all CPU cores (window
+- **CPU and memory.** During the adaptive modes GPUFusion used 2–8 % of all CPU cores (window
   included), with one exception: the balanced quick mode measured 19 %, cause not determined. Peak
   working set was 45 MB (quick), 51 MB (standard) and 78 MB (heavy; the image is 16 MB). Idle and
   minimized, while still monitoring every second, it used 0.02 % of all cores, a 50 MB working set
@@ -134,7 +134,7 @@ included. Images were correct in every run. "Speed-up" is GPU Fusion's own verdi
 ## Limits
 
 - **Only some workloads benefit.** The gain applies to workloads of independent units whose results
-  are copied back anyway. The workload must be written for it: GPU Fusion's own, or an SDK program's.
+  are copied back anyway. The workload must be written for it: GPUFusion's own, or an SDK program's.
 - **Small workloads gain little or nothing,** because the fixed costs dominate. The scheduler then
   correctly uses the GT 730 alone (quick size, conservative and balanced). [Test]
 - **Games cannot be split.** Splitting one rendering workload (a game frame) needs explicit

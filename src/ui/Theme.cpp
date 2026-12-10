@@ -33,8 +33,10 @@ QListWidget#navigation { background: %1; border: none; border-right: 1px solid %
 QListWidget#navigation::item { color: %6; padding: 9px 18px; margin: 1px 8px; border-radius: 6px; }
 QListWidget#navigation::item:hover { background: %3; color: %5; }
 QListWidget#navigation::item:selected { background: %3; color: %5; border-left: 3px solid %7; }
-QLabel#appTitle { font-size: 13pt; font-weight: 600; color: %5; padding: 16px 18px 4px 18px; }
-QLabel#appVersion { color: %6; padding: 0 18px 10px 18px; }
+QLabel#appTitle { font-size: 13pt; font-weight: 700; color: %5; padding: 0; }
+QLabel#appVersion { color: %6; padding: 6px 18px 10px 18px; }
+QPushButton#aboutButton { color: %6; text-align: left; padding: 10px 18px; border: none; border-right: 1px solid %4; background: %1; }
+QPushButton#aboutButton:hover { color: %5; }
 QLabel#pageTitle { font-size: 16pt; font-weight: 600; color: %5; }
 QLabel#pageSubtitle { color: %6; }
 QLabel#muted { color: %6; }

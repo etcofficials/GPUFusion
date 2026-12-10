@@ -148,7 +148,7 @@ PreferencesPage ──► PreferenceService (UI thread; owns everything below; s
 `preferences/PreferenceModel.*` is pure (value editing, journal, manager, verification) and is tested
 with an in-memory store. The page disables edits while a verification runs (it shares the store and
 journal). `tools/probe` builds `GPUFusionProbe.exe` (Win32 + DXGI/D3D11 only, static CRT). The probe
-inherits GPU Fusion's TEMP (driver cache stays on the data drive); programs started with "Launch"
+inherits GPUFusion's TEMP (driver cache stays on the data drive); programs started with "Launch"
 get the user's original TEMP back.
 
 ## Diagnostics (Phase 6)

@@ -18,7 +18,7 @@ namespace gf::ui {
 class AppContext;
 
 // "Your own jobs on several GPUs" (capability class C): a batch of independent jobs, one per input
-// file, spread over the chosen GPUs by GPU Fusion's dispatcher — with a command template for any
+// file, spread over the chosen GPUs by GPUFusion's dispatcher — with a command template for any
 // program that can be told which GPU to use, or the built-in H.264 decoder. Run once, or compare
 // against each GPU alone (and the fastest GPU running as many jobs at once) with output checks.
 class JobBatchPanel : public Card {

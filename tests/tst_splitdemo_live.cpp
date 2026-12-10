@@ -1,8 +1,8 @@
-// Live checks of GPUFusionSplitDemo â€” a program that integrates the GPU Fusion SDK â€” on this PC's
+// Live checks of GPUFusionSplitDemo â€” a program that integrates the GPUFusion SDK â€” on this PC's
 // GPUs: alone it uses the default adapter only; with every adapter it measures each GPU alone, splits
 // the image with the adaptive scheduler and reports a verdict against the fastest GPU alone, with
-// correct output; launched from a "Both GPUs" profile (GPU Fusion's variables, nothing written to
-// Windows), GPU Fusion's own verification sees its work on both GPUs. Changes no settings.
+// correct output; launched from a "Both GPUs" profile (GPUFusion's variables, nothing written to
+// Windows), GPUFusion's own verification sees its work on both GPUs. Changes no settings.
 #include "hardware/AdapterDetector.h"
 #include "profiles/ProfileActions.h"
 #include "profiles/ProfileStore.h"
@@ -55,7 +55,7 @@ private Q_SLOTS:
             QSKIP("No physical GPU");
     }
 
-    // Not launched by GPU Fusion: the SDK gives the default adapter only â€” one GPU, nothing split.
+    // Not launched by GPUFusion: the SDK gives the default adapter only â€” one GPU, nothing split.
     void withoutGpuFusionOneAdapter()
     {
         QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
@@ -108,7 +108,7 @@ private Q_SLOTS:
         }
     }
 
-    // A "Both GPUs" profile for the demo: GPU Fusion launches it with its variables (no Windows value
+    // A "Both GPUs" profile for the demo: GPUFusion launches it with its variables (no Windows value
     // involved) and its own per-process verification sees GPU work on both GPUs â€” because this program
     // integrates the SDK and splits its work, not because of the mode alone.
     void bothProfileIsVerifiedOnBothGpus()

@@ -150,4 +150,4 @@ to the software decoder's.
 
 It is present and usable (a Direct3D 11 device is created on it). Task Manager's GPU view and the
 Windows "GPU Engine" counters only cover WDDM 2.0+ drivers; the HD 2000's last driver (9.17.10.4459)
-is WDDM 1.2. GPU Fusion lists it from DXGI and Device Manager instead.
+is WDDM 1.2. GPUFusion lists it from DXGI and Device Manager instead.

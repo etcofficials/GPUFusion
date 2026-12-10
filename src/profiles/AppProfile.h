@@ -6,8 +6,8 @@
 // this PC, by capability class:
 //   A  select which GPU renders the program        (Windows per-app preference; generic)
 //   B  different GPUs for different programs       (one profile per program, launched with its mode)
-//   C  independent workloads across GPUs           (GPU Fusion's dispatcher; not a property of one app)
-//   D  one program distributing its own work       (only programs integrating the GPU Fusion SDK)
+//   C  independent workloads across GPUs           (GPUFusion's dispatcher; not a property of one app)
+//   D  one program distributing its own work       (only programs integrating the GPUFusion SDK)
 //   E  one rendering workload split across GPUs    (needs Direct3D 12 on every GPU)
 // Pure; unit-tested.
 
@@ -80,7 +80,7 @@ struct ModeCapability {
     GpuMode mode = GpuMode::Automatic;
     ModeStatus status = ModeStatus::Unknown;
     QString capabilityClass;   // "A", "B", "D", "E" — what kind of capability this mode means
-    QString mechanism;         // how GPU Fusion applies it
+    QString mechanism;         // how GPUFusion applies it
     QString summary;
     QStringList reasons;
     std::optional<pref::GpuPreference> write; // Windows value to store, if any
@@ -95,13 +95,13 @@ struct CapabilityInputs {
 ModeCapability assessMode(const AppProfile& profile, GpuMode mode, const CapabilityInputs& in);
 QList<ModeCapability> assessAllModes(const AppProfile& profile, const CapabilityInputs& in);
 
-// What GPU Fusion tells an SDK-integrated program when it launches it in a mode: the adapters to use,
+// What GPUFusion tells an SDK-integrated program when it launches it in a mode: the adapters to use,
 // in order (LUIDs as "HHHHHHHH_LLLLLLLL"). Automatic -> none (the program decides).
 QStringList requestedAdapterLuids(GpuMode mode, const QList<pref::SelectableGpu>& gpus);
 
 // ---- GPU placeholders in launch arguments ---------------------------------------------------------
 // Many programs have their own option for choosing a GPU. A profile's launch arguments may contain
-// placeholders that GPU Fusion fills in, at every launch, for the GPU of the profile's mode
+// placeholders that GPUFusion fills in, at every launch, for the GPU of the profile's mode
 // (Integrated -> the integrated GPU; Discrete and Both -> the discrete GPU):
 //   {luid}        HHHHHHHH_LLLLLLLL          {luid_pair}   <high>,<low> in decimal (Chromium)
 //   {luid_high}   {luid_low}  decimal parts  {dxgi_index}  DXGI enumeration index

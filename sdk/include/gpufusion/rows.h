@@ -1,4 +1,4 @@
-// GPU Fusion SDK — row kernels: run one pixel-shader kernel over an image (or any 2-D grid) on several
+// GPUFusion SDK — row kernels: run one pixel-shader kernel over an image (or any 2-D grid) on several
 // Direct3D 11 devices at once, rows divided by the adaptive scheduler (scheduler.h). Header-only,
 // C++17, Windows; MIT License.
 //

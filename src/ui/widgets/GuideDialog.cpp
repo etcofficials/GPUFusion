@@ -50,7 +50,7 @@ void GuideDialog::jumpToHeading(const QString& fragment)
 
 GuideDialog::GuideDialog(const QString& document, QWidget* parent) : QDialog(parent)
 {
-    setWindowTitle(tr("GPU Fusion — user guide"));
+    setWindowTitle(tr("GPUFusion — user guide"));
     resize(900, 760);
     auto* layout = new QVBoxLayout(this);
     m_view = new QTextBrowser;
@@ -79,7 +79,7 @@ GuideDialog::GuideDialog(const QString& document, QWidget* parent) : QDialog(par
 
     const QString folder = docsFolder();
     if (folder.isEmpty()) {
-        m_view->setMarkdown(tr("The user guide was not found next to GPU Fusion (expected in a `docs` folder). It is also in the "
+        m_view->setMarkdown(tr("The user guide was not found next to GPUFusion (expected in a `docs` folder). It is also in the "
                                "project's repository: `docs/USER_GUIDE.md`."));
         return;
     }

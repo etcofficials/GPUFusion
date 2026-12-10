@@ -1,4 +1,4 @@
-// GPU Fusion launcher: a tiny, dependency-free GPUFusion.exe placed in the release folder next to
+// GPUFusion launcher: a tiny, dependency-free GPUFusion.exe placed in the release folder next to
 // the portable app folder ("GPUFusion\"). Double-clicking it starts GPUFusion\GPUFusion.exe with the
 // same command-line arguments and exits. It has the application's icon and version information.
 #include <windows.h>
@@ -50,9 +50,9 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     const std::wstring dir = directoryOf(self);
     const std::wstring app = dir + L"\\GPUFusion\\GPUFusion.exe";
     if (GetFileAttributesW(app.c_str()) == INVALID_FILE_ATTRIBUTES) {
-        const std::wstring message = L"GPU Fusion could not be found at\n\n" + app +
+        const std::wstring message = L"GPUFusion could not be found at\n\n" + app +
                                      L"\n\nKeep this launcher next to the \"GPUFusion\" folder it came with.";
-        MessageBoxW(nullptr, message.c_str(), L"GPU Fusion", MB_ICONERROR | MB_OK);
+        MessageBoxW(nullptr, message.c_str(), L"GPUFusion", MB_ICONERROR | MB_OK);
         return 2;
     }
     std::wstring commandLine = L"\"" + app + L"\"";
@@ -64,8 +64,8 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
     PROCESS_INFORMATION pi{};
     const std::wstring workDir = dir + L"\\GPUFusion";
     if (!CreateProcessW(app.c_str(), commandLine.data(), nullptr, nullptr, FALSE, 0, nullptr, workDir.c_str(), &si, &pi)) {
-        const std::wstring message = L"GPU Fusion could not be started (error " + std::to_wstring(GetLastError()) + L").";
-        MessageBoxW(nullptr, message.c_str(), L"GPU Fusion", MB_ICONERROR | MB_OK);
+        const std::wstring message = L"GPUFusion could not be started (error " + std::to_wstring(GetLastError()) + L").";
+        MessageBoxW(nullptr, message.c_str(), L"GPUFusion", MB_ICONERROR | MB_OK);
         return 3;
     }
     CloseHandle(pi.hThread);

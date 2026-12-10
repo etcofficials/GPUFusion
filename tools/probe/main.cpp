@@ -1,6 +1,6 @@
 // GPUFusionProbe — a harmless helper that reports which graphics adapter Windows gives it.
 //
-// GPU Fusion launches it (and only it) under different per-app GPU preferences to verify what a
+// GPUFusion launches it (and only it) under different per-app GPU preferences to verify what a
 // preference actually does on this PC. It creates a Direct3D 11 device the way a typical
 // application does (default adapter), reports that adapter, the DXGI enumeration order and what
 // IDXGIFactory6::EnumAdapterByGpuPreference returns, prints one JSON object to stdout and exits.
@@ -9,7 +9,7 @@
 //   GPUFusionProbe.exe                      report and exit (used by the preference verification)
 //   ... --window <seconds>                  also show a small window and keep running until it is closed
 //                                           (or the time is up) — a stand-in for a running program that
-//                                           GPU Fusion may ask to close; ... --ignore-close refuses to close
+//                                           GPUFusion may ask to close; ... --ignore-close refuses to close
 //   GPUFusionProbe.exe --render <seconds>   also render for <seconds> on the device it got, so GPU
 //                                           Fusion can observe which GPU's 3D engine does the work
 //   ... --adapter <HHHHHHHH_LLLLLLLL>       create the device on that adapter (LUID) instead of the
@@ -28,7 +28,7 @@
 #include <thread>
 #include <vector>
 
-#include <gpufusion/gpufusion.h> // the GPU Fusion SDK (sdk/include)
+#include <gpufusion/gpufusion.h> // the GPUFusion SDK (sdk/include)
 
 // The workload shaders, compiled at build time (see src/CMakeLists.txt).
 #include "shaders/fullscreen_vs.h"
@@ -160,7 +160,7 @@ bool runWindow(double seconds)
     wc.hInstance = GetModuleHandleW(nullptr);
     wc.lpszClassName = L"GPUFusionProbeWindow";
     RegisterClassW(&wc);
-    HWND hwnd = CreateWindowExW(0, wc.lpszClassName, L"GPU Fusion probe (test window)", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT,
+    HWND hwnd = CreateWindowExW(0, wc.lpszClassName, L"GPUFusion probe (test window)", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT,
                                 320, 120, nullptr, nullptr, wc.hInstance, nullptr);
     if (!hwnd)
         return false;
@@ -259,7 +259,7 @@ int wmain(int argc, wchar_t** argv)
             return 3;
         }
     }
-    // Reference integration of the GPU Fusion SDK: launched from a GPU Fusion profile, use the adapters
+    // Reference integration of the GPUFusion SDK: launched from a GPUFusion profile, use the adapters
     // the profile chose (several in "Both" mode); otherwise behave like any program (default adapter).
     std::vector<ComPtr<IDXGIAdapter1>> sdkAdapters;
     if (!chosen && !gpufusion::requestedLuids().empty()) {

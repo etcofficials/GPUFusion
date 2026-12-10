@@ -236,7 +236,7 @@ QVariant ProcessTableModel::headerData(int section, Qt::Orientation orientation,
         case Shared:     return tr("System memory this process has mapped for this adapter");
         case Activity:   return tr("Active = used an engine in the latest sample. Memory only = holds GPU memory but did no GPU work, which is not counted as using the GPU.");
         case Preference: return tr("The per-app setting in Windows Settings > Display > Graphics. A preference is not proof of which GPU the app uses.");
-        case Profile:    return tr("The program's GPU Fusion profile and whether it is working on that GPU right now (✓ yes, ✗ on another GPU). "
+        case Profile:    return tr("The program's GPUFusion profile and whether it is working on that GPU right now (✓ yes, ✗ on another GPU). "
                                    "Nothing is launched for this check.");
         default:         return {};
         }

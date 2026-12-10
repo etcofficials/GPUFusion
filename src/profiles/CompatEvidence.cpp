@@ -16,7 +16,7 @@ compat::ProgramEvidence evidenceFor(const QString& exePath, const QList<AppProfi
         if (v.mode == GpuMode::Discrete)
             e.ranOnDiscrete = v.confirmed;
         if (v.confirmed)
-            e.note = QStringLiteral("GPU Fusion's verification of profile “%1” (%2): %3").arg(displayName(p), v.time.toString(QStringLiteral("yyyy-MM-dd")), v.headline);
+            e.note = QStringLiteral("GPUFusion's verification of profile “%1” (%2): %3").arg(displayName(p), v.time.toString(QStringLiteral("yyyy-MM-dd")), v.headline);
     }
     return e;
 }

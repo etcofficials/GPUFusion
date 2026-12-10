@@ -1,7 +1,7 @@
 #pragma once
 
-// One frame-time measurement of one program, as GPU Fusion keeps it: what the capture measured (frame
-// times), what GPU Fusion's monitoring estimated at the same time (GPU engine utilization of that
+// One frame-time measurement of one program, as GPUFusion keeps it: what the capture measured (frame
+// times), what GPUFusion's monitoring estimated at the same time (GPU engine utilization of that
 // process, sampled once a second), the measurement's own cost, and a label such as "before" or
 // "after". Saved as JSON under <data>\frames; a readable HTML report goes to <data>\reports.
 // Two measurements of the same program can be compared ("before/after").
@@ -15,7 +15,7 @@
 
 namespace gf::frames {
 
-// GPU Fusion's estimate of one adapter's use by the measured process during the capture.
+// GPUFusion's estimate of one adapter's use by the measured process during the capture.
 struct GpuEstimate {
     QString adapter;
     quint64 luid = 0;
@@ -36,7 +36,7 @@ struct FrameSession {
     QJsonObject captureJson;   // the helper's output, kept as measured
     QList<GpuEstimate> gpu;
     QStringList gpuNotes;      // why an estimate is missing, etc.
-    double fusionCpuPercent = -1; // GPU Fusion's own CPU use during the capture (share of all cores); -1 = not measured
+    double fusionCpuPercent = -1; // GPUFusion's own CPU use during the capture (share of all cores); -1 = not measured
     QString error;             // set when nothing was measured
 
     bool measured() const { return error.isEmpty() && capture.ok; }
@@ -54,7 +54,7 @@ QList<FrameSession> loadSessions(const QString& dir);
 
 // Before/after: the main streams' frame times. The samples compared are the mean frame time of each
 // whole second (consecutive frame times are not independent), with the significance rule used
-// everywhere in GPU Fusion (difference > twice the combined standard error and ≥ 1 %).
+// everywhere in GPUFusion (difference > twice the combined standard error and ≥ 1 %).
 struct FrameComparison {
     bool comparable = false;
     QString reason;            // why not comparable

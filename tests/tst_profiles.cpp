@@ -271,7 +271,7 @@ private Q_SLOTS:
         QCOMPARE(target.find(here.exePath)->mode, GpuMode::Integrated);
 
         QVERIFY(!importProfiles(target, "{}", false).ok);
-        QVERIFY(importProfiles(target, "not json", false).error.contains(QStringLiteral("not a GPU Fusion profile export")));
+        QVERIFY(importProfiles(target, "not json", false).error.contains(QStringLiteral("not a GPUFusion profile export")));
         QVERIFY(importProfiles(target, R"({"gpuFusionProfiles":2,"profiles":[]})", false).error.contains(QStringLiteral("newer")));
     }
 
@@ -436,7 +436,7 @@ private Q_SLOTS:
         AppProfile p = newProfile(QStringLiteral("C:\\Tools\\app.exe"));
         p.mode = GpuMode::Both;
         const QString both = launchMessage(p, 42);
-        QVERIFY2(both.contains(QStringLiteral("process 42")) && both.contains(QStringLiteral("only programs that integrate the GPU Fusion SDK use them")),
+        QVERIFY2(both.contains(QStringLiteral("process 42")) && both.contains(QStringLiteral("only programs that integrate the GPUFusion SDK use them")),
                  qPrintable(both));
         QVERIFY(both.contains(QStringLiteral("does not show which GPU it uses")));
         QVERIFY(!both.contains(QStringLiteral("in mode")));
@@ -702,7 +702,7 @@ private Q_SLOTS:
         const QString exe = m_dir.filePath(QStringLiteral("shortcut/app/My App.exe"));
         touch(exe);
         AppProfile real = newProfile(exe);
-        const ShortcutSpec spec = profileShortcut(real, QStringLiteral("C:\\GPU Fusion\\GPUFusion.exe"), m_dir.filePath(QStringLiteral("shortcut")),
+        const ShortcutSpec spec = profileShortcut(real, QStringLiteral("C:\\GPUFusion\\GPUFusion.exe"), m_dir.filePath(QStringLiteral("shortcut")),
                                                   QStringLiteral("D:\\My Data"));
         QVERIFY(spec.path.endsWith(QStringLiteral("My App (Automatic).lnk")));
         QCOMPARE(spec.iconPath, QDir::toNativeSeparators(exe));                            // the program's own icon
@@ -714,7 +714,7 @@ private Q_SLOTS:
         QCOMPARE(back->arguments, spec.arguments);                                          // round trip, incl. paths with spaces
         QCOMPARE(back->workingDirectory, QDir::toNativeSeparators(QFileInfo(exe).absolutePath()));
         QCOMPARE(back->iconPath, spec.iconPath);
-        QVERIFY(back->description.contains(QStringLiteral("through GPU Fusion")));
+        QVERIFY(back->description.contains(QStringLiteral("through GPUFusion")));
         QVERIFY(!readShortcut(m_dir.filePath(QStringLiteral("missing.lnk")), &error).has_value());
     }
 

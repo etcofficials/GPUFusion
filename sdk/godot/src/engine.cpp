@@ -45,7 +45,7 @@ bool Engine::configure(int policy, int maxDevices, std::string* error)
         *error = "DXGI is not available";
         return false;
     }
-    // The GPUs GPU Fusion offered when it started Godot (Both GPUs profile), else every hardware GPU
+    // The GPUs GPUFusion offered when it started Godot (Both GPUs profile), else every hardware GPU
     // with the one that has the most dedicated memory (the discrete GPU) first.
     std::vector<Microsoft::WRL::ComPtr<IDXGIAdapter1>> list;
     if (!gpufusion::requestedLuids().empty()) {

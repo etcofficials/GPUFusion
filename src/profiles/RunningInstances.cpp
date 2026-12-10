@@ -93,11 +93,11 @@ CloseOutcome closeGracefully(const QString& exePath, int timeoutMs, const std::a
         out.message = QStringLiteral("Closed %1 (%2 process(es)).").arg(name).arg(out.instances);
     else if (out.windowsAsked == 0)
         out.message = QStringLiteral("%1 is running without a window (%2 process(es), e.g. in the background or the notification area), so "
-                                     "GPU Fusion cannot ask it to close. Close it yourself (or exit it from its tray icon), then try again.")
+                                     "GPUFusion cannot ask it to close. Close it yourself (or exit it from its tray icon), then try again.")
                           .arg(name).arg(out.remaining.size());
     else
         out.message = QStringLiteral("%1 did not close within %2 s (%3 process(es) still running; it may be asking to save something, or "
-                                     "keep running in the background). GPU Fusion does not end programs by force: close it yourself, "
+                                     "keep running in the background). GPUFusion does not end programs by force: close it yourself, "
                                      "then try again.").arg(name).arg(timeoutMs / 1000).arg(out.remaining.size());
     qCInfo(lcPrefs).noquote() << "Close request for" << QDir::toNativeSeparators(exePath) << ":" << out.message;
     return out;

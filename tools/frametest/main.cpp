@@ -1,5 +1,5 @@
 // GPUFusionFrameTest — a small window that presents frames with one graphics API at a known pace and
-// reports its own present times, so GPU Fusion's frame-time capture can be checked against ground
+// reports its own present times, so GPUFusion's frame-time capture can be checked against ground
 // truth for each API. No Qt.
 //
 //   GPUFusionFrameTest.exe --api d3d11|d3d12|d3d9|opengl [--seconds S] [--interval-ms N] [--adapter LUID]
@@ -131,7 +131,7 @@ struct D3D11Renderer : Renderer {
     ComPtr<IDXGISwapChain1> swap;
     ComPtr<ID3D11RenderTargetView> rtv;
     UINT sync = 0;
-    // --load: each frame also draws GPU Fusion's hash shader over a 1280 x 720 integer target, `load`
+    // --load: each frame also draws GPUFusion's hash shader over a 1280 x 720 integer target, `load`
     // iterations per pixel: a GPU-bound "game" whose frame time the GPU's speed sets.
     UINT load = 0;
     ComPtr<ID3D11VertexShader> vs;
@@ -419,7 +419,7 @@ int wmain(int argc, wchar_t** argv)
     QueryPerformanceFrequency(&f);
     g_qpcPerMs = double(f.QuadPart) / 1000.0;
     timeBeginPeriod(1);
-    HWND w = makeWindow((L"GPU Fusion frame test - " + api).c_str());
+    HWND w = makeWindow((L"GPUFusion frame test - " + api).c_str());
     std::unique_ptr<Renderer> r;
     bool ok = false;
     if (api == L"d3d11") { auto x = std::make_unique<D3D11Renderer>(); ok = x->init(w, luid, vsync, load); r = std::move(x); }

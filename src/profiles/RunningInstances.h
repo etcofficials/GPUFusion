@@ -3,7 +3,7 @@
 // Running instances of a program, and asking them to close — the same as clicking the window's close
 // button. Windows applies a per-app GPU preference, and programs read their own GPU option, only when
 // they start; a program that is already running (or a browser that hands a new launch to its running
-// instance) keeps the GPU it has. GPU Fusion never ends a program by force: if it does not close, the
+// instance) keeps the GPU it has. GPUFusion never ends a program by force: if it does not close, the
 // caller is told which processes are still running.
 
 #include <QList>

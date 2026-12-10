@@ -114,7 +114,7 @@ PreferencesPage::PreferencesPage(AppContext& context, QWidget* parent) : QWidget
     // --- What a preference does on this PC ------------------------------------------------------
     auto* verifyCard = new Card(tr("What the Windows preference does on this PC"));
     verifyCard->body()->addWidget(note(tr("Windows lets you mark an app as \"Power saving\" or \"High performance\". Whether that moves the app "
-                                          "to a different GPU depends on the hardware and drivers. GPU Fusion checks by launching its own "
+                                          "to a different GPU depends on the hardware and drivers. GPUFusion checks by launching its own "
                                           "harmless probe program (GPUFusionProbe.exe) under each preference and recording which GPU it gets. "
                                           "This temporarily changes the preference for the probe only, and restores it afterwards.")));
     m_verdict = new QLabel;
@@ -172,7 +172,7 @@ PreferencesPage::PreferencesPage(AppContext& context, QWidget* parent) : QWidget
     m_advanced->setToolTip(tr("Writes exactly the chosen Windows value, whatever it does on this PC."));
     auto* advancedLayout = new QVBoxLayout(m_advanced);
     m_choice = new QButtonGroup(this);
-    m_notSet = new QRadioButton(tr("Not set (remove GPU Fusion's / Windows' choice)"));
+    m_notSet = new QRadioButton(tr("Not set (remove GPUFusion's / Windows' choice)"));
     m_letWindows = new QRadioButton(tr("Let Windows decide"));
     m_power = new QRadioButton(tr("Power saving"));
     m_performance = new QRadioButton(tr("High performance"));
@@ -214,7 +214,7 @@ PreferencesPage::PreferencesPage(AppContext& context, QWidget* parent) : QWidget
 
     // --- History ---------------------------------------------------------------------------------
     auto* historyCard = new Card(tr("Change history"));
-    historyCard->body()->addWidget(note(tr("Every change GPU Fusion makes is recorded with the previous value before Windows is touched. "
+    historyCard->body()->addWidget(note(tr("Every change GPUFusion makes is recorded with the previous value before Windows is touched. "
                                            "Undo puts the previous value back; it refuses if the setting was changed elsewhere since.")));
     m_history = makeTable({ tr("When"), tr("Application"), tr("Before → after"), tr("") });
     m_history->setAccessibleName(tr("Change history"));
@@ -229,7 +229,7 @@ PreferencesPage::PreferencesPage(AppContext& context, QWidget* parent) : QWidget
     PreferenceService& prefs = m_context.preferences();
     connect(m_verify, &QPushButton::clicked, this, [this, &prefs] {
         const auto answer = QMessageBox::question(this, tr("Run verification"),
-            tr("GPU Fusion will launch its probe program four times, each time with a different Windows graphics preference set for:\n\n%1\n\n"
+            tr("GPUFusion will launch its probe program four times, each time with a different Windows graphics preference set for:\n\n%1\n\n"
                "This changes only that program's entry under HKEY_CURRENT_USER\\Software\\Microsoft\\DirectX\\UserGpuPreferences, "
                "and restores it afterwards (also after a crash, at the next start). Continue?").arg(prefs.probePath()));
         if (answer == QMessageBox::Yes)
@@ -347,7 +347,7 @@ void PreferencesPage::refreshVerification()
         return;
     }
     if (!v) {
-        m_verdict->setText(tr("Not verified yet on this PC. Run the verification so GPU Fusion knows which GPU choices Windows can enforce."));
+        m_verdict->setText(tr("Not verified yet on this PC. Run the verification so GPUFusion knows which GPU choices Windows can enforce."));
         return;
     }
     for (const VerificationStep& s : v->steps) {
@@ -360,7 +360,7 @@ void PreferencesPage::refreshVerification()
     QString verdict;
     const QString when = QLocale().toString(v->time, QLocale::ShortFormat);
     if (!v->restored) {
-        verdict = tr("<span style='color:%1'>The probe's preference could not be restored (%2). GPU Fusion will retry at the next start.</span>")
+        verdict = tr("<span style='color:%1'>The probe's preference could not be restored (%2). GPUFusion will retry at the next start.</span>")
                       .arg(c.bad.name(), v->restoreError.toHtmlEscaped());
     } else if (v->preferenceHasNoEffect()) {
         const VerificationStep* ok = nullptr;
@@ -570,7 +570,7 @@ void PreferencesPage::apply()
         m_editorNote->setText(tr("Already set to %1; nothing to change.").arg(what));
         return;
     }
-    QString message = tr("GPU Fusion will change one per-user Windows setting:\n\n"
+    QString message = tr("GPUFusion will change one per-user Windows setting:\n\n"
                          "Key: HKEY_CURRENT_USER\\Software\\Microsoft\\DirectX\\UserGpuPreferences\nValue: %1\nFrom: %2\nTo: %3\n\n"
                          "The previous value is recorded first, so you can undo this in Change history.")
                           .arg(QDir::toNativeSeparators(path), shortValue(before), after ? *after : tr("(value removed)"));
@@ -605,7 +605,7 @@ void PreferencesPage::undo(const QString& recordId)
 {
     PreferenceManager& manager = m_context.preferences().manager();
     ChangeResult r = manager.rollback(recordId);
-    if (!r.ok && r.error.contains(QStringLiteral("outside GPU Fusion"))) {
+    if (!r.ok && r.error.contains(QStringLiteral("outside GPUFusion"))) {
         if (QMessageBox::question(this, tr("Undo change"), tr("%1\n\nUndo anyway?").arg(r.error)) != QMessageBox::Yes)
             return;
         r = manager.rollback(recordId, true);
@@ -632,7 +632,7 @@ void PreferencesPage::verifyUsage()
     if (path.isEmpty() || !detection || m_usageThread)
         return;
     const bool running = isRunning(path);
-    QString message = tr("GPU Fusion will start:\n\n%1\n\nand watch for 20 seconds which GPU its processes (and the processes it starts) use. "
+    QString message = tr("GPUFusion will start:\n\n%1\n\nand watch for 20 seconds which GPU its processes (and the processes it starts) use. "
                          "Use the program normally meanwhile — for example open its main window or a 3D view — so that it does GPU work.")
                           .arg(QDir::toNativeSeparators(path));
     if (running)
@@ -734,7 +734,7 @@ void PreferencesPage::refreshHistory()
     }
     if (records.isEmpty()) {
         m_history->insertRow(0);
-        auto* empty = new QTableWidgetItem(tr("No changes made by GPU Fusion yet."));
+        auto* empty = new QTableWidgetItem(tr("No changes made by GPUFusion yet."));
         empty->setForeground(colors().textMuted);
         m_history->setItem(0, 0, empty);
         m_history->setSpan(0, 0, 1, 4);

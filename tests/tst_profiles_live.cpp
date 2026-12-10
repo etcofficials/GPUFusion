@@ -1,6 +1,6 @@
 // Live checks of generic profiles on this PC: GPUFusionProbe stands in for an ordinary program that
-// integrates the GPU Fusion SDK. Each mode is applied (Windows preference written only where it is
-// justified), the probe is launched from its profile and GPU Fusion observes where it really rendered.
+// integrates the GPUFusion SDK. Each mode is applied (Windows preference written only where it is
+// justified), the probe is launched from its profile and GPUFusion observes where it really rendered.
 // Only the probe's own preference is changed, and it is restored (snapshot + CTest cleanup fixture).
 #include "hardware/AdapterDetector.h"
 #include "platform/windows/ProbeRunner.h"
@@ -118,7 +118,7 @@ private Q_SLOTS:
             QCOMPARE(p.appliedValue, QStringLiteral("GpuPreference=2;"));
     }
 
-    // Both: the SDK-integrated probe renders on every GPU passed to it; GPU Fusion must see both used.
+    // Both: the SDK-integrated probe renders on every GPU passed to it; GPUFusion must see both used.
     void bothModeIsSeenOnBothGpus()
     {
         if (!m_hasIntegrated || !m_hasDiscrete)

@@ -4,7 +4,7 @@
 # Stand-in game: GPUFusionSplitDemo on the default adapter (the GT 730 here), hash image at standard
 # size, median time per image over 20 runs, output checked. Background load, one at a time:
 #   - a continuously rendering 3D program (GPUFusionProbe --render) on the GT 730 or on the Intel GPU,
-#   - continuous H.264 decoding (GPU Fusion's job dispatcher) on the GT 730 or on the Intel GPU.
+#   - continuous H.264 decoding (GPUFusion's job dispatcher) on the GT 730 or on the Intel GPU.
 # Conditions alternate in each round. Changes no Windows setting. Needs a release build and the test
 # clips that `GPUFusion.exe --run-lab decode` creates in <data>\clips.
 #

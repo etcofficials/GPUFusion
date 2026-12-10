@@ -248,7 +248,7 @@ private Q_SLOTS:
     {
         const Report r = buildReport(inputs());
         const QString md = r.toMarkdown();
-        for (const char* heading : { "# GPU Fusion diagnostic report", "## Issues and suggestions", "## Graphics adapters", "## Monitoring",
+        for (const char* heading : { "# GPUFusion diagnostic report", "## Issues and suggestions", "## Graphics adapters", "## Monitoring",
                                      "## GPU preference", "## Multi-GPU compatibility", "Privacy:" })
             QVERIFY2(md.contains(QLatin1StringView(heading)), heading);
         QVERIFY(md.contains(QStringLiteral("| Direct3D 12 | Feature level 11_0 | Not available:")));

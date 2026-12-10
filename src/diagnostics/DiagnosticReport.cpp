@@ -72,7 +72,7 @@ Issue::Severity fromFinding(Finding::Severity s)
 QStringList actionsForFinding(const Finding& f)
 {
     if (f.title.startsWith(QLatin1StringView("Legacy WDDM")))
-        return { QStringLiteral("Use GPU Fusion's Dashboard and Applications pages to watch this GPU; Task Manager cannot show it.") };
+        return { QStringLiteral("Use GPUFusion's Dashboard and Applications pages to watch this GPU; Task Manager cannot show it.") };
     if (f.title.startsWith(QLatin1StringView("Driver from")))
         return { QStringLiteral("Check the GPU vendor's website for a newer driver. If the GPU is no longer supported, this is the final driver; keep it.") };
     if (f.title.startsWith(QLatin1StringView("No vendor driver")))
@@ -192,7 +192,7 @@ QList<Technique> assessMultiGpu(const hw::DetectionResult& detection, const Open
         vendors.insert(a->dxgi->vendorId);
     out << Technique{ QStringLiteral("Linked-GPU mode (SLI / CrossFire)"), V::NotFeasible,
                       vendors.size() > 1 ? QStringLiteral("Requires matching GPUs from one vendor; these are from different vendors.")
-                                         : QStringLiteral("Requires matching GPUs, a bridge and driver support; not something GPU Fusion can enable, and not a general way to add GPUs together.") };
+                                         : QStringLiteral("Requires matching GPUs, a bridge and driver support; not something GPUFusion can enable, and not a general way to add GPUs together.") };
     return out;
 }
 
@@ -237,7 +237,7 @@ Report buildReport(const ReportInputs& in)
 
     if (!in.detection) {
         issues << Issue{ S::Error, QStringLiteral("Hardware"), QStringLiteral("Hardware detection has not completed"),
-                         QStringLiteral("The report was created before GPU Fusion finished listing the graphics adapters."),
+                         QStringLiteral("The report was created before GPUFusion finished listing the graphics adapters."),
                          { QStringLiteral("Wait a moment and create the report again.") } };
     } else {
         const hw::DetectionResult& d = *in.detection;
@@ -285,7 +285,7 @@ Report buildReport(const ReportInputs& in)
                                  QStringLiteral("No sensor interface is available for this GPU, so these readings are Unsupported. Utilization and memory are still measured."), {} };
             if (!a.utilization.isOk() && a.utilization.state != MetricValue::State::Unknown)
                 issues << Issue{ S::Warning, a.name, QStringLiteral("Utilization could not be read"), a.utilization.note,
-                                 { QStringLiteral("If the GPU was just reset or removed, GPU Fusion re-detects it automatically.") } };
+                                 { QStringLiteral("If the GPU was just reset or removed, GPUFusion re-detects it automatically.") } };
         }
     }
 
@@ -293,13 +293,13 @@ Report buildReport(const ReportInputs& in)
     if (in.processes) {
         if (!in.processes->pdhError.isEmpty())
             issues << Issue{ S::Warning, QStringLiteral("Applications"), QStringLiteral("Windows GPU performance counters could not be read"),
-                             in.processes->pdhError, { QStringLiteral("Restart GPU Fusion; if it persists, the performance-counter service may be disabled.") } };
+                             in.processes->pdhError, { QStringLiteral("Restart GPUFusion; if it persists, the performance-counter service may be disabled.") } };
         if (!in.processes->legacyAdapterNames.isEmpty() && in.processes->legacyNotInspectable > 0)
             issues << Issue{ S::Note, QStringLiteral("Applications"), QStringLiteral("Per-application data is partial for older drivers"),
                              QStringLiteral("For %1, %2 of %3 processes could be inspected without administrator rights. Protected and other accounts' processes are not shown for this GPU.")
                                  .arg(in.processes->legacyAdapterNames.join(QStringLiteral(", ")))
                                  .arg(in.processes->legacyInspectable).arg(in.processes->legacyInspectable + in.processes->legacyNotInspectable),
-                             { QStringLiteral("Run GPU Fusion as administrator only if you need those processes; it never asks for elevation.") } };
+                             { QStringLiteral("Run GPUFusion as administrator only if you need those processes; it never asks for elevation.") } };
     }
 
     // GPU preference
@@ -309,7 +309,7 @@ Report buildReport(const ReportInputs& in)
                          { QStringLiteral("Run the verification on the GPU Preferences page.") } };
     } else if (!in.preferenceVerification->restored) {
         issues << Issue{ S::Warning, QStringLiteral("GPU preference"), QStringLiteral("The probe's preference was not restored"),
-                         in.preferenceVerification->restoreError, { QStringLiteral("Restart GPU Fusion; it retries automatically. Only GPUFusionProbe.exe is affected.") } };
+                         in.preferenceVerification->restoreError, { QStringLiteral("Restart GPUFusion; it retries automatically. Only GPUFusionProbe.exe is affected.") } };
     } else if (in.preferenceVerification->preferenceHasNoEffect()) {
         QString gpu;
         for (const pref::VerificationStep& s : in.preferenceVerification->steps) {
@@ -326,7 +326,7 @@ Report buildReport(const ReportInputs& in)
     // Storage and settings
     if (in.dataFallback)
         issues << Issue{ S::Warning, QStringLiteral("Storage"), QStringLiteral("Data is stored in the fallback folder"), in.dataProblem,
-                         { QStringLiteral("Make the preferred data folder writable, or start GPU Fusion with --data-dir.") } };
+                         { QStringLiteral("Make the preferred data folder writable, or start GPUFusion with --data-dir.") } };
     if (!in.settingsWarnings.isEmpty())
         issues << Issue{ S::Warning, QStringLiteral("Settings"), QStringLiteral("The settings file needed corrections"),
                          in.settingsWarnings.join(QStringLiteral(" ")), { QStringLiteral("Review the Settings page and save.") } };
@@ -470,8 +470,8 @@ QString Report::toMarkdown() const
     const ReportInputs& in = inputs;
     QString md;
     QTextStream s(&md);
-    s << "# GPU Fusion diagnostic report\n\n";
-    s << "Generated " << in.generated.toString(QStringLiteral("yyyy-MM-dd HH:mm")) << " · GPU Fusion " << in.appVersion
+    s << "# GPUFusion diagnostic report\n\n";
+    s << "Generated " << in.generated.toString(QStringLiteral("yyyy-MM-dd HH:mm")) << " · GPUFusion " << in.appVersion
       << " · Qt " << in.qtVersion << " · " << in.osDescription << "\n\n";
     s << "> Privacy: this report contains hardware, driver and configuration details only. It excludes your user name, "
          "computer name, the list of running programs and the paths of applications you configured.\n\n";

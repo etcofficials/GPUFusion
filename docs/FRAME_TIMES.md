@@ -1,11 +1,11 @@
 # Frame-time measurement (1.13)
 
-GPU Fusion measures the frame times of a running program **from outside**, with the graphics events
+GPUFusion measures the frame times of a running program **from outside**, with the graphics events
 Windows itself records (Event Tracing for Windows, ETW). These are the same events Intel's
 open-source PresentMon uses. Nothing is loaded into the program and nothing about it is changed. That
-matters for games with anti-cheat software, and for any program GPU Fusion must not tamper with.
+matters for games with anti-cheat software, and for any program GPUFusion must not tamper with.
 
-This is phase 1 of game support: before GPU Fusion changes anything for a game, it must be able to
+This is phase 1 of game support: before GPUFusion changes anything for a game, it must be able to
 show, with numbers, whether the change made the game smoother.
 
 Every statement below carries a label:
@@ -31,12 +31,12 @@ Every statement below carries a label:
 **Permissions.** Windows lets only administrators, or members of the "Performance Log Users" group,
 start an event trace.
 
-- GPU Fusion therefore starts a small helper, `GPUFusionFrameCapture.exe`, through the **Windows
+- GPUFusion therefore starts a small helper, `GPUFusionFrameCapture.exe`, through the **Windows
   administrator prompt each time** you measure. Approve it and the helper runs for that measurement
   only.
-- Decline it and nothing is measured; GPU Fusion says so.
-- GPU Fusion never adds you to a group and never changes a setting to avoid the prompt.
-- If GPU Fusion itself already runs as administrator, there is no prompt.
+- Decline it and nothing is measured; GPUFusion says so.
+- GPUFusion never adds you to a group and never changes a setting to avoid the prompt.
+- If GPUFusion itself already runs as administrator, there is no prompt.
 
 ## What is measured, estimated, or unavailable
 
@@ -46,14 +46,14 @@ start an event trace.
 | Frames per second, median, 95th and 99th percentile, longest frame, "1 % low", long frames (stutters: > 2 × median and > median + 4 ms) | computed from the frame times | measured |
 | Time spent inside the Present call | DXGI and D3D9 start/stop events | measured (DXGI, D3D9) |
 | Vertical sync (sync interval), presents of a hidden window, calls that presented nothing | from the DXGI event's fields | measured (DXGI) |
-| **GPU use of the program** | **Estimated.** GPU Fusion's usual per-process monitoring, sampled once a second: Windows GPU performance counters (GT 730, WDDM 2.3) or D3DKMT statistics (HD 2000, WDDM 1.2). It reports the busiest engine. | estimated |
+| **GPU use of the program** | **Estimated.** GPUFusion's usual per-process monitoring, sampled once a second: Windows GPU performance counters (GT 730, WDDM 2.3) or D3DKMT statistics (HD 2000, WDDM 1.2). It reports the busiest engine. | estimated |
 | When a frame reached the display, dropped frames, input latency, GPU time per frame, CPU time per frame | would need further events and analysis (PresentMon's display tracking); not implemented | **not available** |
 
 **Before/after comparison.**
 
 - **Samples:** the mean frame time of each whole second. Consecutive frame times are not independent,
   so they are not compared one by one.
-- **Rule:** the same as everywhere in GPU Fusion. "Faster" or "slower" only when the difference is
+- **Rule:** the same as everywhere in GPUFusion. "Faster" or "slower" only when the difference is
   more than twice the combined standard error and at least 1 %.
 
 ## Accuracy: checked against ground truth [Test]
@@ -82,9 +82,9 @@ case is a 6 s capture of a program running for 9 s.
 - The "per s" columns compare a nominal 6 s capture with the program's whole 9 s, so they agree to
   about 1 %.
 - A DXGI or D3D9 program's frames also appear as kernel presents (the driver's side of the same
-  present). GPU Fusion counts them once and says so in the report.
-- **GPU Fusion end to end:** `--measure-frames` on a 60 fps test window, with no administrator prompt
-  (GPU Fusion was already elevated), gave:
+  present). GPUFusion counts them once and says so in the report.
+- **GPUFusion end to end:** `--measure-frames` on a 60 fps test window, with no administrator prompt
+  (GPUFusion was already elevated), gave:
   - 60.0 fps, median 16.67 ms;
   - estimated GPU use 2 % mean / 3 % max on the GT 730's 3D engine;
   - exit code 0, with the session and report saved.
@@ -94,7 +94,7 @@ case is a 6 s capture of a program running for 9 s.
 | | Result |
 |---|---|
 | Capture helper | 0.05–0.1 % of all CPU cores, 3.9–6.1 MB peak memory |
-| GPU Fusion while measuring (GPU estimate, once a second) | 0.15 % of all cores |
+| GPUFusion while measuring (GPU estimate, once a second) | 0.15 % of all cores |
 | Events delivered | 4–6 per frame (Windows filters the rest at the source; event-ID filtering is accepted by all three providers) |
 | Effect on the measured program, worst case | an uncapped Direct3D 11 program at about 5,500 presents per second: 5,510 → 5,276 presents/s while captured (−4.3 %, median of 3 alternating runs) |
 
@@ -114,7 +114,7 @@ own present calls. At normal game frame rates that would be about 0.05 % at 60 f
 | Windows itself | `dwm.exe` (the compositor, DXGI) and `csrss.exe` (kernel presents) were seen when nothing else was drawing [Test] |
 | Programs that draw nothing while measured (minimized, idle, paused) | reported as "presented no frames", never as 0 fps |
 
-**Not tested with real games yet.** No game was started for this phase: GPU Fusion does not launch
+**Not tested with real games yet.** No game was started for this phase: GPUFusion does not launch
 your programs without being asked. The first real-game measurements belong to phase 2.
 
 ## Limits
@@ -122,7 +122,7 @@ your programs without being asked. The first real-game measurements belong to ph
 - Windows' graphics events record when a program **presents** a frame, not when the display **shows**
   it. Display times, dropped frames and latency are not measured.
 - Each measurement needs administrator rights (see Permissions).
-- Only one capture runs at a time (one trace session, named "GPU Fusion Frame Capture"). A session
+- Only one capture runs at a time (one trace session, named "GPUFusion Frame Capture"). A session
   left behind by a crashed capture is stopped by the next one.
 - Event IDs are taken from Windows 10 19041's providers, and PresentMon uses the same IDs. A future
   Windows that changes them would show up as "presented no frames" for programs that do present.
@@ -132,12 +132,12 @@ your programs without being asked. The first real-game measurements belong to ph
 
 Phase 2 is general application discovery and GPU workload management.
 
-- **Before/after is the gate.** Any change GPU Fusion offers is measured with this tool before and
+- **Before/after is the gate.** Any change GPUFusion offers is measured with this tool before and
   after, on the game the user cares about, and reported with the same verdict rule. Examples:
   - moving a program off the GT 730;
   - a different GPU option for an application.
 - **Discovery.** An all-process capture shows which programs are *drawing frames* right now, and
-  through which API (DXGI, D3D9 or kernel). With GPU Fusion's per-process engine monitoring it shows
+  through which API (DXGI, D3D9 or kernel). With GPUFusion's per-process engine monitoring it shows
   which programs keep a GPU busy while the game runs. Those are the candidates for capability C,
   moving other programs' GPU work away from the game's GPU.
 - **Kept separate:** measured frame times (this tool), estimated GPU use (performance counters), and

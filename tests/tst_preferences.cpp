@@ -193,7 +193,7 @@ private Q_SLOTS:
         store.values[m_exe] = QStringLiteral("GpuPreference=1;"); // changed in Windows Settings afterwards
         const ChangeResult refused = manager.rollback(r.record->id);
         QVERIFY(!refused.ok);
-        QVERIFY(refused.error.contains(QStringLiteral("outside GPU Fusion")));
+        QVERIFY(refused.error.contains(QStringLiteral("outside GPUFusion")));
         QCOMPARE(store.values[m_exe], QStringLiteral("GpuPreference=1;"));
         QVERIFY(manager.rollback(r.record->id, /*force*/ true).ok);
         QVERIFY(!store.read(m_exe).has_value());

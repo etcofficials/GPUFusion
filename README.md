@@ -1,16 +1,34 @@
-# GPU Fusion
+<p align="center">
+  <img src="resources/brand/gpufusion.svg" width="96" height="96" alt="GPUFusion logo">
+</p>
+<h1 align="center">GPUFusion</h1>
+<p align="center"><b>by <a href="https://etcofficials.github.io/etc-labs-gen-1/">ETC LAB</a></b> · GPU monitoring, per-program GPU profiles and a measured multi-GPU workload lab for Windows</p>
+<p align="center">
+  <a href="https://github.com/etcofficials/GPUFusion/releases/latest">Download</a> ·
+  <a href="docs/USER_GUIDE.md">User guide</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://etcofficials.github.io/etc-labs-gen-1/products/gpufusion.html">Product page</a>
+</p>
+
+| | |
+|---|---|
+| **Version** | 1.14.1 |
+| **Platform** | Windows 10/11, 64-bit |
+| **Technology** | C++20 · Qt 6 Widgets · Direct3D 11/12 · DXGI · NVML (optional, loaded at run time) |
+| **License** | MIT |
+| **Developer** | [ETC LAB](https://etcofficials.github.io/etc-labs-gen-1/) — independent software development studio |
 
 A native Windows desktop application for seeing and managing the graphics adapters in a PC:
 which GPUs are present and usable, how busy they are and with what, **which GPU each program should
 use** (a GPU profile for any executable, with verification of what it really uses), and —
 measured, never assumed — whether two dissimilar GPUs can usefully share real work.
 
-GPU Fusion reports only what the hardware and drivers actually expose. Metrics that cannot be
+GPUFusion reports only what the hardware and drivers actually expose. Metrics that cannot be
 read are shown as *Unsupported* or *Unavailable*, never as zero, and no performance gain is
 claimed without a benchmark that measured it.
 
-**Version 1.11.1.** Every version's changes are in [CHANGELOG.md](CHANGELOG.md). For step-by-step use,
-see the **[User guide](docs/USER_GUIDE.md)**.
+Every version's changes are in [CHANGELOG.md](CHANGELOG.md). For step-by-step use, see the
+**[User guide](docs/USER_GUIDE.md)**.
 
 ## What it does
 
@@ -30,10 +48,10 @@ see the **[User guide](docs/USER_GUIDE.md)**.
 - Windows' per-app preference cannot move programs to the Intel GPU here (the GT 730 is the boot
   device and drives the only display). A program's own GPU option can: Microsoft Edge, Brave and
   FFmpeg were verified on the Intel GPU through their profiles.
-- Splitting GPU Fusion's own compute workload by measured speed is 1.14–1.19× faster than the GT 730
+- Splitting GPUFusion's own compute workload by measured speed is 1.14–1.19× faster than the GT 730
   alone. Batches of video-decode jobs gain at most about 10–15 % from the second GPU, and the result
   varies between sessions. See [docs/MULTI_GPU_RESEARCH.md](docs/MULTI_GPU_RESEARCH.md).
-- Both GPUs showing activity never means by itself that a program got faster. GPU Fusion does not
+- Both GPUs showing activity never means by itself that a program got faster. GPUFusion does not
   inject code into or patch other programs.
 
 ## Supported systems
@@ -50,10 +68,10 @@ From the [Releases](https://github.com/etcofficials/GPUFusion/releases) page:
 | File | Use |
 |---|---|
 | `GPUFusion-Windows-x64.zip` | **Portable.** Extract anywhere and run `GPUFusion\GPUFusion.exe`. Settings, logs and results are kept in a `data` folder next to it. |
-| `GPUFusion-Setup.exe` | **Installer**, per user, no administrator rights: installs to `%LOCALAPPDATA%\Programs\GPU Fusion`, adds a Start-menu entry (desktop shortcut optional) and an uninstaller. |
+| `GPUFusion-Setup.exe` | **Installer**, per user, no administrator rights: installs to `%LOCALAPPDATA%\Programs\GPUFusion`, adds a Start-menu entry (desktop shortcut optional) and an uninstaller. |
 | `SHA256SUMS.txt` | Checksums: `Get-FileHash -Algorithm SHA256 <file>` must match. |
 
-GPU Fusion installs no services or drivers, needs no internet connection and changes no system
+GPUFusion installs no services or drivers, needs no internet connection and changes no system
 settings by itself. The only setting it can change is a program's Windows GPU preference, and only
 when you apply one on the GPU Manager or GPU Preferences page (confirmed, journalled, undoable).
 
@@ -86,7 +104,7 @@ GitHub Actions workflow in `.github/workflows/build.yml` does).
 
 Release artifacts (portable folder, launcher, ZIP, installer, checksums — each verified by launching
 it) are produced by `scripts\package.ps1`; see [docs/RELEASE.md](docs/RELEASE.md).
-`Launch GPU Fusion.bat` in the repository root starts the packaged build (or the development build).
+`Launch GPUFusion.bat` in the repository root starts the packaged build (or the development build).
 
 ## Running
 
@@ -137,8 +155,8 @@ GPUFusion.exe --dispatch "ffmpeg -y -init_hw_device d3d11va=g:{dxgi_index} -hwac
 
 Inside it: `config\settings.json` (versioned), `config\profiles\<id>.json` (one GPU profile per
 program), `logs\gpufusion.log` (rotated, size-capped),
-`benchmarks\`, `reports\`, and `temp\` (GPU Fusion's own TEMP, so graphics-driver shader caches
-stay off the system drive). Nothing is written to the registry, and GPU Fusion installs no
+`benchmarks\`, `reports\`, and `temp\` (GPUFusion's own TEMP, so graphics-driver shader caches
+stay off the system drive). Nothing is written to the registry, and GPUFusion installs no
 services or startup entries.
 
 ## Tests
@@ -158,28 +176,28 @@ GPUs, drivers and registry (`-L hardware`). See [docs/TESTING.md](docs/TESTING.m
 ## Known limitations (current)
 
 - Per-process usage for GPUs on drivers older than WDDM 2.0 (here: Intel HD 2000) covers only the
-  current user's processes unless GPU Fusion runs as administrator; it never asks for elevation.
+  current user's processes unless GPUFusion runs as administrator; it never asks for elevation.
 - Intel HD Graphics 2000 uses a WDDM 1.2 driver, so Windows performance counters (and Task
-  Manager) cannot show it. GPU Fusion reads its utilization and memory through D3DKMT kernel
+  Manager) cannot show it. GPUFusion reads its utilization and memory through D3DKMT kernel
   statistics (verified against a real load). It exposes no temperature, fan, power or clock sensors.
 - GT 730 (Fermi, driver 391.35): temperature, fan and performance state via NVML; power draw and
   clocks are not supported by the driver and are shown as Unsupported.
 - Monitoring cost on an i5-2400S: about 0.15 % of the CPU at the default 1-second interval.
 - On the reference PC Windows cannot move programs to the Intel GPU: it ranks the GT 730 (boot device,
   drives the only display; the Intel driver is WDDM 1.2) first for every preference. Verified with real
-  rendering — a program set to "Power saving" still renders on the GT 730. GPU Fusion therefore marks
+  rendering — a program set to "Power saving" still renders on the GT 730. GPUFusion therefore marks
   the Intel mode "only with the program's support". Programs with their own GPU option can use it when
   launched from their profile (verified: Edge, Brave, FFmpeg), as can SDK programs and dispatcher jobs.
   A browser that is already running ignores the option.
 - No setting can make an existing program use both GPUs; "Both GPUs (SDK programs)" works only for
-  programs that divide their own work with the SDK (GPU Fusion's `GPUFusionSplitDemo.exe`, not games
+  programs that divide their own work with the SDK (GPUFusion's `GPUFusionSplitDemo.exe`, not games
   such as Roblox or Minecraft). Both GPUs showing activity does not mean the program got faster.
 - The job dispatcher measured at most about 10–15 % gain for decode batches here (not stable between
   sessions); a second, much slower GPU can also make a batch slower. It reports what it measures.
-- The Workload Lab's gains apply to GPU Fusion's own test workloads. GPU Fusion does not (and cannot,
+- The Workload Lab's gains apply to GPUFusion's own test workloads. GPUFusion does not (and cannot,
   without patching other programs) make games or other applications use both GPUs.
 - Benchmark results are for this machine's state at the time (other programs, temperature and
-  driver all matter). GPU Fusion compares a result only with an earlier run of the same benchmark,
+  driver all matter). GPUFusion compares a result only with an earlier run of the same benchmark,
   workload size, GPU model and driver, and calls a change faster/slower only when it exceeds the
   measured run-to-run variation. Measured numbers for the reference PC are in
   [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
@@ -188,6 +206,13 @@ GPUs, drivers and registry (`-L hardware`). See [docs/TESTING.md](docs/TESTING.m
 
 ## License
 
-GPU Fusion is released under the [MIT License](LICENSE). Third-party components keep their own
+GPUFusion is released under the [MIT License](LICENSE). Third-party components keep their own
 licenses: Qt 6 (LGPL v3, used as unmodified shared libraries) and the Microsoft Visual C++ runtime
 (redistributable) — see [third_party/THIRD-PARTY-NOTICES.txt](third_party/THIRD-PARTY-NOTICES.txt).
+
+## About ETC LAB
+
+GPUFusion is developed and maintained by **ETC LAB**, an independent software development studio that
+also makes [DayOS](https://github.com/etcofficials/DayOS), [LumaCapture](https://github.com/etcofficials/LumaCapture),
+[MicFix](https://github.com/etcofficials/MicFix) and [LumaForge](https://github.com/etcofficials/LumaForge).
+Website: **https://etcofficials.github.io/etc-labs-gen-1/**

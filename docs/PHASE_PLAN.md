@@ -34,7 +34,7 @@
 - **Tested:** 21 adapter-model unit tests; 6 live hardware tests (reference-machine expectations
   enabled); device-change debounce verified by posting `DBT_DEVNODES_CHANGED` to the app window.
 - **Storage fix:** creating Direct3D devices made the NVIDIA driver write a ~20 KB shader cache to
-  `%TEMP%` on C:. GPU Fusion now sets its own process TEMP/TMP to `<data>\temp`; verified 0 files
+  `%TEMP%` on C:. GPUFusion now sets its own process TEMP/TMP to `<data>\temp`; verified 0 files
   changed on C: during a launch from a shell whose TEMP is on C:.
 - **Verified on this hardware:** see COMPATIBILITY.md → Application.
 - **Not tested:** behaviour during a real driver reset (TDR) or physical adapter removal — these
@@ -161,8 +161,8 @@
 - **Packaging:** `scripts\package.ps1` builds and verifies the portable folder (windeployqt +
   app-local VC++ runtime + Qt license notices), the `release\GPUFusion.exe` launcher (new
   `GPUFusionLauncher` target: no Qt, static CRT, icon + version info), the ZIP, the NSIS per-user
-  installer (`installer\GPUFusion.nsi`) and SHA-256 checksums. `Launch GPU Fusion.bat`,
-  `scripts\make-shortcut.ps1` (desktop shortcut; a foreign "GPU Fusion.lnk" is never replaced).
+  installer (`installer\GPUFusion.nsi`) and SHA-256 checksums. `Launch GPUFusion.bat`,
+  `scripts\make-shortcut.ps1` (desktop shortcut; a foreign "GPUFusion.lnk" is never replaced).
   Version 1.0.0.
 - **Verification:** extracted ZIP and launcher start the app; portable data stays next to the exe;
   installer test-installs (files only) and its uninstaller removes the program files; no registry
@@ -299,7 +299,7 @@
   backup rotation losing damaged profiles, a verification regression, unreadable processes counted as
   idle, a re-entrancy window in the GPU Manager, needless disk reads, duplicated and double-expanding
   placeholder code. Regression tests were added where deterministic.
-- Storage policy re-verified: no GPU Fusion files on C: apart from the requested desktop shortcut.
+- Storage policy re-verified: no GPUFusion files on C: apart from the requested desktop shortcut.
 
 ## 1.15 — adaptive multi-GPU scheduler, release 1.12.0 (2026-10-28)
 

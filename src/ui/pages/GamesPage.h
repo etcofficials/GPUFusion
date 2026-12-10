@@ -23,7 +23,7 @@ class AppContext;
 
 // Games: watch a running game (any program that renders) and the programs around it; see what
 // competes for its GPU, what could move to the other GPU and how; measure frame times; compare
-// before and after. GPU Fusion starts, closes and restarts nothing here; the only change it can make
+// before and after. GPUFusion starts, closes and restarts nothing here; the only change it can make
 // is a profile *variant* for a competitor (start it on the Intel GPU next time), recorded so it can be
 // undone.
 class GamesPage : public QWidget {

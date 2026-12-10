@@ -5,7 +5,7 @@
 // queue: every GPU's worker takes the next job as soon as it is free, so a faster GPU simply does more
 // jobs. What a job does is an Executor:
 //   - a command template for any program, with placeholders for the GPU and the files (the program
-//     must offer its own way to pick a GPU, e.g. an adapter index option, or integrate the GPU Fusion
+//     must offer its own way to pick a GPU, e.g. an adapter index option, or integrate the GPUFusion
 //     SDK, whose variables are set per job);
 //   - built-in: H.264 decoding with Media Foundation on the job's GPU.
 // compareConfigurations() measures the same batch on each GPU alone and on all of them, checks that

@@ -1,4 +1,4 @@
-# Headless check of GPU Fusion for Godot:
+# Headless check of GPUFusion for Godot:
 #   Godot --headless --path sdk/godot/demo --script res://check.gd -- [image path] [radius] [runs]
 # Blurs a photograph with the extension on the primary GPU alone and on every GPU, checks every result
 # against the CPU reference bit for bit, and prints one JSON line with the times and the division of

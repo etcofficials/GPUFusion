@@ -153,7 +153,7 @@ D3D11Caps probeD3D11(IDXGIAdapter1* adapter)
 D3D12Caps probeD3D12(IDXGIAdapter1* adapter)
 {
     D3D12Caps caps;
-    // Loaded dynamically so a system without the Direct3D 12 runtime still runs GPU Fusion.
+    // Loaded dynamically so a system without the Direct3D 12 runtime still runs GPUFusion.
     static const PFN_D3D12_CREATE_DEVICE create = [] {
         HMODULE module = LoadLibraryExW(L"d3d12.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
         return module ? reinterpret_cast<PFN_D3D12_CREATE_DEVICE>(GetProcAddress(module, "D3D12CreateDevice")) : nullptr;

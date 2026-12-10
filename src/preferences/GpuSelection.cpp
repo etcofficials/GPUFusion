@@ -170,7 +170,7 @@ ChoicePlan planChoice(GpuChoice choice, const QList<SelectableGpu>& gpus, const 
         if (const auto ranked = windowsRanking(*verification, pref); ranked && !sameAdapter(*ranked, target))
             plan.reasons << QStringLiteral("Windows ranks %1 first for %2, so it does not regard %3 as the GPU for that preference.")
                                 .arg(ranked->name, quoted(pref), target.name);
-        plan.reasons << QStringLiteral("GPU Fusion therefore does not store %1 for this choice — it would not do what it says.").arg(quoted(pref));
+        plan.reasons << QStringLiteral("GPUFusion therefore does not store %1 for this choice — it would not do what it says.").arg(quoted(pref));
         return plan;
     }
 

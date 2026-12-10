@@ -1,6 +1,6 @@
 #pragma once
 
-// The diagnostic report: everything GPU Fusion knows about the graphics system, turned into
+// The diagnostic report: everything GPUFusion knows about the graphics system, turned into
 // plain-language issues with suggested actions, plus tables, rendered as Markdown and JSON.
 // Pure: it only consumes data other modules already collected, so it is unit-tested with
 // synthetic inputs and never probes or changes the system itself.
@@ -99,7 +99,7 @@ struct Report {
 
 Report buildReport(const ReportInputs& inputs);
 
-// Recent WARN/ERROR lines from GPU Fusion's log format ("<ISO time> WARN  [subsystem] (t123) message").
+// Recent WARN/ERROR lines from GPUFusion's log format ("<ISO time> WARN  [subsystem] (t123) message").
 QList<LogLine> parseLogProblems(const QString& logText, int maxLines);
 
 // ---- privacy ------------------------------------------------------------------------------------

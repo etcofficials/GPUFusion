@@ -304,7 +304,7 @@ QList<Finding> findingsFor(const Adapter& a, const QDate& today)
             if (parsePciInstanceId(a.pnp->instanceId).vendor == 0x8086)
                 detail += QStringLiteral(" For Intel integrated graphics, look for a firmware option such as \"iGPU\", \"Internal Graphics\", "
                                          "\"IGD Multi-Monitor\" or \"Primary Display\".");
-            detail += QStringLiteral(" GPU Fusion does not change firmware settings.");
+            detail += QStringLiteral(" GPUFusion does not change firmware settings.");
             out << finding(S::Warning, QStringLiteral("Not currently detected"), detail);
         } else if (!a.pnp->hasProblem) {
             out << finding(S::Warning, QStringLiteral("Not available to DirectX"),
@@ -332,7 +332,7 @@ QList<Finding> findingsFor(const Adapter& a, const QDate& today)
         a.pnp->description.contains(QLatin1StringView("Basic Display"), Qt::CaseInsensitive)) {
         out << finding(S::Warning, QStringLiteral("No vendor driver installed"),
                        QStringLiteral("Windows is using its generic Basic Display driver. Hardware acceleration, video decoding and "
-                                      "monitoring are limited until the GPU vendor's driver is installed. GPU Fusion does not install drivers."));
+                                      "monitoring are limited until the GPU vendor's driver is installed. GPUFusion does not install drivers."));
     }
 
     if (d.d3d11.device.state == ApiProbe::State::Failed) {
@@ -351,7 +351,7 @@ QList<Finding> findingsFor(const Adapter& a, const QDate& today)
     if (d.wddmVersion > 0 && d.wddmVersion < 2000) {
         out << finding(S::Warning, QStringLiteral("Legacy WDDM %1 driver").arg(formatWddm(d.wddmVersion)),
                        QStringLiteral("Windows GPU performance counters, and therefore Task Manager's GPU graphs, require WDDM 2.0 or "
-                                      "newer, so they do not show this adapter. GPU Fusion reads its activity through kernel graphics "
+                                      "newer, so they do not show this adapter. GPUFusion reads its activity through kernel graphics "
                                       "statistics (D3DKMT) instead, which do cover WDDM 1.x drivers."));
     }
 
@@ -379,7 +379,7 @@ QList<Finding> findingsFor(const Adapter& a, const QDate& today)
             out << finding(S::Info, QStringLiteral("Not part of a Windows hybrid-GPU pair"),
                            QStringLiteral("Windows classifies this adapter as: %1. Without a hybrid integrated/discrete classification, "
                                           "Windows' per-app \"Power saving\" / \"High performance\" setting may not move programs between "
-                                          "GPUs — GPU Fusion verifies what it actually does on the GPU Preferences page.").arg(flags));
+                                          "GPUs — GPUFusion verifies what it actually does on the GPU Preferences page.").arg(flags));
         }
     }
     return out;
@@ -433,7 +433,7 @@ QString describeProblemCode(quint32 code)
     case 18: return QStringLiteral("The driver must be reinstalled.");
     case 19: return QStringLiteral("The device's configuration in the registry is incomplete or damaged.");
     case 21: return QStringLiteral("Windows is removing this device.");
-    case 22: return QStringLiteral("The device is disabled in Device Manager. You can enable it there; GPU Fusion does not enable devices.");
+    case 22: return QStringLiteral("The device is disabled in Device Manager. You can enable it there; GPUFusion does not enable devices.");
     case 24: return QStringLiteral("The device is not present, not working properly, or has no driver installed.");
     case 28: return QStringLiteral("No driver is installed for this device.");
     case 29: return QStringLiteral("The firmware did not give the device the resources it needs; it may be disabled in the BIOS/UEFI setup.");

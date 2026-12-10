@@ -1,9 +1,9 @@
 #pragma once
 
 // Runs one frame-time measurement of a running program: starts GPUFusionFrameCapture (through the
-// Windows administrator prompt when GPU Fusion itself is not elevated — the user approves or declines
+// Windows administrator prompt when GPUFusion itself is not elevated — the user approves or declines
 // each time; no setting or group membership is changed), and while it runs samples the program's GPU
-// engine use with GPU Fusion's normal monitoring (an estimate, kept apart from the measured frame
+// engine use with GPUFusion's normal monitoring (an estimate, kept apart from the measured frame
 // times). Synchronous: call from a worker thread.
 
 #include "frames/FrameSession.h"
@@ -20,7 +20,7 @@ struct MeasureOptions {
     int seconds = 20;
     QString label;
     QString helperPath;   // GPUFusionFrameCapture.exe
-    QString workDir;      // where the helper writes its result (GPU Fusion's data folder)
+    QString workDir;      // where the helper writes its result (GPUFusion's data folder)
 };
 
 using MeasureProgress = std::function<void(const QString& status, int percent)>;

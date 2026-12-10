@@ -1,6 +1,6 @@
 // The compatibility registry and classifier, from constructed program facts (no files read, nothing
 // started): six capabilities answered separately, registry entries with evidence, the user's entries
-// first, what GPU Fusion verified outranking expectations.
+// first, what GPUFusion verified outranking expectations.
 #include "compat/Compatibility.h"
 
 #include <QJsonArray>
@@ -73,7 +73,7 @@ private Q_SLOTS:
         QCOMPARE(gl.answer(Capability::MoveOffGameGpu).status, Status::Unsupported);
         QVERIFY(gl.answer(Capability::MoveOffGameGpu).reasons.join(u' ').contains(QStringLiteral("OpenGL")));
 
-        // Splitting frames: never "supported" by GPU Fusion; on a PC with D3D12 on both GPUs it depends on the program.
+        // Splitting frames: never "supported" by GPUFusion; on a PC with D3D12 on both GPUs it depends on the program.
         SystemFacts both = pc;
         both.d3d12Gpus = both.gpus;
         QCOMPARE(assess(factsFrom(QStringLiteral("C:/g/new.exe"), QStringList{ QStringLiteral("d3d12.dll") }, {}), both, {}).answer(Capability::SplitFrames).status,
@@ -146,7 +146,7 @@ private Q_SLOTS:
     {
         ProgramEvidence ev;
         ev.ranOnIntegrated = true;
-        ev.note = QStringLiteral("GPU Fusion's verification of profile “tool” (2026-10-28): Confirmed.");
+        ev.note = QStringLiteral("GPUFusion's verification of profile “tool” (2026-10-28): Confirmed.");
         const Assessment a = assess(factsFrom(QStringLiteral("C:/x/tool.exe"), QStringList{ QStringLiteral("d3d11.dll") }, {}), referencePc(), builtInEntries(), ev);
         QCOMPARE(a.answer(Capability::SelectGpu).status, Status::Supported);
         QCOMPARE(a.answer(Capability::MoveOffGameGpu).source, QStringLiteral("verified on this PC"));

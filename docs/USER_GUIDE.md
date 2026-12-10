@@ -1,4 +1,4 @@
-# GPU Fusion — user guide
+# GPUFusion — user guide
 
 How to do the common things, step by step. Background and measurements are in
 [GPU_SELECTION.md](GPU_SELECTION.md) and [MULTI_GPU_RESEARCH.md](MULTI_GPU_RESEARCH.md); problems are in
@@ -12,7 +12,7 @@ How to do the common things, step by step. Background and measurements are in
 5. [One program on two GPUs: variants](#5-one-program-on-two-gpus-variants)
 6. [Back up or move your profiles](#6-back-up-or-move-your-profiles)
 7. [Run a batch of jobs on both GPUs](#7-run-a-batch-of-jobs-on-both-gpus)
-8. [What GPU Fusion never does](#8-what-gpu-fusion-never-does)
+8. [What GPUFusion never does](#8-what-gpu-fusion-never-does)
 
 ---
 
@@ -30,7 +30,7 @@ How to do the common things, step by step. Background and measurements are in
    | Only with the program's support | Windows cannot do it here; the program has to choose the GPU itself (see section 2) |
    | Not possible on this PC | e.g. only one GPU, or no Direct3D 12 for splitting one rendering workload |
 
-3. Press **Save and apply**. If a Windows setting will change, GPU Fusion shows exactly which value,
+3. Press **Save and apply**. If a Windows setting will change, GPUFusion shows exactly which value,
    from what to what, and asks first. Every change is journalled and can be undone on the **GPU
    Preferences** page.
 
@@ -40,11 +40,11 @@ running keeps its GPU.
 ## 2. Run a program on a GPU Windows will not give it
 
 On some PCs (including the reference PC) Windows gives every program the same GPU, whatever the
-preference says. Many programs have their **own** option for choosing a GPU. GPU Fusion can pass it:
+preference says. Many programs have their **own** option for choosing a GPU. GPUFusion can pass it:
 
-1. Select the program in the GPU Manager. If GPU Fusion knows its option, it shows **Known GPU
+1. Select the program in the GPU Manager. If GPUFusion knows its option, it shows **Known GPU
    option…** with the evidence behind it. Press **Use this option**.
-2. Otherwise, type the program's option into **Launch arguments** with a placeholder. GPU Fusion fills
+2. Otherwise, type the program's option into **Launch arguments** with a placeholder. GPUFusion fills
    the placeholder in for the GPU of the chosen mode every time it starts the program:
 
    | Placeholder | Example |
@@ -55,19 +55,19 @@ preference says. Many programs have their **own** option for choosing a GPU. GPU
 
 3. **Save and apply**, then **Verify on this PC**.
 
-This works only when the program is started **through GPU Fusion**: *Launch*, *Verify*, a GPU Fusion
+This works only when the program is started **through GPUFusion**: *Launch*, *Verify*, a GPUFusion
 shortcut (section 3) or `--launch-profile`. Browsers ignore the option if they are already running,
-because the new window joins the running browser. GPU Fusion offers to close the running instance
+because the new window joins the running browser. GPUFusion offers to close the running instance
 first.
 
 Programs without such an option, and without the [SDK](SDK.md), cannot be moved to a GPU that Windows
-will not give them. GPU Fusion says so instead of pretending.
+will not give them. GPUFusion says so instead of pretending.
 
 ## 3. Start it that way every day: shortcuts
 
 **Create shortcut…** makes a shortcut such as `msedge (Integrated GPU).lnk`, with the program's own
 icon. You choose where it goes; the Desktop is the default. Opening it starts the program through its
-profile **without opening GPU Fusion's window**. If the program is already running, a small dialog
+profile **without opening GPUFusion's window**. If the program is already running, a small dialog
 asks: *Close it and start*, *Start anyway* or *Cancel*. Later changes to the profile apply to the
 shortcut automatically.
 
@@ -76,24 +76,24 @@ shortcut automatically.
 - **Verify on this PC** (GPU Manager) starts the program and watches its processes for a while. Use
   the program normally meanwhile, and keep a browser window visible, because browsers pause drawing
   when covered. The result says which GPU(s) it actually used, in four stages. For the Intel HD 2000
-  the result says "work of unknown type", because its driver does not name its engines: GPU Fusion
+  the result says "work of unknown type", because its driver does not name its engines: GPUFusion
   can say *where* the work ran, not that it was 3D.
 - **Applications** page, **GPU profile** column: for programs that are running anyway, it shows live
   whether each one is on the GPU its profile asks for. ✓ means yes. ✗ means it is on another GPU; the
-  tooltip says which and why, usually because it was not started through GPU Fusion. *idle* means
+  tooltip says which and why, usually because it was not started through GPUFusion. *idle* means
   there is nothing to compare right now. Nothing is launched for this.
 
 ### Measure a program's frame times
 
 On the **Applications** page, select a running program and click **Measure frame times…**.
 
-- **What happens:** GPU Fusion records when the program presents each frame, from Windows' own
+- **What happens:** GPUFusion records when the program presents each frame, from Windows' own
   graphics events. Nothing is loaded into the program, so this is safe with games that use
   anti-cheat software.
 - **Permission:** Windows asks for administrator rights for each measurement. Approve it to measure;
   decline it and nothing is measured. No setting is changed either way.
 - **The result:** frames per second, median and 99th-percentile frame time, "1 % low" and stutters
-  (measured), plus the program's GPU use (estimated, from GPU Fusion's monitoring).
+  (measured), plus the program's GPU use (estimated, from GPUFusion's monitoring).
 - **Before and after:** give a measurement a label such as "before", change something, measure again
   as "after", and choose the first one under *Compare with*. The verdict says "faster" or "slower"
   only when the difference is real.
@@ -106,7 +106,7 @@ Details, accuracy and limits: [FRAME_TIMES.md](FRAME_TIMES.md).
 On the **Games** page:
 
 1. Start your game, click **Refresh list**, pick the game and click **Check**.
-2. GPU Fusion watches for the chosen time, then lists:
+2. GPUFusion watches for the chosen time, then lists:
    - every other program using the game's GPU, and whether it could move to the Intel GPU (and how);
    - what the CPU and GPU loads indicate.
 
@@ -116,7 +116,7 @@ On the **Games** page:
    variant**. Start that variant from the GPU Manager when it suits you, then check the game again,
    with the first check chosen under *Compare with*.
 
-GPU Fusion does not close or restart anything for this. **Undo variants created here** removes those
+GPUFusion does not close or restart anything for this. **Undo variants created here** removes those
 variants. Measured example and limits: [GAMES.md](GAMES.md).
 
 ## 5. One program on two GPUs: variants
@@ -135,7 +135,7 @@ apply a profile to put it into effect. Verification results are not imported, be
 the PC they were made on.
 
 For automatic backups, set a folder in **Settings → GPU profiles**, preferably on another drive.
-GPU Fusion then saves the profiles there after every change and keeps the newest copies. To restore,
+GPUFusion then saves the profiles there after every change and keeps the newest copies. To restore,
 use **Import…** with the newest `gpufusion-profiles-….json` file.
 
 ## 7. Run a batch of jobs on both GPUs
@@ -149,7 +149,7 @@ on the page) or the built-in H.264 decoder.
   the difference is significant. On the reference PC the second GPU added at most about 10–15 %, and
   sometimes made a batch slower; the page reports whichever it measures.
 
-## 8. What GPU Fusion never does
+## 8. What GPUFusion never does
 
 - Inject code into, patch or modify other programs.
 - Change drivers, firmware/BIOS or system-wide graphics settings. The only setting it writes is a
@@ -169,7 +169,7 @@ included, runs on one GPU as in Automatic. The Applications page then shows **On
 not a check mark.
 
 To see what dividing one workload between these GPUs actually gives, use **Workload Lab → Adaptive
-multi-GPU scheduler**. Choose a size and a policy, then click *Run experiment*. GPU Fusion:
+multi-GPU scheduler**. Choose a size and a policy, then click *Run experiment*. GPUFusion:
 
 1. measures each GPU alone;
 2. lets the faster GPU (the GT 730) do most of the image while the Intel GPU helps with small batches,

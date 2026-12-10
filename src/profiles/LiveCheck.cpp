@@ -76,11 +76,11 @@ LiveCheck liveCheck(const QList<AppProfile>& profiles, const QList<mon::ProcessA
         c.state = LiveCheck::State::OneOfBoth;
         c.text = QStringLiteral("One GPU only (%1) · %2").arg(where, modeSummary);
         c.detail = QStringLiteral("Its profile %1 offers both GPUs, but at the moment the program works only on %2. Both GPUs are passed "
-                                  "to programs that integrate the GPU Fusion SDK; other programs ignore them and run on one GPU, as in "
-                                  "Automatic. GPU Fusion does not split another program's work.").arg(bothProfiles.join(QStringLiteral(", ")), where);
+                                  "to programs that integrate the GPUFusion SDK; other programs ignore them and run on one GPU, as in "
+                                  "Automatic. GPUFusion does not split another program's work.").arg(bothProfiles.join(QStringLiteral(", ")), where);
         return c;
     }
-    // A profile in Automatic mode accepts any GPU. GPU Fusion cannot tell which of the program's profiles
+    // A profile in Automatic mode accepts any GPU. GPUFusion cannot tell which of the program's profiles
     // started it, so working elsewhere is consistent with that profile, not a proven mismatch.
     QStringList automaticProfiles;
     for (const AppProfile& p : profiles)
@@ -97,7 +97,7 @@ LiveCheck liveCheck(const QList<AppProfile>& profiles, const QList<mon::ProcessA
     c.state = LiveCheck::State::Elsewhere;
     c.text = QStringLiteral("✗ %1").arg(modeSummary); // where it runs instead: the GPU column, tooltip and details
     c.detail = QStringLiteral("Working on %1, although its GPU profile asks for %2. A profile's GPU option and arguments apply only when "
-                              "the program is started through GPU Fusion (Launch, a GPU Fusion shortcut, --launch-profile); a Windows "
+                              "the program is started through GPUFusion (Launch, a GPUFusion shortcut, --launch-profile); a Windows "
                               "preference only when the program starts after it was applied. Close the program and start it through "
                               "its profile.").arg(activeNames.join(QStringLiteral(", ")), modeSummary);
     return c;

@@ -171,7 +171,7 @@ private Q_SLOTS:
         QVERIFY(ensureDataLayout(data).isEmpty());
         QFile options(QDir(data.configDir()).filePath(QStringLiteral("gpu-options.json")));
         QVERIFY(options.open(QIODevice::WriteOnly));
-        options.write(R"([{"executables":["GPUFusionProbe.exe"],"arguments":"--adapter {luid}","program":"GPU Fusion probe","note":"test entry"}])");
+        options.write(R"([{"executables":["GPUFusionProbe.exe"],"arguments":"--adapter {luid}","program":"GPUFusion probe","note":"test entry"}])");
         options.close();
 
         hw::HardwareService hardware;

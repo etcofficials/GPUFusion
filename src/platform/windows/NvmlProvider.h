@@ -9,7 +9,7 @@ namespace gf::mon::win {
 
 // NVIDIA sensors through NVML (nvml.dll, shipped with the NVIDIA driver). Loaded at run time:
 // if the DLL or a function is missing, or initialisation fails, the provider stays inactive and
-// GPU Fusion runs without it. Metrics NVML reports as NOT_SUPPORTED are marked Unsupported once
+// GPUFusion runs without it. Metrics NVML reports as NOT_SUPPORTED are marked Unsupported once
 // and never queried again.
 class NvmlProvider {
 public:

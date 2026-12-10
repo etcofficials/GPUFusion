@@ -1,13 +1,13 @@
 <#
 .SYNOPSIS
-  Builds GPU Fusion for Godot (sdk/godot: a GDExtension over the GPU Fusion SDK) and runs its headless
+  Builds GPUFusion for Godot (sdk/godot: a GDExtension over the GPUFusion SDK) and runs its headless
   check with Godot.
 
       .\scripts\build-godot.ps1 [-GodotCpp G:\DevTools\godot\godot-cpp] [-Godot G:\DevTools\godot\Godot_v4.7.2-stable_win64_console.exe]
                                 [-SkipCheck]
 
   Needs: a godot-cpp checkout (branch 4.5; extensions built for 4.5 load in later 4.x), a Godot 4.5+
-  executable for the check, and GPU Fusion's release build (for the compiled SDK shaders). Everything
+  executable for the check, and GPUFusion's release build (for the compiled SDK shaders). Everything
   stays on G:; nothing is installed.
 #>
 [CmdletBinding()]

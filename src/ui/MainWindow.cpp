@@ -15,12 +15,16 @@
 #include "ui/pages/PreferencesPage.h"
 #include "ui/pages/SettingsPage.h"
 #include "ui/pages/WorkloadLabPage.h"
+#include "ui/Theme.h"
+#include "ui/widgets/AboutDialog.h"
 
 #include <QCloseEvent>
 #include <QDir>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QListWidget>
+#include <QPixmap>
+#include <QPushButton>
 #include <QStackedWidget>
 #include <QStatusBar>
 #include <QVBoxLayout>
@@ -32,7 +36,7 @@ namespace gf::ui {
 
 MainWindow::MainWindow(AppContext& context, QWidget* parent) : QMainWindow(parent), m_context(context)
 {
-    setWindowTitle(QStringLiteral("GPU Fusion"));
+    setWindowTitle(QString::fromUtf8(version::kName));
     setMinimumSize(900, 600);
 
     auto* central = new QWidget;
@@ -46,17 +50,44 @@ MainWindow::MainWindow(AppContext& context, QWidget* parent) : QMainWindow(paren
     auto* sideLayout = new QVBoxLayout(sidebar);
     sideLayout->setContentsMargins(0, 0, 0, 0);
     sideLayout->setSpacing(0);
-    auto* appTitle = new QLabel(QStringLiteral("GPU Fusion"));
+    // Brand header: product icon, name, "by ETC LAB" (BRAND_GUIDELINES §7).
+    auto* brand = new QWidget;
+    auto* brandLayout = new QHBoxLayout(brand);
+    brandLayout->setContentsMargins(16, 16, 12, 2);
+    brandLayout->setSpacing(10);
+    auto* appIcon = new QLabel;
+    QPixmap iconPixmap(QStringLiteral(":/brand/product-256.png"));
+    iconPixmap.setDevicePixelRatio(iconPixmap.width() / 34.0);
+    appIcon->setPixmap(iconPixmap);
+    appIcon->setFixedSize(34, 34);
+    auto* appTitle = new QLabel(QString::fromUtf8(version::kName));
     appTitle->setObjectName(QStringLiteral("appTitle"));
+    auto* appBy = new QLabel;
+    QPixmap byPixmap(colors().window.lightness() < 128 ? QStringLiteral(":/brand/by-etc-lab-on-dark.png")
+                                                       : QStringLiteral(":/brand/by-etc-lab-on-light.png"));
+    byPixmap.setDevicePixelRatio(byPixmap.height() / 13.0);
+    appBy->setPixmap(byPixmap);
+    auto* brandText = new QVBoxLayout;
+    brandText->setSpacing(2);
+    brandText->addWidget(appTitle);
+    brandText->addWidget(appBy);
+    brandLayout->addWidget(appIcon, 0, Qt::AlignVCenter);
+    brandLayout->addLayout(brandText, 1);
     auto* appVersion = new QLabel(tr("Version %1").arg(QString::fromLatin1(version::kString)));
     appVersion->setObjectName(QStringLiteral("appVersion"));
+    auto* aboutButton = new QPushButton(tr("About %1").arg(QString::fromUtf8(version::kName)));
+    aboutButton->setObjectName(QStringLiteral("aboutButton"));
+    aboutButton->setFlat(true);
+    aboutButton->setCursor(Qt::PointingHandCursor);
+    connect(aboutButton, &QPushButton::clicked, this, [this] { AboutDialog(this).exec(); });
     m_nav = new QListWidget;
     m_nav->setObjectName(QStringLiteral("navigation"));
     m_nav->setFrameShape(QFrame::NoFrame);
     m_nav->setAccessibleName(tr("Sections"));
-    sideLayout->addWidget(appTitle);
+    sideLayout->addWidget(brand);
     sideLayout->addWidget(appVersion);
     sideLayout->addWidget(m_nav, 1);
+    sideLayout->addWidget(aboutButton);
     root->addWidget(sidebar);
 
     // Content: header + pages

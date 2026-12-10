@@ -1,6 +1,6 @@
 #pragma once
 
-// Compatibility registry: for any program, what GPU Fusion can do with it on this PC, answered
+// Compatibility registry: for any program, what GPUFusion can do with it on this PC, answered
 // separately for six capabilities that must never be confused:
 //   SplitFrames      rendering one program's frames across several GPUs
 //   SplitWorkloads   one program running independent workloads on different GPUs
@@ -14,9 +14,9 @@
 //
 // The answers come from (1) what the program is, read from its files without starting it: imported
 // graphics APIs, engine and runtime (Chromium/Electron, Java, Unity, Unreal, Godot, ...), packaging,
-// GPU Fusion SDK use; (2) facts about this PC (which GPUs have Direct3D 12, Vulkan, whether Windows'
+// GPUFusion SDK use; (2) facts about this PC (which GPUs have Direct3D 12, Vulkan, whether Windows'
 // preference can place programs on each GPU); (3) registry entries with evidence: built in, and the
-// user's own in <data>\config\compatibility.json; (4) what GPU Fusion verified for this program. New
+// user's own in <data>\config\compatibility.json; (4) what GPUFusion verified for this program. New
 // programs, engines and mechanisms are added as entries or detectors, not by changing the classifier.
 // Pure except where noted (file reads).
 
@@ -49,7 +49,7 @@ struct ProgramFacts {
     QString importError;
     QStringList imports;                 // lower-case DLL names
     bool d3d9 = false, d3d11 = false, d3d12 = false, dxgi = false, opengl = false, vulkan = false, cuda = false, opencl = false;
-    QStringList runtimes;                // "Chromium", "Electron", "Java", "Unity", "Unreal Engine", "Godot", "SDL", ".NET", "GPU Fusion SDK"
+    QStringList runtimes;                // "Chromium", "Electron", "Java", "Unity", "Unreal Engine", "Godot", "SDL", ".NET", "GPUFusion SDK"
     bool storePackage = false;           // Microsoft Store / Xbox package
     bool usesGpuFusionSdk = false;
     QStringList apis() const;            // "Direct3D 11", ...
@@ -69,7 +69,7 @@ struct SystemFacts {
     bool integratedHasD3D11Fl11 = false; // compute shaders / feature level 11_0 on the integrated GPU
     std::optional<bool> preferenceReachesIntegrated; // verified: Windows' preference can put programs on the integrated GPU
 };
-// From GPU Fusion's adapter detection. `preferenceReachesIntegrated`: from the preference verification
+// From GPUFusion's adapter detection. `preferenceReachesIntegrated`: from the preference verification
 // (nullopt when it was not run). Vulkan: only when Windows' Vulkan loader exists, and then per GPU
 // only as "not established" (no Vulkan device is created here).
 SystemFacts systemFacts(const hw::DetectionResult& detection, std::optional<bool> preferenceReachesIntegrated);
@@ -81,7 +81,7 @@ struct Entry {
     QStringList runtimes;                // any of these runtimes (e.g. "Electron")
     QHash<Capability, Status> status;
     QHash<Capability, QString> reason;
-    QString mechanism;                   // how GPU Fusion does SelectGpu / MoveOffGameGpu, if it can
+    QString mechanism;                   // how GPUFusion does SelectGpu / MoveOffGameGpu, if it can
     QString evidence;                    // what the entry rests on
     bool userDefined = false;
 };
@@ -106,7 +106,7 @@ struct Assessment {
     const Answer& answer(Capability c) const;
 };
 
-// What GPU Fusion itself verified for this program (e.g. from a profile's verification).
+// What GPUFusion itself verified for this program (e.g. from a profile's verification).
 struct ProgramEvidence {
     std::optional<bool> ranOnIntegrated; // verified to render on the integrated GPU (true) or not (false)
     std::optional<bool> ranOnDiscrete;

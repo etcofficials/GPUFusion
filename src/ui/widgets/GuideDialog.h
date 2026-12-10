@@ -6,7 +6,7 @@ class QTextBrowser;
 
 namespace gf::ui {
 
-// Shows GPU Fusion's documentation (Markdown) inside the app: no Markdown viewer needs to be
+// Shows GPUFusion's documentation (Markdown) inside the app: no Markdown viewer needs to be
 // installed, links between the documents work, and web links open in the browser.
 class GuideDialog : public QDialog {
     Q_OBJECT

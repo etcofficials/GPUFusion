@@ -119,9 +119,9 @@ GamesPage::GamesPage(AppContext& context, QWidget* parent)
     layout->addWidget(results);
 
     auto* actions = new Card(tr("Move a competing program to the other GPU"));
-    actions->body()->addWidget(muted(tr("For a program that competes for the game's GPU and has a known way to run on the Intel GPU, GPU Fusion can "
+    actions->body()->addWidget(muted(tr("For a program that competes for the game's GPU and has a known way to run on the Intel GPU, GPUFusion can "
                                         "create a profile variant that starts it there. It takes effect when you next start the program from GPU "
-                                        "Fusion (GPU Manager → Launch). GPU Fusion does not close or restart the program, and does not change "
+                                        "Fusion (GPU Manager → Launch). GPUFusion does not close or restart the program, and does not change "
                                         "Windows settings or your own profiles. Undo removes the variants created here.")));
     auto* actionRow = new QHBoxLayout;
     m_competitor = new QComboBox;
@@ -368,7 +368,7 @@ void GamesPage::undoProfiles()
     for (const QJsonValue& v : journal) {
         const QString id = v.toObject().value(QLatin1StringView("profileId")).toString();
         QString error;
-        // Only variants GPU Fusion created here (their variant name says so).
+        // Only variants GPUFusion created here (their variant name says so).
         bool ours = false;
         for (const profiles::AppProfile& p : store->list())
             ours = ours || (p.id == id && p.variant == kVariant);

@@ -262,7 +262,7 @@ UsageVerdict evaluateUsage(const UsageEvidence& e)
             confirmed.state = StageState::Inconclusive;
             confirmed.detail = QStringLiteral("No rendering was observed, so the GPU it would use could not be determined.");
             v.headline = QStringLiteral("Not verified: the program did no measurable GPU work while observed (it may need to be "
-                                        "used, or its window shown, while GPU Fusion watches).");
+                                        "used, or its window shown, while GPUFusion watches).");
         }
     }
     v.stages << confirmed;
@@ -288,7 +288,7 @@ UsageVerdict evaluateUsage(const UsageEvidence& e)
             skipped << exeName(x);
         skipped.removeDuplicates();
         v.details << QStringLiteral("GPU use on %1 could not be read for %2 process(es) of the program (%3): Windows did not allow "
-                                    "GPU Fusion to inspect them, so work there may be missing from this result. Running GPU Fusion as "
+                                    "GPUFusion to inspect them, so work there may be missing from this result. Running GPUFusion as "
                                     "administrator can read them.")
                          .arg(e.legacyAdapters.join(QStringLiteral(", "))).arg(e.uninspected.size()).arg(skipped.join(QStringLiteral(", ")));
         if (v.outcome == UsageOutcome::NoActivity)

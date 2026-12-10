@@ -1,4 +1,4 @@
-/* GPU Fusion SDK — C interface (GPUFusionSDK.dll). MIT License.
+/* GPUFusion SDK — C interface (GPUFusionSDK.dll). MIT License.
  *
  * The same engine as the C++ headers (adapters, row kernels, the adaptive scheduler), behind a plain C
  * ABI, so that programs in other languages can use it: Unity and other engines' native plugins, C#
@@ -39,7 +39,7 @@ extern "C" {
 #define GF_ABI_VERSION 1          /* this header; gf_abi_version() must match */
 #define GF_MAX_DEVICES 8
 
-enum { GF_ADAPTERS_OFFERED = 0,   /* the GPUs GPU Fusion offered (GPUFUSION_ADAPTERS), else the default one */
+enum { GF_ADAPTERS_OFFERED = 0,   /* the GPUs GPUFusion offered (GPUFUSION_ADAPTERS), else the default one */
        GF_ADAPTERS_ALL = 1 };     /* every hardware GPU, the one with the most dedicated memory first */
 enum { GF_POLICY_CONSERVATIVE = 0, GF_POLICY_BALANCED = 1, GF_POLICY_PERFORMANCE = 2 };
 

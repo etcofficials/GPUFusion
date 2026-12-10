@@ -1,0 +1,9 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+  <qresource prefix="/brand">
+    <file alias="product-256.png">gpufusion-256.png</file>
+    <file alias="product-512.png">gpufusion-512.png</file>
+    <file alias="by-etc-lab-on-light.png">by-etc-lab-dark.png</file>
+    <file alias="by-etc-lab-on-dark.png">by-etc-lab-light.png</file>
+  </qresource>
+</RCC>

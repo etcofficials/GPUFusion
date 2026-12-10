@@ -30,7 +30,7 @@ work at the same time, and does that make any task faster than the GT 730 alone?
 
 ## Generic job dispatcher: batches of independent jobs (1.2, 2026-10-25)
 
-The Workload Lab results above are for GPU Fusion's own workloads. Version 1.2 adds a **generic**
+The Workload Lab results above are for GPUFusion's own workloads. Version 1.2 adds a **generic**
 dispatcher (capability class C, `src/dispatch/`): a batch of independent jobs, one per input file, run
 on the chosen GPUs through a shared queue. A job is any command whose program accepts a GPU on its
 command line (template placeholders `{dxgi_index}` `{luid}` `{vendor_id}` `{vendor_hex}` `{gpu_name}`

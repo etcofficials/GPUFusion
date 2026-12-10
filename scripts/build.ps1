@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Configure, build and test GPU Fusion in one step.
+  Configure, build and test GPUFusion in one step.
 
       G:\GPUFusion\scripts\build.ps1                 # release build + tests
       G:\GPUFusion\scripts\build.ps1 -Preset debug

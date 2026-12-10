@@ -92,7 +92,7 @@ WorkloadLabPage::WorkloadLabPage(AppContext& context, QWidget* parent) : QWidget
     outer->addWidget(scroll);
 
     auto* intro = new QHBoxLayout;
-    intro->addWidget(muted(tr("Experiments with both GPUs working at the same time on GPU Fusion's own test workloads. Nothing here changes "
+    intro->addWidget(muted(tr("Experiments with both GPUs working at the same time on GPUFusion's own test workloads. Nothing here changes "
                               "Windows settings or how other programs use the GPUs. Every mode is measured like a benchmark (warm-up of at least "
                               "one second, then repeated runs), its output is checked, and it is compared with the best single device using the "
                               "same significance rule as the Benchmarks page.")), 1);
@@ -126,7 +126,7 @@ WorkloadLabPage::WorkloadLabPage(AppContext& context, QWidget* parent) : QWidget
            "the CPU reference bit for bit. Modes: each worker alone, an even split, a split in proportion to each GPU's measured speed, "
            "and a shared queue of 32-row items."), { { tr("Workload size"), m_size } }));
     layout->addWidget(buildPanel(m_adaptive, tr("Adaptive multi-GPU scheduler"),
-        tr("The same hash image, divided by GPU Fusion's adaptive scheduler (the one in the SDK, for programs that integrate it). The "
+        tr("The same hash image, divided by GPUFusion's adaptive scheduler (the one in the SDK, for programs that integrate it). The "
            "fastest GPU is the primary and takes rows from the top; the other GPU helps with small batches from the bottom — only as many "
            "as the policy and its measured speed allow, and never one it would finish after the primary. The scheduler first measures the "
            "primary alone, then compares every split with it, and lowers the helper's share or switches it off when splitting is not "

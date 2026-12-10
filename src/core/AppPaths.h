@@ -4,7 +4,7 @@
 
 namespace gf {
 
-// Where GPU Fusion keeps its writable data (settings, logs, benchmarks, reports).
+// Where GPUFusion keeps its writable data (settings, logs, benchmarks, reports).
 //
 // Resolution order (first match wins):
 //   1. --data-dir=<path> on the command line

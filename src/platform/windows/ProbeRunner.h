@@ -9,7 +9,7 @@
 
 namespace gf::pref::win {
 
-// Runs GPUFusionProbe.exe without a console window (inheriting GPU Fusion's environment, so its
+// Runs GPUFusionProbe.exe without a console window (inheriting GPUFusion's environment, so its
 // driver shader cache stays in the data folder) and returns its stdout. Times out after `timeoutMs`.
 std::optional<QByteArray> runProbe(const QString& probePath, QString* error, int timeoutMs = 15000);
 

@@ -1,6 +1,6 @@
 // Live checks of running-instance handling with GPUFusionProbe as the program (never another
 // program): instances are found by path; a close request closes a program with a window; a program
-// that refuses, or has no window, is reported as still running and is not ended by GPU Fusion.
+// that refuses, or has no window, is reported as still running and is not ended by GPUFusion.
 #include "hardware/AdapterDetector.h"
 #include "profiles/RunningInstances.h"
 
@@ -87,10 +87,10 @@ private Q_SLOTS:
         QVERIFY(!r.ok());
         QCOMPARE(r.remaining.size(), 1);
         QVERIFY(r.message.contains(QStringLiteral("does not end programs by force")));
-        QCOMPARE(m_probe.state(), QProcess::Running); // still running: GPU Fusion did not end it
+        QCOMPARE(m_probe.state(), QProcess::Running); // still running: GPUFusion did not end it
     }
 
-    // A GPU Fusion shortcut, opened like a double-click, starts the program through its profile: the
+    // A GPUFusion shortcut, opened like a double-click, starts the program through its profile: the
     // GPU placeholder in the profile's arguments arrives filled in for the integrated GPU.
     void shortcutStartsTheProgramThroughItsProfile()
     {

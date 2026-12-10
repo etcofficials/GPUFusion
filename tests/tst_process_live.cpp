@@ -1,5 +1,5 @@
 // Hardware-dependent per-process tests. This test process loads a GPU itself, so the right answer
-// is known: the process must appear on that adapter as active, through the source GPU Fusion uses
+// is known: the process must appear on that adapter as active, through the source GPUFusion uses
 // for that adapter (PDH for WDDM 2.0+, D3DKMT for WDDM 1.x) — and the two sources must agree where
 // both can measure the same process.
 #include "hardware/AdapterDetector.h"
@@ -116,7 +116,7 @@ private Q_SLOTS:
         QVERIFY(a > 0);
     }
 
-    // The source GPU Fusion uses for each adapter sees this process when it loads that adapter.
+    // The source GPUFusion uses for each adapter sees this process when it loads that adapter.
     void eachGpuSeesThisProcessThroughItsSource()
     {
         for (const MonitorTarget& t : m_gpus) {

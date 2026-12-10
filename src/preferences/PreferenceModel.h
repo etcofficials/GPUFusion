@@ -27,7 +27,7 @@ int gpuPreferenceCode(GpuPreference p); // 0/1/2, or -1 for NotSet/Unrecognised
 // SwapEffectUpgradeEnable=1, are preserved in their original order. Empty result = nothing left.
 QString withGpuPreference(const QString& existing, GpuPreference p);
 
-// An executable GPU Fusion may configure: absolute, local path ending in .exe.
+// An executable GPUFusion may configure: absolute, local path ending in .exe.
 bool isConfigurableExecutable(const QString& path, QString* why);
 
 // ---- registry abstraction -------------------------------------------------------------------
@@ -66,7 +66,7 @@ struct PendingVerification {
     std::optional<QString> original;
 };
 
-// JSON file holding every change GPU Fusion made (bounded) and any pending verification.
+// JSON file holding every change GPUFusion made (bounded) and any pending verification.
 class ChangeJournal {
 public:
     explicit ChangeJournal(QString filePath, int maxRecords = 500);
@@ -154,7 +154,7 @@ using ProbeRunner = std::function<std::optional<QByteArray>(const QString& probe
 
 // Sets each preference for the probe executable only, runs it, records what it got, and restores
 // the original value. A pending marker is journalled first so recoverPending() can restore the
-// value if GPU Fusion stops in the middle.
+// value if GPUFusion stops in the middle.
 VerificationResult verifyPreferences(IPreferenceStore& store, ChangeJournal& journal, const QString& probePath,
                                      const ProbeRunner& run);
 // Restores a probe value left behind by an interrupted verification. Returns true if anything was restored.

@@ -1,6 +1,6 @@
-// GPUFusionSplitDemo — a small program that integrates the GPU Fusion SDK, as a third-party program
+// GPUFusionSplitDemo — a small program that integrates the GPUFusion SDK, as a third-party program
 // would, and divides one measurable workload between the GPUs it is offered. No Qt; uses only the
-// public SDK headers (sdk/include/gpufusion) and the hash pixel shader of GPU Fusion's workloads.
+// public SDK headers (sdk/include/gpufusion) and the hash pixel shader of GPUFusion's workloads.
 //
 // Workload: an image of integer hashes (per pixel, `iterations` xorshift steps — the same as GPU
 // Fusion's Workload Lab), computed with a Direct3D 11 pixel shader (feature level 10_0+, so the Intel
@@ -8,14 +8,14 @@
 // copied back to system memory into one image.
 //
 // What it does, and prints as JSON:
-//   1. the adapters offered (GPUFUSION_ADAPTERS when GPU Fusion launched it, otherwise the default
+//   1. the adapters offered (GPUFUSION_ADAPTERS when GPUFusion launched it, otherwise the default
 //      adapter, or every hardware adapter with --all-adapters) and their capabilities;
 //   2. each GPU alone, --runs times: the single-GPU baselines (median, spread), output checked against
 //      the CPU on sample rows; the fastest GPU becomes the primary;
 //   3. the adaptive scheduler with a Balancer (--policy), --runs times (or for --seconds): per run the
 //      plan, rows per GPU, end-to-end time, transfer, overhead; every image compared bit for bit with
 //      the primary's single-GPU image;
-//   4. the verdict against the fastest single GPU, using the same significance rule as GPU Fusion
+//   4. the verdict against the fastest single GPU, using the same significance rule as GPUFusion
 //      (difference > 1 % and > twice the combined standard error); otherwise "no significant
 //      difference" — never a speed-up that was not measured.
 // It writes no files and changes no settings. Exit code: 0 = all output correct, 1 = wrong output or
@@ -24,7 +24,7 @@
 //   GPUFusionSplitDemo.exe [--size quick|standard|heavy] [--runs N] [--policy conservative|balanced|performance]
 //                          [--seconds S] [--all-adapters] [--no-baselines]
 // --no-baselines skips step 2 (no per-GPU runs, no verdict): only the adaptive scheduler runs, with the
-// adapters in the order offered; its first (primary-alone) image is the reference. Used when GPU Fusion
+// adapters in the order offered; its first (primary-alone) image is the reference. Used when GPUFusion
 // verifies a "Both GPUs" profile, so that any work on the second GPU comes from the split itself.
 #include <gpufusion/d3d11.h>
 #include <gpufusion/gpufusion.h>
@@ -381,7 +381,7 @@ int wmain(int argc, wchar_t** argv)
         std::puts((json + ",\"error\":\"DXGI is not available\"}").c_str());
         return 1;
     }
-    // 1. The adapters: those GPU Fusion offered (in its order: the discrete GPU first in "Both"), or
+    // 1. The adapters: those GPUFusion offered (in its order: the discrete GPU first in "Both"), or
     //    the default one, or with --all-adapters every hardware adapter.
     std::vector<ComPtr<IDXGIAdapter1>> offered = gpufusion::adapters(factory.Get());
     if (allAdapters && gpufusion::requestedLuids().empty()) {
@@ -475,7 +475,7 @@ int wmain(int argc, wchar_t** argv)
             json += ",\"warning\":\"the GPUs' single-GPU images differ\"";
         }
 
-    // The primary: the fastest GPU alone (normally the first one GPU Fusion offered, the discrete GPU).
+    // The primary: the fastest GPU alone (normally the first one GPUFusion offered, the discrete GPU).
     std::vector<std::size_t> order(usable.size());
     for (std::size_t i = 0; i < order.size(); ++i)
         order[i] = i;

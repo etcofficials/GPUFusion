@@ -121,7 +121,7 @@ void DashboardPage::updateStatus()
         parts << tr("last sample %1").arg(QLocale().toString(snap->wallTime.time(), QStringLiteral("HH:mm:ss")));
         parts << tr("collection %1 ms").arg(snap->collectionMs, 0, 'f', 2);
         if (snap->processCpuPercent.isOk())
-            parts << tr("GPU Fusion CPU %1").arg(mon::formatMetric(snap->processCpuPercent, mon::Unit::Percent));
+            parts << tr("GPUFusion CPU %1").arg(mon::formatMetric(snap->processCpuPercent, mon::Unit::Percent));
     }
     m_status->setText(parts.join(QStringLiteral(" · ")));
 
@@ -130,7 +130,7 @@ void DashboardPage::updateStatus()
         m_banner->show();
     } else if (monitor.isStale()) {
         m_banner->setText(tr("No new readings for several seconds. The values below are out of date; a graphics driver "
-                             "reset or a busy system can cause this. GPU Fusion will re-detect adapters if one disappeared."));
+                             "reset or a busy system can cause this. GPUFusion will re-detect adapters if one disappeared."));
         m_banner->show();
     } else if (!m_banner->isHidden()) {
         m_banner->hide();

@@ -10,20 +10,20 @@
 ## "Data folder" warnings
 
 - **Status bar shows "Preferred data folder rejected"** — the configured folder could not be
-  created or written (read-only drive, permissions, a file with the same name). GPU Fusion then
+  created or written (read-only drive, permissions, a file with the same name). GPUFusion then
   uses `%LOCALAPPDATA%\GPUFusion`. Diagnostics → Storage shows the reason. Fix the folder or pass
   `--data-dir=<writable path>`.
 - **Settings page shows "Settings file invalid, defaults in use"** — `config\settings.json` was not
   valid JSON. The original was kept as `settings.json.corrupt-<date-time>` next to it; saving
   writes a fresh file.
-- **"written by a newer GPU Fusion … changes will not be saved"** — an older build is running
+- **"written by a newer GPUFusion … changes will not be saved"** — an older build is running
   against a newer settings file. It is left untouched on purpose; use the newer build.
 
 ## GPUs page
 
 | What you see | Meaning | What to do |
 |---|---|---|
-| A GPU is missing from Task Manager but shown in GPU Fusion | Its driver is WDDM 1.x; Task Manager only graphs WDDM 2.0+ drivers | Nothing — expected for older drivers such as Intel HD 2000/3000 (9.17.x) |
+| A GPU is missing from Task Manager but shown in GPUFusion | Its driver is WDDM 1.x; Task Manager only graphs WDDM 2.0+ drivers | Nothing — expected for older drivers such as Intel HD 2000/3000 (9.17.x) |
 | **Not detected** card (e.g. Intel graphics) | Windows remembers the device but it is not on the PCI bus | Check BIOS/UEFI for "iGPU", "Internal Graphics", "IGD Multi-Monitor" or "Primary Display". Many boards switch the iGPU off when a discrete card is installed. |
 | **Problem** badge with a code | Device Manager problem code; the card explains it | Code 22: enable in Device Manager. Code 28/31/39: reinstall the vendor driver. Code 43: driver or hardware fault. |
 | **Not available to DirectX** | Device Manager lists it but DXGI does not | Reinstall the vendor driver; a virtual/display-only device can be ignored |
@@ -49,7 +49,7 @@ The page refreshes automatically when Windows reports a device change; **Refresh
 
 | What you see | Meaning |
 |---|---|
-| A process is missing for the Intel (or another pre-WDDM 2.0) GPU | Per-process data for such drivers needs to open the process with query rights; Windows only allows that for your own processes unless GPU Fusion runs as administrator. The coverage line shows how many could be inspected. GPU Fusion never asks for elevation. |
+| A process is missing for the Intel (or another pre-WDDM 2.0) GPU | Per-process data for such drivers needs to open the process with query rights; Windows only allows that for your own processes unless GPUFusion runs as administrator. The coverage line shows how many could be inspected. GPUFusion never asks for elevation. |
 | "Memory only" | The process holds GPU memory but did no GPU work in the last sample. It is not counted as using the GPU. |
 | GPU usage "Unknown" right after opening the page | Usage is a rate and needs two samples (about 2 s). |
 | Path / preference "Unknown" | The process is protected or belongs to another account, so its executable path cannot be read. |
@@ -62,25 +62,25 @@ The page refreshes automatically when Windows reports a device change; **Refresh
 |---|---|
 | "On this PC the preference makes no difference" | Measured with the probe: Windows sends every preference to the same GPU here. Choose the GPU inside the program if it has a setting. See GPU_SELECTION.md. |
 | A preference has no effect on one program | It needs a restart; and programs that pick an adapter themselves ignore the preference. Check the Applications page while it runs. |
-| "Undo … refused: changed outside GPU Fusion" | Windows Settings (or another tool) changed it after GPU Fusion did. Undo anyway only if you want GPU Fusion's earlier value back. |
-| "Could not save the change journal, so nothing was changed" | The data folder is not writable. GPU Fusion never changes a preference it cannot record. |
-| Verification shows "could not be restored" | Windows refused the restore; GPU Fusion retries at the next start. The value only affects GPUFusionProbe.exe. |
-| "Integrated GPU — Windows cannot enforce this on this PC", Apply disabled | The probe verification showed Windows still gives programs the other GPU under "Power saving". Writing it would not do what it says, so GPU Fusion does not. Use the program's own GPU option through its profile in the **GPU Manager** (launch arguments with a GPU placeholder, see the user guide, section 2), or (your decision, untested) drive the display from the integrated GPU. |
+| "Undo … refused: changed outside GPUFusion" | Windows Settings (or another tool) changed it after GPUFusion did. Undo anyway only if you want GPUFusion's earlier value back. |
+| "Could not save the change journal, so nothing was changed" | The data folder is not writable. GPUFusion never changes a preference it cannot record. |
+| Verification shows "could not be restored" | Windows refused the restore; GPUFusion retries at the next start. The value only affects GPUFusionProbe.exe. |
+| "Integrated GPU — Windows cannot enforce this on this PC", Apply disabled | The probe verification showed Windows still gives programs the other GPU under "Power saving". Writing it would not do what it says, so GPUFusion does not. Use the program's own GPU option through its profile in the **GPU Manager** (launch arguments with a GPU placeholder, see the user guide, section 2), or (your decision, untested) drive the display from the integrated GPU. |
 | "Unknown — run the verification" | No probe verification yet on this PC; run it first (top of the page). |
-| Verify: "did no measurable GPU work while observed" | Use the program while GPU Fusion watches (open its window or a 3D view), or increase `--verify-seconds`. Programs that hand over to an already running instance exit at once — close every instance first. |
-| Verify: "GPU work … engine type not reported" | The Intel WDDM 1.2 driver does not name its engines: GPU Fusion can say *where* the work ran, not that it was 3D rendering. |
+| Verify: "did no measurable GPU work while observed" | Use the program while GPUFusion watches (open its window or a 3D view), or increase `--verify-seconds`. Programs that hand over to an already running instance exit at once — close every instance first. |
+| Verify: "GPU work … engine type not reported" | The Intel WDDM 1.2 driver does not name its engines: GPUFusion can say *where* the work ran, not that it was 3D rendering. |
 | Verify: "The GPU work came from X.exe … probably a launcher" | The selected program starts the real renderer. Use the offered button to configure that executable instead. |
 
 ## GPU Manager and GPU profiles
 
 | Symptom | Cause and fix |
 |---|---|
-| Applications page shows ✗ for a program | It is working on another GPU than its profile asks for. Usually it was started another way than through GPU Fusion (the program's own GPU option and the SDK apply only to Launch, Verify, GPU Fusion shortcuts and `--launch-profile`), or it was already running when a Windows preference was applied. Close it and start it through its profile, e.g. with a shortcut from **Create shortcut…**. |
+| Applications page shows ✗ for a program | It is working on another GPU than its profile asks for. Usually it was started another way than through GPUFusion (the program's own GPU option and the SDK apply only to Launch, Verify, GPUFusion shortcuts and `--launch-profile`), or it was already running when a Windows preference was applied. Close it and start it through its profile, e.g. with a shortcut from **Create shortcut…**. |
 | *Verify* says "no measurable GPU work" | The program did no GPU work while watched. Use it during the check (open its window, play a video, open a 3D view). Browsers pause drawing when their window is covered or the desktop is locked: keep it visible. |
-| *Verify* says some processes "could not be inspected" | On the Intel HD 2000 (a pre-WDDM 2.0 driver), GPU use is read per process, and Windows does not let a standard user open some processes (other accounts', protected ones). Work there may be missing from the result. GPU Fusion does not ask for administrator rights. |
-| A browser ignores its GPU option | It was already running: the new window joined the running browser. Let GPU Fusion close it first (it offers to), or give the profile its own `--user-data-dir`. |
-| "did not close" / "running without a window" | GPU Fusion only asks programs to close (like their close button) and never ends them by force. Close the program yourself, including from its notification-area icon, and try again. |
-| A shortcut says there is no profile | The profile (or variant) was removed, or GPU Fusion was started with a different data folder. Create the shortcut again from the GPU Manager. |
+| *Verify* says some processes "could not be inspected" | On the Intel HD 2000 (a pre-WDDM 2.0 driver), GPU use is read per process, and Windows does not let a standard user open some processes (other accounts', protected ones). Work there may be missing from the result. GPUFusion does not ask for administrator rights. |
+| A browser ignores its GPU option | It was already running: the new window joined the running browser. Let GPUFusion close it first (it offers to), or give the profile its own `--user-data-dir`. |
+| "did not close" / "running without a window" | GPUFusion only asks programs to close (like their close button) and never ends them by force. Close the program yourself, including from its notification-area icon, and try again. |
+| A shortcut says there is no profile | The profile (or variant) was removed, or GPUFusion was started with a different data folder. Create the shortcut again from the GPU Manager. |
 | A variant shows "Only with the program's support" | Windows keeps one GPU preference per program, and it belongs to the main profile. Give the variant the program's GPU option in its launch arguments. |
 | Imported profiles show "no longer there" | The program is not installed at that path on this PC. Remove the profile, or install the program. |
 
@@ -117,7 +117,7 @@ retention period in Settings are deleted when a new session is saved; the CSV is
 | "No H.264 decoder producing NV12 is available" / "Media Foundation is not available" | Windows "N" editions lack media components: install the Media Feature Pack. |
 | A GPU's frames "did not arrive as textures on this GPU" | Media Foundation fell back to software decoding on that adapter (driver without D3D11 video decoding for H.264). Its timing then measures the CPU, and the page says so. |
 | "Wrong" output for a GPU | The GPU's result differs from the CPU reference (compute) or the software decoder (video) — a driver or hardware fault. That mode is excluded from the verdict. |
-| A split mode much slower than expected | Check the row tooltip: a GPU in performance state P8 runs at reduced clocks. GPU Fusion warms up for at least 1 s per mode; a GPU that is mostly idle in a mode (e.g. waiting for a slower partner) may legitimately stay in P8. |
+| A split mode much slower than expected | Check the row tooltip: a GPU in performance state P8 runs at reduced clocks. GPUFusion warms up for at least 1 s per mode; a GPU that is mostly idle in a mode (e.g. waiting for a slower partner) may legitimately stay in P8. |
 | The first decode run takes a few seconds longer | The test video is generated once (about 2 s) and kept in `<data>\benchmarks\lab\media`. Deleting it is safe; it is recreated. |
 
 ## Development PC: failing G: disk (diagnosed 2026-10-16)
@@ -164,4 +164,4 @@ disk worse.
 |---|---|
 | `cmake --preset` says the preset is disabled | Dot-source `scripts\env.ps1` first (it sets `GPUFUSION_ENV=1`). |
 | A dot-sourced script makes later commands stop on harmless stderr output | Use the current `env.ps1`, which restores `$ErrorActionPreference`. |
-| Build prints "Warning: Translations will not be available … Cannot open …/translations/catalogs.json" | Harmless. The Qt installation has no translation catalogues, and GPU Fusion deploys none (it is English-only; `--no-translations` is passed). Qt 6.8.3's windeployqt reads the file anyway. |
+| Build prints "Warning: Translations will not be available … Cannot open …/translations/catalogs.json" | Harmless. The Qt installation has no translation catalogues, and GPUFusion deploys none (it is English-only; `--no-translations` is passed). Qt 6.8.3's windeployqt reads the file anyway. |

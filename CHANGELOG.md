@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.14.1 — 2026-12-10
+
+ETC LAB branding. No change to monitoring, profiles, scheduling, the SDK or data formats.
+
+- GPUFusion is now presented as **GPUFusion by ETC LAB**: new product icon (two fused GPU dies), a brand
+  header in the sidebar (icon, name, "by ETC LAB") and an **About GPUFusion** dialog (version, licence,
+  website and repository links).
+- The product name is written **GPUFusion** throughout the interface, reports and documentation.
+- Executable and installer metadata: company and publisher **ETC LAB**, © 2026 ETC LAB. The installer adds
+  website and repository links to *Apps & features*.
+- Shortcuts are now named `GPUFusion.lnk`; the installer replaces the former `GPU Fusion.lnk` it created.
+- Unchanged on purpose, so existing installations and data keep working: the install folder
+  (`%LOCALAPPDATA%\Programs\GPU Fusion`), the uninstall key, the settings organisation name and the `data` folder.
+
 ## 1.14.0 — 2026-10-28
 
 Both GPUs doing real work, games helped where the hardware allows, and broad compatibility built as
